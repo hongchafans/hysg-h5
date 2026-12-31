@@ -1,0 +1,14 @@
+* text=auto eol=lf
+# Keep asset and compressed index bytes identical across platforms.
+public/** -text
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.mp3 binary
+*.ogg binary
+*.gz binary

@@ -1,0 +1,4 @@
+interface:
+  display_name: "后院三国素材核查"
+  short_description: "核查主城与战斗的动态贴图、回退资源、测试对照及发布目录"
+  default_prompt: "用 $hysg-assets 检查这次素材改动，列出运行引用、测试专用文件和待复核内容。"

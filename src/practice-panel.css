@@ -1,0 +1,46 @@
+/* The supplied yard window is 590 x 470. Its registration point is
+   (280,235), offset to leave space for the compass beside the title. */
+#panel.practice{width:590px;height:470px;min-height:0;max-height:none;padding:0;color:#000;border:none;border-image:none}
+#panel.practice header{z-index:1;pointer-events:none}
+#panel.practice h2{position:absolute;top:24px;left:186px;width:386px;height:30px;margin:0;font-size:20px;line-height:28px;
+  background:none;-webkit-text-stroke:3px #333;paint-order:stroke fill;text-shadow:2px 2px 1px #0004}
+#panel.practice section{position:absolute;inset:0;padding:0;overflow:visible;font-size:11px}
+#panel.practice section>*{position:absolute}
+#panel.practice .message{top:99px;left:190px;max-width:112px;margin:0}
+.practice-compass{left:19.5px;top:19.5px;width:165.25px;height:110.3px;
+  background:url('/bym-original/embedded/shapes/1249.svg') 46px 38px no-repeat,
+    url('/bym-original/embedded/shapes/1248.svg') center no-repeat}
+#panel.practice .practice-arrow,#panel.practice .practice-roster button{
+  position:absolute;min-height:0;border:none;border-image:none;background:none;padding:0;touch-action:none}
+#panel.practice .practice-arrow{left:244px;top:155px;width:33px;height:48px;transform-origin:16.5px 60.5px;
+  background-image:url('/bym-original/embedded/shapes/1250.svg')}
+#panel.practice .practice-arrow[aria-pressed=true]{background-image:url('/bym-original/embedded/shapes/250.svg')}
+#panel.practice .practice-arrow:hover{filter:brightness(1.1) drop-shadow(0 1px 2px #0006)}
+.practice-size{left:193px;top:55px}
+.practice-meter{left:279px;top:52px;width:291px;height:20px;background:white;outline:1px solid #666}
+.practice-meter>div{height:100%;background:#dc2000}
+.practice-upgrade{right:19px;top:79px}
+#panel.practice .practice-clear{left:312px;top:99px;width:95px}
+#panel.practice .practice-send{left:415px;top:99px;width:155px;border-image-source:url('/bym-original/embedded/shapes/11.svg')}
+#panel.practice .practice-send:hover:enabled{border-image-source:url('/bym-original/embedded/shapes/12.svg')}
+.practice-roster{left:19.5px;top:134.5px;width:551px;height:315.35px;
+  background:url('/bym-original/embedded/shapes/1245.svg') no-repeat;
+  display:grid;grid-template:repeat(7,40px)/repeat(2,260px);grid-auto-flow:column;gap:3px 10px;padding:10px}
+.practice-roster>div{position:relative;background:url('/bym-original/embedded/shapes/2183.svg') center/100% 100% no-repeat}
+.practice-roster img{width:52px;height:40px;outline:1px solid #999}
+.practice-roster strong,.practice-roster span{position:absolute;left:62px;top:6px;font-size:12px}
+.practice-roster span{top:20px;font-size:11px;color:#f00}
+#panel.practice .practice-roster button{width:41px;height:20px;left:219.5px;background-size:100% 100%}
+#panel.practice .practice-roster button:disabled{opacity:.3}
+#panel.practice .practice-roster button:active:enabled{filter:brightness(.88)}
+#panel.practice .practice-roster .practice-more{top:0;background-image:url('/bym-original/embedded/shapes/2186.svg')}
+#panel.practice .practice-roster .practice-less{top:20px;background-image:url('/bym-original/embedded/shapes/2188.svg')}
+/* UI_WARNING_CLIP and UI_BAITERSCAREAWAY_CLIP use independent anchors. */
+#orders.practice-orders{top:10px;left:0;right:0;width:auto;max-width:none;padding:0;border:none;
+  transform:none;background:none;pointer-events:none}
+#orders.practice-orders span{width:235px;line-height:48px;color:white;font-size:16px;text-shadow:1px 1px 1px #000;
+  border:1px solid transparent;border-image:url('/bym-original/embedded/shapes/531.svg') 16 fill / 16px}
+#orders.practice-orders button{position:fixed;right:26px;bottom:min(200px,28vh);width:128px;pointer-events:auto}
+#orders.practice-orders::after{content:'';position:fixed;right:10px;bottom:calc(min(200px,28vh) - 10px);
+  width:158px;height:48px;border:1px solid transparent;z-index:-1;
+  border-image:url('/bym-original/embedded/shapes/718.svg') 16 fill / 16px}

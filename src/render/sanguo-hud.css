@@ -1,0 +1,97 @@
+#sanguo-hud{position:absolute;pointer-events:none;z-index:5;font:12px/1.2 'Microsoft YaHei',sans-serif;color:#ffed9e;isolation:isolate}
+.sanguo-hud-group{position:absolute;pointer-events:none}
+.sanguo-hud-top-row{position:absolute;left:0;right:0;top:0;height:13px;background:url('/assets/ui/hud/profile/top-trim.png') left top/1px 13px repeat-x;pointer-events:none}
+/* Original display pixels: screen resizing and map zoom only change anchors. */
+.sanguo-hud-left{left:0;top:0;width:225px;height:107px}
+.sanguo-hud-resources{right:0;top:0;width:560px;height:33px}
+.sanguo-hud-right{right:0;top:64px;width:190px;height:160px}
+.sanguo-hud-scroll{right:0;top:365px;width:65px;height:112px}
+.sanguo-hud-bottom{left:50%;bottom:0;width:1200px;height:180px;transform:translateX(-50%)}
+.sanguo-hud-bottom [data-hud-skin="bottom-frame"]{background-size:0 0}
+.sanguo-hud-bottom-frame-slice{position:absolute;top:0;height:180px;transform-origin:left top;background-image:inherit;background-size:1216px 180px;background-repeat:no-repeat;pointer-events:none}
+.sanguo-hud-art{position:absolute;background-size:contain;background-position:left top;background-repeat:no-repeat;pointer-events:none}
+.sanguo-hud-worker{position:absolute;pointer-events:none;isolation:isolate}
+.sanguo-hud-worker-rail-cover{background:#071a26;mask-size:100% 100%;mask-repeat:no-repeat;clip-path:inset(84% 0 0)}
+.sanguo-hud-worker-person{filter:none}
+.sanguo-hud-worker [data-hud-skin="worker-empty"]{filter:brightness(.8)}
+/* Source-matched warm white rim and bright orange halo, excluding only the flat bottom span.
+   Pulse only this portrait-shaped backing; the face and slot stay steady. */
+.sanguo-hud-glow-defs{position:absolute;width:0;height:0;pointer-events:none}
+.sanguo-hud-worker-glow{opacity:0;filter:url(#sanguo-worker-outline-glow);animation:none}
+.sanguo-hud-worker[data-state="working"] .sanguo-hud-worker-glow{animation:sanguo-worker-glow 3.2s ease-in-out infinite}
+@keyframes sanguo-worker-glow{0%,100%{opacity:0}50%{opacity:1}}
+.sanguo-hud-worker-button:hover{box-shadow:none}
+.sanguo-hud-flip{transform:scaleX(-1)}
+.sanguo-hud-value{position:absolute;display:flex;align-items:center;justify-content:center;font-size:12px;white-space:nowrap;overflow:hidden;text-shadow:1px 1px 1px #000,-1px -1px #000;pointer-events:none}
+/* Keep the default Microsoft YaHei UI face. Currency uses a fixed CSS size;
+   neither the amount's digit count nor its available width changes the font. */
+.sanguo-hud-left .sanguo-hud-value{text-shadow:none;-webkit-text-stroke:0}
+.sanguo-hud-left .sanguo-hud-name{color:#fff;text-shadow:none;-webkit-text-stroke:0}
+/* A centred 2px stroke leaves a full 1px black rim after the fill is painted.
+   The previous 1.5px stroke exposed only .75px and blended into the backing. */
+.sanguo-hud-left .sanguo-hud-level{color:#ffff00;font-size:15px;font-weight:700;text-shadow:none;-webkit-text-stroke:2px #000;paint-order:stroke fill}
+.sanguo-hud-left .sanguo-hud-credits{
+  font-family:var(--credit-font);
+  font-weight:var(--credit-weight);
+  font-size:var(--credit-size);
+  line-height:1;
+  font-synthesis:none;
+  font-kerning:none;
+  font-variant-numeric:lining-nums tabular-nums;
+  letter-spacing:var(--credit-tracking);
+  color:var(--credit-fill);
+  -webkit-text-stroke:var(--credit-stroke);
+  paint-order:stroke fill;
+}
+/* Allow the full outline of an eight-digit balance inside the fixed badge. */
+.sanguo-hud-left .sanguo-hud-credits[data-compact="true"]{letter-spacing:0}
+.sanguo-hud-resources .sanguo-hud-resource-value{color:#fff;font-size:13px;line-height:1;font-weight:400;text-shadow:0 1px 0 rgba(0,0,0,.35);-webkit-text-stroke:1.5px rgba(0,0,0,.8);paint-order:stroke fill}
+.sanguo-hud-right .sanguo-hud-value{font-size:21px;font-weight:bold;color:#ffffc2}
+.sanguo-hud-button{position:absolute;padding:0;margin:0;border:0;border-radius:5px;background:transparent;color:#d5aa39;cursor:default;pointer-events:auto;font:inherit}
+.sanguo-hud-button:hover{box-shadow:inset 0 0 8px #ffdb6b77}
+.sanguo-hud-button:focus-visible{outline:2px solid #fff3a4;outline-offset:1px}
+.sanguo-hud-navigation-frame{position:absolute;pointer-events:none;border-radius:5px}
+.sanguo-hud-navigation-button{overflow:visible}
+.sanguo-hud-navigation-button:hover{box-shadow:none}
+.sanguo-hud-navigation-button:hover .sanguo-hud-navigation-frame{box-shadow:inset 0 0 8px #ffdb6b77}
+.sanguo-hud-navigation-button:focus-visible{outline:0}
+.sanguo-hud-navigation-button:focus-visible .sanguo-hud-navigation-frame{outline:2px solid #fff3a4;outline-offset:1px}
+.sanguo-hud-button:disabled{cursor:default;pointer-events:auto}
+.sanguo-hud-button:disabled:hover{box-shadow:none}
+.sanguo-hud-friend{background-color:transparent;background-size:68px 71px,62px 62px;background-position:left top,3px 3px;background-repeat:no-repeat;border:0;outline:0;border-radius:0}
+.sanguo-hud-bottom [data-hud-skin="friend-header"]{z-index:1}
+.sanguo-hud-friend-name{z-index:2;color:#24190f;text-shadow:none;font-size:10px;justify-content:flex-start;border:0;box-sizing:border-box;text-overflow:ellipsis}
+.sanguo-hud-friend-level{z-index:2;font-size:13px;font-weight:700;color:#ffff00;text-shadow:none;-webkit-text-stroke:1.5px #000;paint-order:stroke fill}
+.sanguo-hud-friend-empty{background-size:70px 70px;background-position:left top;border-radius:0}
+.sanguo-hud-friend-name-empty{border:0}
+.sanguo-hud-friend-rank{font:bold 13px/1 Arial,sans-serif;color:#ffff00;text-shadow:none;-webkit-text-stroke:1px #000;paint-order:stroke fill}
+.sanguo-hud-friend-medal{background-size:77px 46px;background-position:left top;background-repeat:no-repeat;-webkit-text-stroke:0;text-shadow:none}
+.sanguo-hud-friend-rank[hidden]{display:none}
+.sanguo-hud-avatar{position:absolute;left:12px;top:16px;width:73px;height:78px;mask:url('/assets/ui/hud/profile/avatar-mask.png') left top/100% 100% no-repeat;background:transparent center/cover no-repeat}
+.sanguo-hud-progress{position:absolute;overflow:hidden;background:#041318;pointer-events:auto;box-sizing:border-box}
+.sanguo-hud-fill{height:100%;width:100%;transform-origin:left;transform:scaleX(var(--progress,0));transition:transform .25s linear;background:linear-gradient(#2c786a,#165449 45%,#0c3a33 55%,#1a6757)}
+.sanguo-hud-left .sanguo-hud-experience .sanguo-hud-fill{background:linear-gradient(180deg,#006100 0%,#008001 15%,#009300 30%,#00b003 45%,#00c607 55%,#04d500 65%,#00e600 75%,#03ee00 85%,#23da0e 100%)}
+.sanguo-hud-experience{background:transparent;mask:url('/assets/ui/hud/profile/experience-mask.png') left top/100% 100% no-repeat}
+.sanguo-hud-resource-progress{background:transparent;mask-size:100% 100%;mask-position:left top;mask-repeat:no-repeat}
+/* Clip each resource gradient beneath its corresponding frame. */
+.sanguo-hud-resources .sanguo-hud-fill{position:absolute;left:30px;top:6px;width:80.4px;height:24px}
+.sanguo-hud-resources .sanguo-hud-resource1 .sanguo-hud-fill{left:18px;width:90.55px}
+.sanguo-hud-resources .sanguo-hud-resource2 .sanguo-hud-fill{width:79.65px}
+.sanguo-hud-resources .sanguo-hud-resource3 .sanguo-hud-fill{left:18px;width:90.7px}
+.sanguo-hud-resources .sanguo-hud-resource0 .sanguo-hud-fill{background:linear-gradient(180deg,#631d04 16.667%,#89320f 25%,#8c370c 33.333%,#a55413 41.667%,#a65311 50%,#a85a15 58.333%,#ae6b24 66.667%,#b47a3c 75%,#ba7039 83.333%)}
+.sanguo-hud-resources .sanguo-hud-resource1 .sanguo-hud-fill{background:linear-gradient(180deg,#50433a 16.667%,#615255 25%,#83797a 33.333%,#8a7f7d 41.667%,#9b8d8a 50%,#a1969a 58.333%,#a79ca2 66.667%,#a89597 75%,#aa9ea0 83.333%)}
+.sanguo-hud-resources .sanguo-hud-resource2 .sanguo-hud-fill{background:linear-gradient(180deg,#2b3656 16.667%,#295b8e 25%,#3e81ac 33.333%,#3f92b9 41.667%,#59a9ca 50%,#58b6d8 58.333%,#54c0dc 66.667%,#59cce1 75%,#69cfe2 83.333%)}
+.sanguo-hud-resources .sanguo-hud-resource3 .sanguo-hud-fill{background:linear-gradient(180deg,#804a1c 16.667%,#8b4700 25%,#c7790c 33.333%,#ea9103 41.667%,#feaa16 50%,#fcb834 58.333%,#fcc33f 66.667%,#fdc741 75%,#fbc642 83.333%)}
+.sanguo-hud-currency{position:absolute;background:linear-gradient(#b67b08,#fff237 45%,#ffd21b 60%,#be830d)}
+.sanguo-hud-level-badge{position:absolute;border-radius:50%;background:radial-gradient(circle at 45% 40%,#298100,#045207);box-shadow:inset 0 0 2px #bedf19}
+@font-face{
+  font-family:"City Defense";
+  src:url("/assets/ui/hud/profile/defense.woff") format("woff");
+  font-display:swap;
+}
+.sanguo-hud-right .sanguo-hud-defense-value{
+  font-family:"City Defense",sans-serif;font-weight:400;line-height:1;
+  color:#fff;text-shadow:none;overflow:visible;
+}
+.sanguo-hud-round-button{border-radius:50%}
+.sanguo-hud-resource-add{border-radius:3px}

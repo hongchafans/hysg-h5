@@ -1,0 +1,29 @@
+# 每台开发机自行生成
+/node_modules/
+/dist/
+/.local-build/
+/.local-world/
+/.fork-baseline/
+*.log
+*.pending
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+.npmrc
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 原始评审资料留在制作工作区。回归所需输入放在 tests/simulation。
+/art-review/
+/public/review/
+/outputs/
+/output/
+/test-output.txt
+

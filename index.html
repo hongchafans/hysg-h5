@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#243629">
+  <title>后院三国</title>
+  <link rel="preload" href="/assets/ui/hud/profile/defense.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/src/game.css">
+</head>
+<body>
+  <main id="field" aria-label="城池"></main>
+  <div id="loading" role="status">
+    <span>正在载入城池… <strong>0%</strong></span>
+    <progress aria-label="载入进度" max="100" value="0"></progress>
+  </div>
+  <div id="toast" role="status" hidden></div>
+  <div id="orders" hidden></div>
+  <dialog id="panel" aria-labelledby="heading"><header><h2 id="heading"></h2><button id="close" aria-label="关闭"></button></header><section></section><footer></footer></dialog>
+  <script type="module" src="/src/boot.ts"></script>
+</body>
+</html>

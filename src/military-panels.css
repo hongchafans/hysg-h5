@@ -1,0 +1,99 @@
+/* HATCHERYPOPUP_CLIP */
+#panel.hatchery section{background:url('/bym-original/embedded/shapes/1990.svg') 122px 110px no-repeat,
+ url('/bym-original/embedded/shapes/1979.svg') 19.5px 42px no-repeat}
+.queue-title{position:absolute;left:20px;top:50px;width:646px;height:27px;display:grid;align-items:center;
+ grid-template-columns:215px auto auto;padding:0 10px;
+ background:url('/bym-original/embedded/shapes/1992.svg') center no-repeat,url('/bym-original/embedded/shapes/1991.svg') center no-repeat}
+.queue-title span:last-child{text-align:right}
+.recruit-line{position:absolute;left:30px;top:90px;display:flex;gap:5px}
+#panel.hatchery .recruit-line .recruit-slot{position:relative;width:85px;height:65px;
+ background:url('/bym-original/embedded/shapes/1236.svg') center no-repeat,url('/bym-original/embedded/shapes/1230.svg') center no-repeat}
+.recruit-slot:first-child{margin-right:125px;top:-5px}
+.recruit-slot.empty{text-align:center;color:#777;line-height:65px}
+.recruit-slot img,.troop-grid img{display:block;width:100%;height:100%;object-fit:cover;outline:1px solid #555}
+.recruit-slot strong,.recruit-slot span{position:absolute;right:2px;color:white;font-size:15px;text-shadow:1px 1px 1px black}
+.recruit-slot strong{bottom:2px}
+.recruit-slot span{top:1px;background-color:#ad1d10;width:18px;height:18px;display:none}
+.recruit-slot:is(:hover,:focus) span{display:block}
+.recruit-timer,.stat-bar{position:relative;text-align:center;background:white;outline:1px solid #777;border-radius:3px;overflow:hidden}
+.recruit-timer{position:absolute;top:151px;left:30px;width:85px;height:18px}
+.stat-fill{height:100%;background:url('/bym-original/embedded/shapes/1347.svg') left center / 100% 100% no-repeat}
+.stat-bar strong,.recruit-timer strong,.housing-meter strong{position:absolute;inset:0;color:white;text-shadow:1px 1px #000;
+ -webkit-text-stroke:2px #333;paint-order:stroke fill}
+.troop-grid{position:absolute;top:185px;left:30px;display:grid;grid-template-columns:repeat(9,65px);gap:5px}
+.troop-grid button{height:50px}
+.troop-grid button.locked{opacity:.5}
+.troop-grid button:hover{outline:2px solid #d49606}
+.recruit-info{position:absolute;top:305px;left:20px;width:660px;height:160px;
+ background:url('/bym-original/embedded/shapes/1983.svg') 185px top no-repeat}
+.recruit-info>img,.study-view>img{position:absolute;width:180px;height:120px;outline:1px solid #666}
+.unit-description{position:absolute;overflow:auto;scrollbar-width:thin}
+.unit-description>strong{font-size:15px}
+.recruit-info .unit-description{left:377px;top:9px;width:268px;height:141px}
+.recruit-options{position:absolute;left:2px;top:125px;width:176px;display:flex;justify-content:center;align-items:center;gap:8px}
+.recruit-options button{flex:1}
+.troop-stats{position:absolute}
+.recruit-info .troop-stats{left:200px;top:3px}
+.recruit-info .stat-line>span{width:62px}
+.stat-line{display:flex;align-items:center;height:25px;font-size:11px;gap:4px}
+.stat-line>span{width:68px}
+.stat-bar{width:99px;height:18px;line-height:18px}
+/* HOUSINGPOPUP_CLIP */
+#panel.housing section{background:url('/bym-original/embedded/shapes/1775.svg') 29px 104px no-repeat,
+ url('/bym-original/embedded/shapes/1774.svg') 29.5px 104.5px no-repeat,url('/bym-original/embedded/shapes/1769.svg') 24.5px 49.5px no-repeat}
+.housing-title{position:absolute;left:50px;top:65px;font-size:17px;font-weight:bold}
+.housing-meter{position:absolute;left:199px;top:61px;width:480px;height:30px;line-height:28px;background:white;
+ border:1px solid #555;border-radius:4px;overflow:hidden;text-align:center;font-size:15px}
+.housing-meter div{position:absolute;left:0;top:0;height:100%}
+.reserved-space{background:#efbd67}
+.occupied-space{background:linear-gradient(#e8674d,#c3200c)}
+.housing-grid{position:absolute;left:35px;top:115px;display:grid;grid-template-columns:repeat(3,215px);gap:5px 2px}
+.housing-entry{display:flex;align-items:center;gap:9px;background:url('/bym-original/embedded/shapes/1234.svg') center no-repeat}
+.housing-entry img{width:52px;height:40px}
+.housing-entry span{margin-left:auto;margin-right:12px}
+.housing-summary{position:absolute;left:45px;top:362px;font-weight:bold}
+/* CREATURELOCKERPOPUP_CLIP and ACADEMYPOPUP_CLIP */
+#panel.locker section{background:url('/bym-original/embedded/shapes/1340.svg') 30px 65px no-repeat,
+ url('/bym-original/embedded/shapes/1339.svg') 214.5px 64.5px no-repeat,url('/bym-original/embedded/shapes/1338.svg') 19.5px 54.5px no-repeat}
+.study-choices{position:absolute;left:40px;top:75px;display:grid;gap:2px}
+#panel.locker .study-choices button{display:grid;width:155px;height:40px;grid-template-columns:52px auto;align-items:center;padding:1px}
+.study-choices img{width:48px;height:36px;grid-row:1/3}
+.study-pages{position:absolute;left:30px;top:380px;display:flex;gap:6px}
+.study-pages button{width:84px}
+.locker .study-view>img{left:215px;top:65px}
+.locker .troop-stats{left:225px;top:203px}
+.locker .stat-line>span{width:56px}
+.locker .stat-bar{width:98px}
+.locker .stat-line:nth-child(4){margin-top:40px}
+.cost-header{position:absolute;left:230px;top:289px;width:166px;text-align:center;font-size:14px;font-weight:bold}
+.locker .unit-description{left:414px;top:73px;width:194px;height:161px}
+.study-actions{position:absolute;display:flex;align-items:center;justify-content:space-between;text-align:center}
+.study-actions button{width:210px}
+.locker .study-actions{left:405px;top:260px;width:210px;height:150px;flex-direction:column}
+.study-price{padding:9px;font-weight:bold}
+#panel.academy section{background:url('/bym-original/embedded/shapes/1362.svg') 19px 18px no-repeat}
+.academy .study-view>img{top:31px;left:32px}
+.academy .unit-description{left:227px;top:32px;width:315px;height:115px}
+.training-pages{position:absolute;left:28px;top:124px;display:flex;gap:130px;z-index:1}
+#panel.academy .training-pages button{width:28px;height:28px;background:url('/bym-original/embedded/shapes/1175.svg') center/contain no-repeat}
+.training-pages button:first-child{transform:rotate(180deg)}
+.academy .troop-stats{left:44px;top:184px}
+.academy .stat-line{height:20px;gap:21px}
+.academy .stat-line>span{width:103px}
+.academy .stat-bar{width:170px}
+.training-labels{position:absolute;top:162px;left:168px;display:flex;gap:21px}
+.training-labels strong{width:170px;text-align:center}
+.academy .study-actions{top:354px;left:32px;right:32px}
+
+.recruit-actions{position:absolute;top:100px;left:157px;width:65px}
+#panel.hatchery .recruit-actions button{display:block;position:relative;width:65px;height:23px;font-size:10px;
+ background:url('/bym-original/embedded/shapes/1840.svg') center no-repeat}
+.boost-label{position:absolute;top:156px;left:128px;white-space:nowrap;font-size:10px;font-weight:bold}
+.study-controls{display:flex;gap:4px}
+.study-controls button{width:103px}
+.study-instant{position:absolute;width:210px}
+.locker .study-instant{left:405px;top:346px}
+.academy .study-instant{right:32px;top:319px}
+
+#panel.hatchery .recruit-actions button:first-child:enabled{background-image:url('/bym-original/embedded/shapes/1845.svg')}
+#panel.hatchery .recruit-actions button:last-child:enabled{background-image:url('/bym-original/embedded/shapes/1842.svg')}

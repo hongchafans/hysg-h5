@@ -1,0 +1,18 @@
+.governor-office-modal{position:absolute;inset:0;z-index:1000;background:#0007;overflow:hidden;touch-action:none;user-select:none;color:#f6d66e;font:18px/1 KaiTi,STKaiti,"Microsoft YaHei",serif}
+.governor-office-dialog{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--governor-scale,1));transform-origin:center}
+.governor-office-dialog>.governor-office-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+.governor-office-dialog button,.governor-office-count,.governor-office-vertical,.governor-office-roster,.governor-office-empty-region,.governor-office-tab-backing{position:absolute;box-sizing:border-box}
+.governor-office-dialog button{margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;cursor:default;outline-offset:1px;-webkit-tap-highlight-color:transparent}
+.governor-office-dialog button>span{position:relative;z-index:1;pointer-events:none;text-shadow:1px 1px 1px #51320b,-1px -1px #51320b}
+.governor-office-dialog button:focus-visible{outline:2px solid #fff0a4}
+.governor-office-dialog button:disabled{cursor:default;opacity:1;color:inherit}
+.governor-office-count{display:flex;align-items:center;color:#fff0be;font:15px/1 "Microsoft YaHei",sans-serif;text-shadow:0 1px #88641d}
+.governor-office-roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(10,minmax(0,1fr));gap:2px;padding:2px;background:#b38c51}
+.governor-office-roster-slot{display:block;min-width:0;min-height:0;border:4px solid transparent;border-image:url('/assets/ui/governor/roster-slot.png') 8 fill / 4px / 0 stretch}
+.governor-office-vertical{display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;letter-spacing:2px;font-size:21px;text-shadow:1px 1px #624016}
+.governor-office-action{font-size:19px!important}
+.governor-office-page:disabled,.governor-office-action:disabled{pointer-events:none}
+.governor-office-tab-backing{background:#dfbd83 url('/assets/ui/governor/tab-gap.png') left top/3.377778px 100% repeat-x}
+.governor-office-dialog .governor-office-tab{background:url('/assets/ui/governor/tab-normal.png') center/100% 100% no-repeat;font-size:18px}
+.governor-office-dialog .governor-office-tab[aria-selected="true"]{background-image:url('/assets/ui/governor/tab-selected.png');color:#fff28c;font-size:20px}
+.governor-office-dialog .governor-office-tab[aria-selected="false"]>span{top:3px}

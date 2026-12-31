@@ -1,0 +1,15 @@
+type Json=Record<string,any>;
+export function setPlayerRuleTime(timestamp:number):void;
+export function defenderLootHandler(delta:Json,save:Json,field?:'resources'|'iresources'):void;
+export function buildingDataHandler(buildings:Json|null,save:Json):void;
+export function championHandler(champions:Json[],save:Json):void;
+export function advanceBuildingTimers(buildings:Json,health:Json|null|undefined,elapsed:number):Json;
+export function isAttackActive(save:Json):boolean;
+export function damageProtection(save:Json,mode?:string):Promise<boolean>;
+export function levelPermission(levels:{attackerLevel:number;defenderLevel:number;retaliations:number;levelGap?:number}):number;
+export function levelGapFor(mapversion?:number):number;
+export const AttackPermission:Record<string,number>;
+export const ATTACK_TIMEOUT:number;
+export const NEIGHBOUR_DROP_LEVEL_RANGE:number;
+export const DAILY_ATTACK_LIMIT:number;
+export const ATTACK_LIMIT_EXCLUSION_DAYS:number;
