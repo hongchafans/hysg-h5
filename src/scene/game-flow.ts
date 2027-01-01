@@ -1,8 +1,9 @@
 import type {Point} from '../battle/contact';
 import type {Scenario} from '../battle/raid';
+import type {BattleRoster} from '../battle/roster';
 
 type Placement={type:number;site?:string;offset:Point};
-type Target={baseid:string|number;name:string;buildings:Scenario['buildings']};
+type Target={baseid:string|number;name:string;buildings:Scenario['buildings'];roster?:BattleRoster};
 type Battle={mode:'practice';scene:Scenario}|{mode:'attack';scene:Scenario;target:Target};
 type Mode=
   | {mode:'city'}

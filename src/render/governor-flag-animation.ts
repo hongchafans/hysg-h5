@@ -1,4 +1,5 @@
 import type {SpriteImage} from './world-renderer';
+import {loopFrame} from './building-clock';
 import type {BuildingSurface} from './building-view';
 import {SOURCE_ANIMATION_PATCHES} from './source-animation-patches';
 /** The 214×215 governor building stays anchored while the cloth moves. */
@@ -11,8 +12,7 @@ export type HighResolutionBuildingFrames={frameWidth:number;frameHeight:number;c
 export type GovernorFlagPainter={paint:(bitmap:BuildingSurface,image:HTMLImageElement,rect:GovernorFlagRect,brightness:number)=>void;direct?:(bitmap:BuildingSurface,layers:ReadonlyArray<DirectSpriteLayer>,brightness:number)=>void;compose?:(bitmap:BuildingSurface,layers:ReadonlyArray<DirectSpriteLayer>,width:number,height:number,destination:GovernorFlagRect,brightness:number)=>void;allocate?:(width:number,height:number)=>BuildingSurface;now?:()=>number};
 
 export function governorFlagFrame(elapsedMs:number,frames:BuildingFlagFrames=GOVERNOR_FLAG_FRAMES):number {
-  const n=Math.floor(Math.max(0,elapsedMs)/frames.frameMs);
-  return n<frames.startup?n:frames.startup+(n-frames.startup)%frames.loop;
+  return loopFrame(elapsedMs,frames);
 }
 export class GovernorFlagAnimation {
   private target?:BuildingSurface;

@@ -1,5 +1,7 @@
 import type {Projectile} from '../render/effect-state';
 import {images} from '../assets/images';
+import {BUILDING} from '../core/ids';
+import {effectTiles,effectDensity,effectUrl,paintTile,type Tile} from '../assets/effect-sheet';
 import type {WorldRenderer} from '../render/world-renderer';
 import {STEP_MS,type Scenario,type Shot,type Snapshot} from '../battle/raid';
 import {CombatNumberAvoidance} from '../render/combat-number-avoidance';
@@ -10,39 +12,90 @@ import {ArcherEffectArt,archerImpactFrame,ARCHER_ART_SCALE} from '../render/arch
 import {SanguoCrossbowEffects,type CrossbowSurface} from '../render/crossbow-attack-effects';
 import {drawCrossbowBolt,drawCrossbowImpact} from '../render/crossbow-effect-art';
 import {SanguoCatapultEffects,type CatapultSurface} from '../render/catapult-attack-effects';
-import {CATAPULT_ASSEMBLY,CATAPULT_IMPACT_ART,catapultImpactFrame,prepareCatapultEffectArt} from '../render/catapult-effect-art';
-import {BuildingDamageSmoke,DAMAGE_SMOKE_ART,prepareDamageSmokeArt} from '../render/building-damage-smoke';
-import {destructionPose,destructionFrame,BUILDING_DESTRUCTION_ART,prepareDestructionArt} from '../render/building-destruction-effects';
+import {CATAPULT_STONE_HEIGHT,CATAPULT_IMPACT_ART,catapultImpactFrame} from '../render/catapult-effect-art';
+import {BuildingDamageSmoke,DAMAGE_SMOKE_ART} from '../render/building-damage-smoke';
+import {destructionPose,destructionFrame,BUILDING_DESTRUCTION_ART,DESTRUCTION_WIDTHS} from '../render/building-destruction-effects';
 import {RocketFlameAttacks,ROCKET_FLAME_ATTACK,ROCKET_FLAME_ART,ROCKET_GROUND_FLAME_ART as ground,rocketFlamePose,rocketGroundFlamePose,
-  rocketResidualFrame,prepareRocketFlameArt,prepareRocketGroundFlameArt} from '../render/rocket-flame';
-import {prepareRocketAfterglowArt} from '../render/rocket-afterglow-art';
-import {prepareRocketEdgeShadow} from '../render/rocket-edge-shadow';
+  rocketResidualFrame} from '../render/rocket-flame';
 import {RocketContactTrails} from '../render/rocket-contact-trails';
 import type {CityArt} from './buildings';
 import type {BuildingView} from '../render/building-view';
 
 type Context=CanvasRenderingContext2D;
 type Point={x:number;y:number};
-const make=(width:number,height:number)=>Object.assign(document.createElement('canvas'),{width,height});
-
+// Burst frames are drawn by both Pixi and Canvas. Give each its own texture
+// boundary so that filtering a fractional destination cannot sample its neighbour.
+async function burstFrames(key:string){
+  const a=BUILDING_DESTRUCTION_ART;
+  const density=effectDensity();
+  const tiles=await effectTiles(key,a.frames,a.columns,density);
+  const frames=tiles.map(tile=>{
+    const {width,height}=tile.source;
+    const canvas=Object.assign(document.createElement('canvas'),{width,height});
+    paintTile(canvas.getContext('2d')!,tile,0,0,width,height);
+    return canvas;
+  });
+  images.release([effectUrl(key,density)]);
+  return frames;
+}
 export class EffectArt {
   archer=new ArcherEffectArt();
-  stone!:ReturnType<typeof prepareCatapultEffectArt>;
-  smoke!:ReturnType<typeof prepareDamageSmokeArt>;
-  fire!:ReturnType<typeof prepareDestructionArt>;
-  flame!:NonNullable<ReturnType<typeof prepareRocketEdgeShadow>>;
-  async load(){
-    const sources=[CATAPULT_ASSEMBLY.ball,CATAPULT_IMPACT_ART.url,DAMAGE_SMOKE_ART.url,
-      BUILDING_DESTRUCTION_ART.url,ROCKET_FLAME_ART.url,ground.url,ground.trailArt.url];
-    const [ball,impact,haze,fire,beam,contact,trail]=await images.group(sources);
-    const density=Math.max(1,Math.min(2,globalThis.devicePixelRatio||1));
-    this.stone=prepareCatapultEffectArt(ball,impact,density,make);
-    this.smoke=prepareDamageSmokeArt(haze,density,make);
-    this.fire=prepareDestructionArt(fire,density,make);
-    this.flame=prepareRocketEdgeShadow(prepareRocketFlameArt(beam,density,make),
-      prepareRocketGroundFlameArt(contact,density,make),prepareRocketAfterglowArt(trail,density,make),make)!;
-    images.release(sources);
-    await this.archer.preload();
+  stone!:Tile;
+  impacts!:Tile[];
+  smoke!:{width:number;height:number;frames:Tile[]}[];
+  fire!:HTMLCanvasElement[][];
+  hq!:HTMLCanvasElement[];
+  intro!:Tile;
+  flame!:{beam:Tile[];fire:Tile[];residual:Tile[]};
+  private smokeReady?:Promise<void>;
+  loadSmoke(){
+    if(!this.smokeReady)this.smokeReady=this.loadSmokeSheets().catch(error=>{this.smokeReady=undefined;throw error;});
+    return this.smokeReady;
+  }
+  private async loadSmokeSheets(){
+    const a=DAMAGE_SMOKE_ART;
+    this.smoke=await Promise.all(a.widths.map(async(width,i)=>({
+      width,height:width*a.frameHeight/a.frameWidth,frames:await effectTiles('smoke-'+i,a.frames,a.columns)
+    })));
+  }
+  // Cache each family separately. After a partial load, visiting a different
+  // town adds its towers without rebuilding the shared destruction frames.
+  private readonly groups=new Map<string,Promise<void>>();
+  private once(key:string,load:()=>Promise<void>){
+    const previous=this.groups.get(key);
+    if(previous)return previous;
+    const task=load().catch(error=>{this.groups.delete(key);throw error;});
+    this.groups.set(key,task);
+    return task;
+  }
+  async load(progress?:(fraction:number)=>void,towers?:readonly number[]){
+    const tasks:{ready:Promise<void>;weight:number}[]=[];
+    const add=(key:string,weight:number,load:()=>Promise<void>)=>tasks.push({ready:this.once(key,load),weight});
+    const uses=(type:number)=>!towers||towers.includes(type);
+    add('destruction',3,async()=>{
+      this.fire=await Promise.all(DESTRUCTION_WIDTHS.map((_,i)=>burstFrames('break-'+i)));
+    });
+    add('headquarters',2,async()=>{this.hq=await burstFrames('headquarters');});
+    add('shards',1,async()=>{[this.intro]=await effectTiles('shards',1,1);});
+    add('smoke',1,()=>this.loadSmoke());
+    if(uses(BUILDING.archer))add('archer',1,()=>this.archer.preload());
+    if(uses(BUILDING.catapult))add('catapult',1,async()=>{
+      const a=CATAPULT_IMPACT_ART;
+      [[this.stone],this.impacts]=await Promise.all([effectTiles('stone',1,1),effectTiles('impact',a.frames,a.columns)]);
+    });
+    if(uses(BUILDING.flame))add('flame',10,async()=>{
+      const beam=ROCKET_FLAME_ART,trail=ground.trailArt;
+      const [sweep,contact,residual]=await Promise.all([
+        effectTiles('sweep',beam.frames,beam.columns),effectTiles('fire',ground.frames,ground.columns),
+        effectTiles('embers',trail.frames,trail.columns,Math.min(1.5,effectDensity()))
+      ]);
+      this.flame={beam:sweep,fire:contact,residual};
+    });
+    const total=tasks.reduce((sum,t)=>sum+t.weight,0);
+    let complete=0;
+    await Promise.all(tasks.map(async({ready,weight})=>{
+      await ready;complete+=weight;progress?.(complete/total);
+    }));
   }
 }
 
@@ -82,8 +135,8 @@ export class Effects {
       if(!round)return;
       const hit=this.art.archer.impact(round,archerImpactFrame(age,round));
       if(!hit)return;
-      const {source:r,dx,dy}=hit.frame,k=ARCHER_ART_SCALE;
-      c.drawImage(hit.image,r.x,r.y,r.width,r.height,p.x+dx*k,p.y+dy*k,r.width*k/4,r.height*k/4);
+      const {source:r,frame:{source:original,dx,dy}}=hit,k=ARCHER_ART_SCALE;
+      c.drawImage(hit.image,r.x,r.y,r.width,r.height,p.x+dx*k,p.y+dy*k,original.width*k/4,original.height*k/4);
     }));
   readonly bolts=new SanguoCrossbowEffects(this.state,kind=>
     this.surface<Parameters<CrossbowSurface['paint']>>((c,p,a,t,seed,distance)=>{
@@ -92,13 +145,14 @@ export class Effects {
     }));
   readonly stones=new SanguoCatapultEffects(this.state,kind=>
     this.surface<Parameters<CatapultSurface['paint']>>((c,p,_,age,mouth)=>{
-      const art=this.art.stone;
+      const art=CATAPULT_IMPACT_ART;
       if(kind==='impact'){
         const i=catapultImpactFrame(age);
-        if(i>=0)c.drawImage(art.frames[i],p.x-art.impactWidth*.5,p.y-art.impactHeight*CATAPULT_IMPACT_ART.anchorY,art.impactWidth,art.impactHeight);
+        const h=art.width*art.frameHeight/art.frameWidth;
+        if(i>=0)paintTile(c,this.art.impacts[i],p.x-art.width*.5,p.y-h*art.anchorY,art.width,h);
         return;
       }
-      const w=art.stoneWidth,h=art.stoneHeight;
+      const h=CATAPULT_STONE_HEIGHT,w=h*933/936;
       c.translate(p.x-w/2,p.y-h/2);
       if(mouth){
         c.beginPath();c.moveTo(-1,-1000);c.lineTo(w+1,-1000);
@@ -108,10 +162,10 @@ export class Effects {
         }
         c.closePath();c.clip();
       }
-      c.drawImage(art.stone,0,0,w,h);
+      paintTile(c,this.art.stone,0,0,w,h);
     }));
   readonly smoke=new BuildingDamageSmoke(this.state,size=>this.surface((c,p:Point,frame:number,opacity:number)=>{
-    const a=this.art.smoke[size];c.globalAlpha=opacity;c.drawImage(a.frames[frame],p.x-a.width/2,p.y-a.height,a.width,a.height);
+    const a=this.art.smoke[size];c.globalAlpha=opacity;paintTile(c,a.frames[frame],p.x-a.width/2,p.y-a.height,a.width,a.height);
   }));
   private readonly bursts=new Map<BuildingView,{pose:ReturnType<typeof destructionPose>;born:number}>();
   hasBurst(site:BuildingView){return this.bursts.has(site);}
@@ -120,14 +174,13 @@ export class Effects {
     if(!burst)return;
     const {pose,born}=burst,frame=destructionFrame(pose,(tick-born)*STEP_MS);
     if(frame>=BUILDING_DESTRUCTION_ART.frames){this.bursts.delete(site);return;}
-    const set=this.art.fire[pose.size];
-    const image=frame<0?set.intro:set.frames[frame];
+    const image=frame<0?this.art.intro.image:(site.type===14?this.art.hq:this.art.fire[pose.size])[frame];
     if(image)c.sprite(image,{x:pose.x,y:pose.y,width:pose.w,height:pose.h});
   }
   readonly trails=new RocketContactTrails(this.state,()=>this.surface((c,p:Point&{flowFrame:number;bornFrame:number;isFinal:boolean},scale:number,alpha:number,t:number)=>{
     const i=rocketResidualFrame(p.flowFrame,p.bornFrame,this.state.now/25,t,p.isFinal);
     const w=ground.cacheWidth*scale,h=ground.cacheHeight*ground.heightScale*scale;
-    c.globalAlpha=alpha;c.drawImage(this.art.flame.residual[i],p.x-w*ground.anchorX,p.y-h*ground.anchorY,w,h);
+    c.globalAlpha=alpha;paintTile(c,this.art.flame.residual[i],p.x-w*ground.anchorX,p.y-h*ground.anchorY,w,h);
   },this.wakes));
 
   constructor(private readonly art:EffectArt,private readonly city:CityArt,private readonly sites:BuildingView[],private scene:Scenario){
@@ -239,9 +292,9 @@ export class Effects {
     for(const {beam,end} of flames){
       if(beam&&beam.length>0){
         c.save();c.globalAlpha*=beam.opacity;c.translate(beam.x,beam.y);c.rotate(beam.angle*Math.PI/180);
-        c.drawImage(this.art.flame.beam[beam.frame],0,0,beam.length,beam.width);c.restore();
+        paintTile(c,this.art.flame.beam[beam.frame],0,0,beam.length,beam.width);c.restore();
       }
-      if(end?.height)c.drawImage(this.art.flame.fire[end.frame],end.x,end.y,end.width,end.height);
+      if(end?.height)paintTile(c,this.art.flame.fire[end.frame],end.x,end.y,end.width,end.height);
     }
     for(const render of this.draws)render(c);
     if(!showNumbers)c.save();

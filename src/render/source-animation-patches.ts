@@ -2,8 +2,6 @@
 import type {HighResolutionBuildingFrames} from "./governor-flag-animation";
 type Sheet={url:string;hd:HighResolutionBuildingFrames};
 
-// Keep the integer frame metadata in a static asset. Browsers can decode it
-// as JSON without compiling a large object literal on each code revision.
-const response=await fetch('/assets/animation-frames.json');
-if(!response.ok)throw Error('建筑动画数据加载失败');
-export const SOURCE_ANIMATION_PATCHES:Readonly<Record<number,Sheet>>=await response.json();
+// Offline bake and art checks only. The player receives display-size frames.
+import patches from '../../tools/data/animation-frames.json';
+export const SOURCE_ANIMATION_PATCHES=patches as unknown as Readonly<Record<number,Sheet>>;

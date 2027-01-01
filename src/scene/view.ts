@@ -5,9 +5,10 @@ import {FIELD_SHEETS} from '../assets/troops';
 import {FIELD_ATLAS,BEAST_CELL,BEAST_GRID,BEAST_X,BEAST_Y,beastDirection,beastPose,beastPhase} from '../render/field-units';
 import {GroundMarks,prepareSplatArt} from './casualties';
 import {catalog} from '../catalog';
-import {BUILDING} from '../core/ids';
+import {BUILDING,TROOP_IDS} from '../core/ids';
+import type {BattleRoster} from '../battle/roster';
 import {YardGuides} from '../render/yard-guides';
-import {SANGUO_BACKGROUND as ground} from '../render/sanguo-background';
+import {SANGUO_BACKGROUND as ground,courtyardRect} from '../render/sanguo-background';
 import {STEP_MS,type Scenario,type Snapshot} from '../battle/raid';
 import {starRow,starColumn} from './star-poses';
 import {CityArt} from './buildings';
@@ -35,15 +36,43 @@ export class Art {
   readonly splats=prepareSplatArt();
   readonly city:CityArt;
   constructor(resources:WarehouseResources={}){this.city=new CityArt(resources);}
-  async load(progress?:(fraction:number)=>void){
-    const urls=[ground.url,small,large,glide,strike,FIELD_ATLAS];
-    for(let i=1;i<=14;i++)if(i!==13&&i!==12)urls.push(catalog.sprites['C'+i].url);
+  private battle?:Promise<void>;
+  async loadCity(progress?:(fraction:number)=>void){
+    const urls=[ground.url,large];
     let city=0,other=0;
-    const report=()=>progress?.(.75*city+.25*other/(urls.length+2));
+    const report=()=>progress?.(.5*city+.5*other/(urls.length+1));
     const complete=()=>{other++;report();};
     await Promise.all([loadBuildingWorkArt().then(art=>{this.work=art;complete();}),
-      this.city.load(value=>{city=value;report();}),this.effects.load().then(complete),...urls.map(async url=>{
+      this.city.load(value=>{city=value;report();}),...urls.map(async url=>{
       this.images.set(url,await images.load(url));complete();
+    })]);
+  }
+  // Only damaged, surviving buildings emit smoke. A battle can damage any
+  // building, so it always waits for these sheets before the first tick.
+  async prepareDamage(buildings:Scenario['buildings']){
+    if(buildings.some(b=>b.hp>0&&b.hp<(b.maxHp??b.hp)))await this.effects.loadSmoke();
+  }
+  get hasOverview(){return this.images.has(ground.overview);}
+  async loadOverview(){
+    if(this.hasOverview)return;
+    this.images.set(ground.overview,await images.load(ground.overview));
+  }
+  loadBattle(progress?:(value:number)=>void,roster?:BattleRoster){
+    if(roster)return this.loadCombatSheets(progress,roster);
+    if(!this.battle)this.battle=this.loadCombatSheets(progress).catch(error=>{this.battle=undefined;throw error;});
+    return this.battle;
+  }
+  private async loadCombatSheets(progress?:(value:number)=>void,roster?:BattleRoster){
+    const urls=[small];
+    for(const key of roster?.troops??TROOP_IDS){
+      if(key==='C13')urls.push(glide,strike);
+      else urls.push(key==='C12'?FIELD_ATLAS:catalog.sprites[key].url);
+    }
+    let units=0,effects=0;
+    const report=()=>progress?.(.35*units/urls.length+.65*effects);
+    await Promise.all([this.effects.load(value=>{effects=value;report();},roster?.towers),...urls.map(async url=>{
+      this.images.set(url,await images.load(url));
+      units++;report();
     })]);
   }
   get(url:string){return this.images.get(url)!;}
@@ -111,13 +140,12 @@ export class BattleView {
     this.effects.accept(s);this.frame=s;
   }
 
-  draw(c:WorldRenderer,fx:Context,labels=true,tail=0){
+  draw(c:WorldRenderer,fx:Context,labels=true,tail=0,zoom=1){
     const {units,buildings}=this.frame,tick=this.frame.tick+tail,city=this.art.city;
     city.at(tick*STEP_MS);
     c.layer('ground');
-    const terrain=this.art.get(ground.url);
-    c.sprite(terrain,{x:ground.sourceWorldOrigin.x-ground.courtyardCenter.x,
-      y:ground.sourceWorldOrigin.y-ground.courtyardCenter.y,width:terrain.width,height:terrain.height});
+    const terrain=(zoom===.5&&this.art.get(ground.overview))||this.art.get(ground.url);
+    c.sprite(terrain,courtyardRect);
     this.yard?.paint(c,tick*STEP_MS);
     this.marks.draw(c,tick);
     const order:number[]=[];

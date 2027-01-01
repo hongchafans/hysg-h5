@@ -4,7 +4,7 @@ import {parseCityOrder} from '../src/protocol/city-order';
 import {LocalWorldError} from './errors';
 import {updateQuests} from '../src/core/quests';
 import {cityOrder,progress} from './city';
-import {prepareAttack,settle,scout,commitDrop,DropReplay} from './campaign';
+import {prepareAttack,settle,scout,scoutRoster,commitDrop,DropReplay} from './campaign';
 import type {Catalog} from '../src/catalog';
 import {WORLD_VERSION, assertPlayerSave, validateWorld} from '../src/core/save';
 import {attackLootHandler} from '../src/data/original-persistence.js';
@@ -251,7 +251,10 @@ export class LocalPlayerWorld {
         const {blocked}=await this.neighbour(world,actor,target,now);
         const preview=structuredClone(yard);
         progress(preview,catalog,now);
-        try{return {buildings:scout(preview,catalog).buildings,blocked};}
+        try{
+          const {buildings}=scout(preview,catalog);
+          return {buildings,blocked,roster:blocked?undefined:scoutRoster(home,preview,buildings)};
+        }
         catch(error){throw new LocalWorldError((error as Error).message,400);}
       }
       if(endpoint!=='city/march')throw new LocalWorldError('未知操作',404);

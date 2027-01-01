@@ -1,4 +1,4 @@
-// Full asset decode is opt-in because it keeps the original tower frames in memory.
+// Decode the shipped sprites. Master frame metadata is used only for assertions.
 // This file is a Node test. It never installs a browser hook or an HTTP route.
 import assert from 'node:assert/strict';
 import {compareWorld} from './pixi.mjs';
@@ -10,6 +10,7 @@ import {createCanvas,Image as Sprite,Path2D} from '@napi-rs/canvas';
 const bundle=await build({stdin:{contents:[
   "export * from './src/scene/view'",
   "export * from './src/render/world-renderer'",
+  "export * from './src/render/sanguo-background'",
   "export * from './src/battle/session'",
   "export * from './tests/simulation/config'",
   "export * from './src/render/catapult-attack-frames'",
@@ -20,7 +21,7 @@ const bundle=await build({stdin:{contents:[
   "export * from './src/render/building-flag-sheets'",
 ].join(';'),resolveDir:process.cwd(),loader:'ts'},write:false,bundle:true,format:'esm',platform:'node'});
 const local=url=>resolve('public'+decodeURIComponent(url.split('?')[0]));
-globalThis.fetch=async url=>({ok:true,json:async()=>JSON.parse(readFileSync(local(url),'utf8'))});
+globalThis.fetch=async url=>new Response(readFileSync(local(url)));
 globalThis.Path2D=Path2D;
 globalThis.HTMLImageElement=Sprite;
 globalThis.Image=class extends Sprite{
@@ -28,7 +29,7 @@ globalThis.Image=class extends Sprite{
   get src(){return super.src;}
 };
 globalThis.document={createElement:tag=>tag==='canvas'?createCanvas(1,1):{}};
-const {CanvasWorld,Art,BattleView,BattleSession,scenario,CATAPULT_ATTACK_HD,CATAPULT_ATTACK_HD_POSES,
+const {CanvasWorld,Art,BattleView,BattleSession,scenario,SANGUO_BACKGROUND:ground,CATAPULT_ATTACK_HD,CATAPULT_ATTACK_HD_POSES,
   catapultAttackFrame,APPROVED_BUILDING_TYPES,GOVERNOR_FLAG_FRAMES,SOURCE_ANIMATION_PATCHES,BUILDING_FLAG_SHEETS}=await import(
   'data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
 const art=new Art();
@@ -37,9 +38,54 @@ const verifyProgress=values=>{
   for(let i=0;i<values.length;i++)assert.ok(values[i]>=0&&values[i]<=1&&(!i||values[i]>=values[i-1]));
 };
 const assets=[];
-await art.load(value=>assets.push(value));
+await art.loadCity(value=>assets.push(value));
 verifyProgress(assets);
-assert.ok(assets.length>20);
+assert.ok(assets.length>=5);
+assert.equal(art.images.size,2);
+const terrain=JSON.parse(readFileSync('tools/data/ground-art.json','utf8'));
+assert.equal(ground.sha256,terrain.original);
+assert.equal(ground.url,'/assets/ground/courtyard.png?v='+terrain.original.slice(0,16));
+assert.equal(ground.overview,'/assets/ground/overview.png?v='+terrain.sha256.slice(0,16));
+assert.deepEqual([art.get(ground.url).width,art.get(ground.url).height],[3636,2226]);
+assert.deepEqual([ground.width,ground.height],[3636,2226]);
+assert.deepEqual([ground.sourceWorldOrigin.x-ground.courtyardCenter.x,
+  ground.sourceWorldOrigin.y-ground.courtyardCenter.y],[-1818,-1113]);
+await art.loadOverview();
+assert.deepEqual([art.get(ground.overview).width,art.get(ground.overview).height],[1818,1113]);
+assert.equal(art.effects.flame,undefined);
+await art.prepareDamage([{hp:0,maxHp:20},{hp:20,maxHp:20}]);
+assert.equal(art.effects.smoke,undefined);
+const damaged=new Art();
+await damaged.prepareDamage([{hp:19,maxHp:20}]);
+assert.equal(damaged.effects.smoke[2].frames.length,48);
+// The first target has only the starting types. A later target can need
+// additional towers and troops without re-decoding the destruction frames.
+const limited=new Art(),firstRoster={troops:['C1','C2'],towers:[21,20]};
+const partial=[];
+await limited.loadBattle(f=>partial.push(f),firstRoster);
+verifyProgress(partial);
+assert.equal(limited.effects.flame,undefined);
+assert.equal(limited.effects.impacts.length,52);
+assert.ok(limited.effects.archer.arrow);
+assert.equal(limited.images.size,3);
+const shared=limited.effects.hq;
+await limited.loadBattle(undefined,{troops:['C12','C13'],towers:[23]});
+assert.equal(limited.effects.hq,shared);
+assert.equal(limited.effects.flame.residual.length,1536);
+assert.equal(limited.images.size,6);
+await limited.loadBattle(undefined,firstRoster);
+assert.equal(limited.effects.hq,shared);
+const loaded=[];
+const combat=art.loadBattle(f=>loaded.push(f));
+assert.equal(combat,art.loadBattle());
+await combat;
+verifyProgress(loaded);
+assert.ok(loaded.length>16);
+assert.equal(art.effects.smoke[2].frames.length,48);
+assert.equal(art.effects.flame.residual.length,1536);
+assert.equal(art.effects.impacts.length,52);
+assert.equal(art.effects.archer.impact('first',10).source.width,75);
+assert.equal(art.effects.archer.impact('second',60).source.height,59);
 // A single centre sample misses the left edge entirely at this reduction.
 // A second, empty frame must also stay clear when reusing the scratch canvas.
 {
@@ -176,7 +222,8 @@ function checkStone(ms,loaded){
   const src=catapult.layers.body?.surface.source.layers[0].image;
   const pose=CATAPULT_ATTACK_HD.frameMap[catapultAttackFrame(ms)];
   assert.equal(CATAPULT_ATTACK_HD_POSES[pose].loaded,loaded);
-  assert.ok(String(src.src).endsWith('frame-'+String(pose).padStart(2,'0')+'.png'));
+  const frame=art.city.sprites.index.variants['20-1-normal'].body.frames[catapultAttackFrame(ms)];
+  assert.equal(src,art.city.sprites.sample(frame[0]).pixels);
 }
 checkStone(-1,true);
 art.city.at(0);

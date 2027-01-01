@@ -38,3 +38,14 @@ export class ImageStore {
 }
 
 export const images=new ImageStore();
+
+// Lossless display-size pixels. No resampling, colour filter or premultiplied
+// alpha arithmetic takes place when restoring the offline render.
+export function displayCanvas(width:number,height:number,rgba:Uint8Array){
+  if(width*height*4!==rgba.length)throw Error('显示图尺寸错误');
+  const canvas=document.createElement('canvas');
+  canvas.width=width;canvas.height=height;
+  const ctx=canvas.getContext('2d')!,image=ctx.createImageData(width,height);
+  image.data.set(rgba);ctx.putImageData(image,0,0);
+  return canvas;
+}

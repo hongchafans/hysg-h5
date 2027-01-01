@@ -4,6 +4,7 @@ import {images} from './assets/images';
 import type {Endpoint,RequestArgs,Result,Neighbour} from './protocol/game';
 import type {CityOrder} from './protocol/city-order';
 import {GameFlow} from './scene/game-flow';
+import {loadScene,type PrepareScene} from './scene/loading';
 import {shop} from './shop-panel';
 import {hatchery,housing,studyWindow} from './military-panels';
 import {openAlliance} from './alliance-panel';
@@ -14,14 +15,15 @@ import {collectable,productionAt} from './core/city-stock';
 import {ordinaryYardBounds,timeCost,workersOwned} from './core/city-rules';
 import {catalog} from './catalog';
 import {RESOURCE_LABELS,RESOURCE_NAMES,SANGUO_BUILDING_NAMES as names,SANGUO_TROOP_NAMES as units} from './sanguo-names';
-import {BUILDING as B,RESOURCE_IDS,type TroopId} from './core/ids';
+import {BUILDING as B,RESOURCE_IDS,TROOP_IDS,type TroopId} from './core/ids';
+import {battleRoster,expeditionRoster} from './battle/roster';
 import {troopLevels} from './core/level-values';
 import {calculateBaseLevel} from './core/experience';
 import {type Study} from './core/study';
 import {questWindow} from './quest-panel';
 import {Deployment} from './deployment';
 import {canDrop} from './battle/deploy';
-import {deploymentDiameter} from './battle/deployment-area';
+import {deploymentRing} from './battle/deployment-area';
 import {sanguoPlacementToIso as iso} from './core/geometry';
 import {practiceBattle,practiceRules} from './battle/practice';
 import {construction,buildingOptions} from './construction-panel';
@@ -120,7 +122,14 @@ export class Game {
     if(this.lifecycle.signal.aborted)return;
     // Weight completed phases, independently of connection speed or elapsed time.
     progress(.04);
-    await this.stage.load(fraction=>progress(.04+.40*fraction));
+    const resume=!!this.home.expedition;
+    let cityProgress=0,battleProgress=0;
+    const report=()=>progress(.04+(resume ? .2*(cityProgress+battleProgress):.4*cityProgress));
+    await Promise.all([
+      this.stage.load(value=>{cityProgress=value;report();}),
+      resume?this.stage.prepareBattle('attack',value=>{battleProgress=value;report();},expeditionRoster(this.home.expedition.scene))
+        :this.stage.prepareDamage(city(this.home).buildings)
+    ]);
     if(this.lifecycle.signal.aborted)return;
     this.drawCity();this.refresh();
     progress(.45);
@@ -159,7 +168,10 @@ export class Game {
       // A resource transfer or recruit completion must not restart every
       // animation or rebuild the city. Reconcile just the warehouse fill.
       if(this.layoutRevision===(this.home.layoutRevision??0))this.stage.updateStock(this.home.resources,ordinaryYardBounds(this.home.storedata));
-      else this.drawCity();
+      else{
+        await this.stage.prepareDamage(city(this.home).buildings);
+        if(!this.lifecycle.signal.aborted)this.drawCity();
+      }
     }finally{this.saving=false;this.refresh();}
   }
   private drawCity(){
@@ -256,7 +268,7 @@ export class Game {
     this.cursor=p;
     if(this.target){
       const point=iso(p.x,p.y),total=this.bucket?.total??0;
-      this.stage.zone=total?{...point,diameter:deploymentDiameter(total),
+      this.stage.zone=total?{...point,...deploymentRing(total),
         valid:canDrop(point,total,this.target.buildings,catalog,this.stage.health)}:undefined;
       return;
     }
@@ -425,23 +437,36 @@ export class Game {
     }
     if(!list.childElementCount)text(list,'附近没有其他城池');
   }
-  private async scout(b:Neighbour){
+  private async enterScene(title:string,prepare:PrepareScene){
     if(this.saving||this.flow.mode!=='city')return;
     this.saving=true;
-    try{
-      const {buildings,blocked}=await this.request('city/scout',{baseid:b.baseid});
-      close();this.stage.center();this.cursor=undefined;
-      this.flow.scout({baseid:b.baseid,name:b.username,buildings},!!blocked);
-      this.stage.city(buildings,{},new Map(),this.now());
-      this.defense=defensePercent(buildings);
-      if(blocked){
-        this.bucket=undefined;this.stage.zone=undefined;
-        orders.replaceChildren();orders.className='';orders.hidden=false;
-        text(orders,b.username,'strong');
-        text(orders,'仅可侦察 · '+blocked,'span');
-        button('返回主城',()=>this.returnHome(),orders);
-      }else this.showBucket();
-    }finally{this.saving=false;this.refresh();}
+    try{await loadScene(title,this.lifecycle.signal,prepare);}
+    finally{
+      this.saving=false;
+      if(!this.lifecycle.signal.aborted)this.refresh();
+    }
+  }
+  private scout(b:Neighbour){
+    return this.enterScene('正在载入目标城池',async(progress,signal)=>{
+      const {buildings,blocked,roster}=await this.request('city/scout',{baseid:b.baseid});
+      signal.throwIfAborted();
+      progress(.05);
+      if(blocked)await this.stage.prepareVisit(buildings);
+      else await this.stage.prepareBattle('attack',value=>progress(.05+.95*value),roster);
+      return ()=>{
+        close();this.stage.center();this.cursor=undefined;
+        this.flow.scout({baseid:b.baseid,name:b.username,buildings,roster},!!blocked);
+        this.stage.city(buildings,{},new Map(),this.now());
+        this.defense=defensePercent(buildings);
+        if(blocked){
+          this.bucket=undefined;this.stage.zone=undefined;
+          orders.replaceChildren();orders.className='';orders.hidden=false;
+          text(orders,b.username,'strong');
+          text(orders,'仅可侦察 · '+blocked,'span');
+          button('返回主城',()=>this.returnHome(),orders);
+        }else this.showBucket();
+      };
+    });
   }
   private showBucket(){
     this.stage.zone=undefined;this.bucket=undefined;
@@ -466,7 +491,7 @@ export class Game {
     this.saving=true;orders.inert=true;
     try{
       if(!this.scene){
-        await this.request('city/march',{baseid:this.target!.baseid,point,army});
+        await this.request('city/march',{baseid:this.target!.baseid,point,army,roster:this.target!.roster});
         this.launch(this.home.expedition.scene);
       }else{
         const tick=await this.stage.hold();
@@ -478,6 +503,12 @@ export class Game {
     }finally{this.saving=false;orders.inert=false;this.stage.resume();}
   }
   private practice(id:string){
+    return this.enterScene('正在载入演武场',async progress=>{
+      await this.stage.prepareBattle('practice',progress,battleRoster(this.sites,TROOP_IDS));
+      return ()=>this.choosePractice(id);
+    });
+  }
+  private choosePractice(id:string){
     const h=this.home,levels=troopLevels(h);
     const rules=practiceRules(h.buildingdata[id].l,levels,catalog);
     openPractice(rules,(army,direction)=>{

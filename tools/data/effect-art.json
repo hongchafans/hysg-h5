@@ -1,0 +1,328 @@
+{
+  "masters": {
+    "/assets/buildings/catapult/projectile.png": "685f2430af9829c7e2f3dbaa45d4b43fdaa938e5acd40bef410d8db5d7af8be6",
+    "/assets/buildings/catapult/impact.png": "e15ed68a292020a760f9ebd8cbbed61090cd99d74a4f4235d4ae729f6dde2153",
+    "/assets/effects/damage-haze.png": "6a0b6ed52464d639672fcd60e5ac9881fa31199729b527ef8a1b8cb4037bc357",
+    "/assets/effects/destruction.png": "84c1a8e0a7d40788ef4fb5e3da596347857393e0b085009a3c566d5e5e242441",
+    "/assets/buildings/fire-tower/flame-sweep.png": "830cfd9d59ec824927451751c9e560d6b6e595d4fbf8c74a597f38f8f6080f33",
+    "/assets/buildings/fire-tower/flame-column.png": "2cb465781db2aa55b3a3a17bb90ae2d2d524fe15917f0c40513da1918f725b82",
+    "/assets/buildings/fire-tower/flame-wake.png": "758defe3196d749dfd11036dc343ed0302ae878f3be546db34686b82b99a127e",
+    "/assets/buildings/archer-tower/arrow.png": "77f7d169736a7ed5a6db6afd3f4538dadeacbefa0dfb6ef2e25b82e4dbaa1b4a",
+    "/assets/buildings/archer-tower/impact-first.png": "797987cf3b9ac3ac393cfd278ac759f896eb8c0e36c114aeaf06af070daaa69a",
+    "/assets/buildings/archer-tower/impact-second.png": "86c8597d044ef658f6d8f3d1eece467585d598dd124f109313418f14b068eb63"
+  },
+  "files": {
+    "/assets/effects/density-100/stone.png": {
+      "sha256": "13bbbb5b1f6cf82f57d1132b06c48d76eda93bcf3e9a19b97ea9da7464e2fc66",
+      "bytes": 779
+    },
+    "/assets/effects/density-100/impact.png": {
+      "sha256": "9830f143061cdcd422586422b0b53f07891bfcaf4d81476aaaaa2733b5065f83",
+      "bytes": 85550
+    },
+    "/assets/effects/density-100/smoke-0.png": {
+      "sha256": "a56bb6bd58f48a9403e626d53c104e0682293de8af281fc36b1407827511ff4e",
+      "bytes": 163545
+    },
+    "/assets/effects/density-100/smoke-1.png": {
+      "sha256": "7416aac68f39b0ba212543ac79ecee1716e93cbf4ba1903cabbf4b111401a2b8",
+      "bytes": 389443
+    },
+    "/assets/effects/density-100/smoke-2.png": {
+      "sha256": "5724bfda44c62c3dea2dd33ea8155ddfac3a51e09b2b39e2f1104dac92259baf",
+      "bytes": 741069
+    },
+    "/assets/effects/density-100/break-0.png": {
+      "sha256": "1e67a7eaf6e24d3bf2f8f1e1c1dc99202184e171266a112366ea5f523efd11b5",
+      "bytes": 149741
+    },
+    "/assets/effects/density-100/break-1.png": {
+      "sha256": "621cc15cecbb6f8ac41c0cdaa3a7c243751a26c48b6479de19710fba76ae2ca8",
+      "bytes": 655103
+    },
+    "/assets/effects/density-100/break-2.png": {
+      "sha256": "a658945449689e678f130b4e470b80727e5923e4ef3a9be13f1e5403ff6200db",
+      "bytes": 1027745
+    },
+    "/assets/effects/density-100/shards.png": {
+      "sha256": "7ba06d836b965837d924e904c6515f6b2cedfdf8688e2421014b56656315d294",
+      "bytes": 15554
+    },
+    "/assets/effects/density-100/headquarters.png": {
+      "sha256": "84c1a8e0a7d40788ef4fb5e3da596347857393e0b085009a3c566d5e5e242441",
+      "bytes": 1367845
+    },
+    "/assets/effects/density-100/sweep.png": {
+      "sha256": "c80d7d4104295fc3209e7dfe1007babb1cc3c3a14a42605fcc5a53ba902c6e95",
+      "bytes": 440560
+    },
+    "/assets/effects/density-100/fire.png": {
+      "sha256": "a40f77ae0de0d9b2c43549454361fc0821cdd3d6ade84c8c4727cb5c3fe4b0fd",
+      "bytes": 451397
+    },
+    "/assets/effects/density-100/embers.png": {
+      "sha256": "0aeacab6a3b6839205b54bf50cd3ea0703dd853c98195a3b8844c8cca1eb40e5",
+      "bytes": 4746658
+    },
+    "/assets/effects/density-100/arrow.png": {
+      "sha256": "c0cab375911844b180744aca94421b2881d50843582cfc24f5d36a90506f980c",
+      "bytes": 344
+    },
+    "/assets/effects/density-100/first.png": {
+      "sha256": "920ef20c4477ed5d17bd5fd11fd878d3fcaa8d160fb5446a57813e0e54a846ed",
+      "bytes": 113855
+    },
+    "/assets/effects/density-100/second.png": {
+      "sha256": "3036b598aecd601897bc3cfa7a9bad3915a09a0f1581cf869a8ce62a28eefbbb",
+      "bytes": 280883
+    },
+    "/assets/effects/density-125/stone.png": {
+      "sha256": "dddbf252e6188b4cc20f8b85cc7a084db8f207440c16abac271ffa1de0000783",
+      "bytes": 974
+    },
+    "/assets/effects/density-125/impact.png": {
+      "sha256": "af8af213dd4721d4637ffb13e15444e82fb029d8373d467065fd11d216d934b0",
+      "bytes": 124479
+    },
+    "/assets/effects/density-125/smoke-0.png": {
+      "sha256": "3311668e72d3adcf211884135bd9512280bf5153903eb46c1333e814550c0d80",
+      "bytes": 232652
+    },
+    "/assets/effects/density-125/smoke-1.png": {
+      "sha256": "c87d25b29420c4cea8c588984d40f273533ee30af6caf33cb5b33560052c5f83",
+      "bytes": 562526
+    },
+    "/assets/effects/density-125/smoke-2.png": {
+      "sha256": "b3200cd2401f8ae599baba1d3595cd0eec564bcde1e30222f7eb044e94db282d",
+      "bytes": 1065448
+    },
+    "/assets/effects/density-125/break-0.png": {
+      "sha256": "856a86dacac6edb611e160d2767c587186c23c3ed270ba9adc15daf60fc4c665",
+      "bytes": 225319
+    },
+    "/assets/effects/density-125/break-1.png": {
+      "sha256": "77305b9a80d2718bc08428aaf93cc0787f5bc9709898d56cfa43dc173f1a4906",
+      "bytes": 962352
+    },
+    "/assets/effects/density-125/break-2.png": {
+      "sha256": "5bf71b233489639d23aad7275ba9e6bbb054a5434e0dab1304398080cab8396c",
+      "bytes": 1418027
+    },
+    "/assets/effects/density-125/shards.png": {
+      "sha256": "5fe8063f66bed877bf9ed720fab45b12244b1208ac8fd3ca9019f024b16ac057",
+      "bytes": 19845
+    },
+    "/assets/effects/density-125/headquarters.png": {
+      "sha256": "84c1a8e0a7d40788ef4fb5e3da596347857393e0b085009a3c566d5e5e242441",
+      "bytes": 1367845
+    },
+    "/assets/effects/density-125/sweep.png": {
+      "sha256": "bc6653fc5c3c6e47ce7fb66da8624c0e597482221c8df068cdeae480de873d99",
+      "bytes": 553370
+    },
+    "/assets/effects/density-125/fire.png": {
+      "sha256": "c9dcb1d9e48c9e87eecd2c08b3cd7fbd1e448c4f06e9f89bb0fdf4193a7cf349",
+      "bytes": 678786
+    },
+    "/assets/effects/density-125/embers.png": {
+      "sha256": "69c61e72f92eb656702b10f98d8fe7f5b5fc9767d4534f59d12b2c612f43ea29",
+      "bytes": 7020377
+    },
+    "/assets/effects/density-125/arrow.png": {
+      "sha256": "6ef60e9e73deb038bbc5d39fabaa5e76881cdfddb67e2656c92d8f671847275a",
+      "bytes": 590
+    },
+    "/assets/effects/density-125/first.png": {
+      "sha256": "0ca4ee1f33e091fec0fa76e912cac02c3e95077496fda5e28b21a9415b490e6d",
+      "bytes": 164108
+    },
+    "/assets/effects/density-125/second.png": {
+      "sha256": "010bc7a99af310d7e457913bb313470db9b7c602ab2153c31beea9e1439251a8",
+      "bytes": 406213
+    },
+    "/assets/effects/density-150/stone.png": {
+      "sha256": "9289967261a10b6e207cab9184bb95f8a76a3ee04092b43e173354623f421e41",
+      "bytes": 1314
+    },
+    "/assets/effects/density-150/impact.png": {
+      "sha256": "adc26f95e32b180d5093245cf50ed0b00cf2c2f10c8b3ddb2b0021ad0161ba8c",
+      "bytes": 164487
+    },
+    "/assets/effects/density-150/smoke-0.png": {
+      "sha256": "b4ec4596df9496174650f1fd7fdd02feeec19b64e9c2aac7a574d510375543af",
+      "bytes": 310265
+    },
+    "/assets/effects/density-150/smoke-1.png": {
+      "sha256": "5724bfda44c62c3dea2dd33ea8155ddfac3a51e09b2b39e2f1104dac92259baf",
+      "bytes": 741069
+    },
+    "/assets/effects/density-150/smoke-2.png": {
+      "sha256": "cd0260441bb3ed87e234ee9cdaff0d5e96d7fb519e34adbfbeed8b3021e74a3f",
+      "bytes": 1425529
+    },
+    "/assets/effects/density-150/break-0.png": {
+      "sha256": "05412fae9720069a7fc5c375547e160126bbb96f210f88de02c34bfaa64a0457",
+      "bytes": 311180
+    },
+    "/assets/effects/density-150/break-1.png": {
+      "sha256": "0d770fb67daf9f5ff11a96c258a3c0bf0a09def2ab230ebe9c6bcd533aae7328",
+      "bytes": 1309750
+    },
+    "/assets/effects/density-150/break-2.png": {
+      "sha256": "5bf71b233489639d23aad7275ba9e6bbb054a5434e0dab1304398080cab8396c",
+      "bytes": 1418027
+    },
+    "/assets/effects/density-150/shards.png": {
+      "sha256": "f810a583e421452456d2f582f9bd3d553f263442c846fc53781f3b9cc90bd2ec",
+      "bytes": 24275
+    },
+    "/assets/effects/density-150/headquarters.png": {
+      "sha256": "84c1a8e0a7d40788ef4fb5e3da596347857393e0b085009a3c566d5e5e242441",
+      "bytes": 1367845
+    },
+    "/assets/effects/density-150/sweep.png": {
+      "sha256": "08a3447d367b992f5e73aa6bf5465c1441264b0507c276868fd50726717f374e",
+      "bytes": 777117
+    },
+    "/assets/effects/density-150/fire.png": {
+      "sha256": "96bdad2ce2cc20f6014b94a95e22baeafaf56d544d5996383c4d314d0ebcb957",
+      "bytes": 954357
+    },
+    "/assets/effects/density-150/embers.png": {
+      "sha256": "a84ed6d128d9a0827a8ecb7cfe0f5a95b3341e73db871393be30c8d9d60a6933",
+      "bytes": 9161222
+    },
+    "/assets/effects/density-150/arrow.png": {
+      "sha256": "af436beda9a215fcf441f883b8aa59afb198dba29b20b67eb244795189031ef6",
+      "bytes": 709
+    },
+    "/assets/effects/density-150/first.png": {
+      "sha256": "cf7a44ee9a69072fa1c4441a40879b7d67f5697f1f86a28a497a8b1acf685898",
+      "bytes": 227578
+    },
+    "/assets/effects/density-150/second.png": {
+      "sha256": "26cc716b9f4791a1276fbdad3db9f54ea93d0358dc097a9c2b6a23c1460d7585",
+      "bytes": 564627
+    },
+    "/assets/effects/density-175/stone.png": {
+      "sha256": "00674d5f1c75ef5553eb8444c05f2611908f49df5ef1a03ffd0222b4864cd690",
+      "bytes": 1666
+    },
+    "/assets/effects/density-175/impact.png": {
+      "sha256": "0f01ff1462d665d3ea37b58a452c40fea3fca795da56a45178b8bc6ad70e5a1b",
+      "bytes": 211570
+    },
+    "/assets/effects/density-175/smoke-0.png": {
+      "sha256": "8bc772300cae2d7e4bee4be6c2880902d334b390eeb7d6aef69b4fd19ec96360",
+      "bytes": 397139
+    },
+    "/assets/effects/density-175/smoke-1.png": {
+      "sha256": "d192e0860564acda2edb39f75805667e501d0e8d033bac4b3dd0a70349ab4edc",
+      "bytes": 940857
+    },
+    "/assets/effects/density-175/smoke-2.png": {
+      "sha256": "5a45775256102f2b89e94ecd081f112eca3b48df6b7541ff9201e22f11fdcde4",
+      "bytes": 1826537
+    },
+    "/assets/effects/density-175/break-0.png": {
+      "sha256": "3f01c245198f753a2fb197b49b821a2f4833faecf0ce701b2743bfceb4494f2d",
+      "bytes": 407760
+    },
+    "/assets/effects/density-175/break-1.png": {
+      "sha256": "5bf71b233489639d23aad7275ba9e6bbb054a5434e0dab1304398080cab8396c",
+      "bytes": 1418027
+    },
+    "/assets/effects/density-175/break-2.png": {
+      "sha256": "5bf71b233489639d23aad7275ba9e6bbb054a5434e0dab1304398080cab8396c",
+      "bytes": 1418027
+    },
+    "/assets/effects/density-175/shards.png": {
+      "sha256": "e8b939d5ba38174c504e1f59f10c5d2b66adc801f558b9d136c084bc3084bf5a",
+      "bytes": 28358
+    },
+    "/assets/effects/density-175/headquarters.png": {
+      "sha256": "84c1a8e0a7d40788ef4fb5e3da596347857393e0b085009a3c566d5e5e242441",
+      "bytes": 1367845
+    },
+    "/assets/effects/density-175/sweep.png": {
+      "sha256": "b9719348dc2a9e06a1b4b4e9e4424b93d11acb36f74110edd544663f84018042",
+      "bytes": 911778
+    },
+    "/assets/effects/density-175/fire.png": {
+      "sha256": "f813f0de987326ee68e0f53bc81518cac7d1505fa8585be38be44e8bbc97e600",
+      "bytes": 1191594
+    },
+    "/assets/effects/density-175/arrow.png": {
+      "sha256": "77e4561d6f02f51cc7d53fa98f38fb5798c420891a845cf55d88dde82229bd94",
+      "bytes": 647
+    },
+    "/assets/effects/density-175/first.png": {
+      "sha256": "e2aff9dbd15309fe10aa3d12c464b6dfdd4e0c6aae76b5003427589ffdb9fbae",
+      "bytes": 292190
+    },
+    "/assets/effects/density-175/second.png": {
+      "sha256": "b1f7b3350ccd26152ed99b3518ca0b27e57f63c1a077fe1484423614af918956",
+      "bytes": 726400
+    },
+    "/assets/effects/density-200/stone.png": {
+      "sha256": "f813ab566d4e42965f576a6582b40c2ea743a7b5e22baff0f453082e6817f401",
+      "bytes": 2121
+    },
+    "/assets/effects/density-200/impact.png": {
+      "sha256": "f0e4e61b003cc8e9456d18c2b53f319def591b7e35718665d4a9b35105808e5e",
+      "bytes": 264037
+    },
+    "/assets/effects/density-200/smoke-0.png": {
+      "sha256": "f0a4c528dc1b9c48481e91fd8a5186b69185d7404d76b37664518175008f73ff",
+      "bytes": 492260
+    },
+    "/assets/effects/density-200/smoke-1.png": {
+      "sha256": "cc3cf9f222be2e2d60533e7c2a82cc5ac9e0678f171a123d5c5305e417e5bc33",
+      "bytes": 1179827
+    },
+    "/assets/effects/density-200/smoke-2.png": {
+      "sha256": "27cf3c76e6eb646067b90f799126294d51b9bab12e34f73c06c27cb90b9f934e",
+      "bytes": 2256857
+    },
+    "/assets/effects/density-200/break-0.png": {
+      "sha256": "e310c50684198f713d194c0bcc8d56e6901bc7ebf83018a5c6490ec7a5d05eaa",
+      "bytes": 516436
+    },
+    "/assets/effects/density-200/break-1.png": {
+      "sha256": "5bf71b233489639d23aad7275ba9e6bbb054a5434e0dab1304398080cab8396c",
+      "bytes": 1418027
+    },
+    "/assets/effects/density-200/break-2.png": {
+      "sha256": "5bf71b233489639d23aad7275ba9e6bbb054a5434e0dab1304398080cab8396c",
+      "bytes": 1418027
+    },
+    "/assets/effects/density-200/shards.png": {
+      "sha256": "4a1a0be345bf34bb3f50c7b4419a6c569b9e6ce4f023280c3cdd0dbcd6d1c82d",
+      "bytes": 33069
+    },
+    "/assets/effects/density-200/headquarters.png": {
+      "sha256": "84c1a8e0a7d40788ef4fb5e3da596347857393e0b085009a3c566d5e5e242441",
+      "bytes": 1367845
+    },
+    "/assets/effects/density-200/sweep.png": {
+      "sha256": "6b6b97a5da6a7ec58ca20c282ecd89ef3f9de65006f2bd55c276f436a7635d48",
+      "bytes": 1195025
+    },
+    "/assets/effects/density-200/fire.png": {
+      "sha256": "964508cd6b17cd59ee4f94724e9d3dbd6445f128cfeed186bc5b7fbe999e4113",
+      "bytes": 1500710
+    },
+    "/assets/effects/density-200/arrow.png": {
+      "sha256": "5fc714eda86dc39fc811b52817fc918c2a687891a020fbef30826d1e3ab01ac5",
+      "bytes": 793
+    },
+    "/assets/effects/density-200/first.png": {
+      "sha256": "8c637d2ff1d2bb09391dbe723c7b68adf512bf37ed4ac185696f29fcf33f0948",
+      "bytes": 370056
+    },
+    "/assets/effects/density-200/second.png": {
+      "sha256": "9ff7f28abda3e0a0e14f1082e265ca38ecc5fbf52db582f3056862895363b07c",
+      "bytes": 914209
+    }
+  }
+}

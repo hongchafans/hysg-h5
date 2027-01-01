@@ -20,10 +20,6 @@ const result=await build({
   ].map(path=>"export * from './src/"+path+"';").join('\n')},
   bundle:true,write:false,format:'esm',platform:'node'
 });
-globalThis.fetch=async path=>{
-  assert.equal(path,'/assets/animation-frames.json');
-  return {ok:true,json:async()=>JSON.parse(readFileSync(resolve(publicDir,path.slice(1)),'utf8'))};
-};
 const model=await import('data:text/javascript;base64,'+Buffer.from(result.outputFiles[0].contents).toString('base64'));
 const catalog=data('catalog.json');
 const original=index('bym-original');
@@ -69,11 +65,18 @@ for(const [type,urls] of effects) for(const url of urls) rows.push({type,role:'a
 function checkFile(url) {
   assert.ok(custom.has(url.split(/[?#]/)[0]),'Missing game asset '+url);
 }
+const masters={...JSON.parse(readFileSync(resolve(root,'tools/data/city-art.json'))).masters,
+  ...JSON.parse(readFileSync(resolve(root,'tools/data/effect-art.json'))).masters};
+function checkMaster(url){
+  const key=url.split(/[?#]/)[0];
+  assert.match(masters[key]??'',/^[a-f0-9]{64}$/,'Missing archived art '+url);
+  assert.ok(!custom.has(key),'Unexpected full-size art '+url);
+}
 for(const row of rows){
   assert.ok(model.isApprovedBuilding(row.type),'Unexpected art for building '+row.type);
-  checkFile(row.url);
+  checkMaster(row.url);
 }
-for(const url of model.DAMAGE_IMAGES) checkFile(url);
+for(const url of model.DAMAGE_IMAGES) checkMaster(url);
 // Catalog candidates are useful for comparing art, but not evidence that a file can be deleted.
 const catalogRefs=new Set();
 function originalImages(type) {

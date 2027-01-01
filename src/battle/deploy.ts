@@ -1,8 +1,8 @@
 import type {CityLayout} from '../core/city-layout';
 import {STEPS_PER_SECOND} from '../core/time';
-import {sanguoFootprintCenter,sanguoPlacementFromIso} from '../core/geometry';
+import {PLACEMENT_EPSILON,sanguoPlacementFromIso} from '../core/geometry';
 import {BUILDING,TROOP_IDS,troopId} from '../core/ids';
-import {deploymentDiameter,nativeDeploymentRadius} from './deployment-area';
+import {deploymentRing,nativeDeploymentRadius} from './deployment-area';
 import {weight,type Selection} from './army';
 import type {Building,Scenario} from './raid';
 import type {Point} from './contact';
@@ -33,21 +33,21 @@ export function population(army:Selection,levels:Selection,data:Catalog){
   return total;
 }
 
-// BASE.BuildingOverlap uses integer ellipse diameters and integer screen distance.
-// The centre and scatter are in projected map pixels, never window coordinates.
-function edge(angle:number,size:number){
-  return .5/Math.hypot(Math.cos(angle)/Math.trunc(size),Math.sin(angle)/Math.trunc(size*.5));
-}
-export function canDrop(p:Point,total:number,buildings:Building[],data:Catalog,hp?:ArrayLike<number>){
+// A roof, flag or health bar may project across clear ground behind a building.
+// Only the same ground footprint used for placement can block deployment.
+export function canDrop(p:Point,total:number,buildings:Building[],_data:Catalog,hp?:ArrayLike<number>){
   if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)||!(total>0))return false;
   const g=sanguoPlacementFromIso(p.x,p.y);
   if(Math.max(Math.abs(g.x),Math.abs(g.y))+Math.sqrt(1.25)*nativeDeploymentRadius(total)>1250)return false;
-  const size=deploymentDiameter(total);
+  // The projected 2:1 ellipse is a circle on the ground. The closest point
+  // on the complete rectangle covers sides and corners, including tangency.
+  const radius=deploymentRing(total).width/2+PLACEMENT_EPSILON;
+  const groundSquared=radius*radius/2;
   return !buildings.some((b,i)=>{
     if((hp?.[i]??b.hp)<=0)return false;
-    const c=sanguoFootprintCenter(b.footprint),dx=p.x-c.x,dy=p.y-c.y;
-    const angle=Math.atan2(dy,dx);
-    return Math.trunc(Math.hypot(dx,dy))<edge(angle,size)+edge(angle,data.buildings[b.type].size*.5);
+    const {x,y,width,height}=b.footprint;
+    const dx=Math.max(x-g.x,0,g.x-x-width),dy=Math.max(y-g.y,0,g.y-y-height);
+    return dx*dx+dy*dy<=groundSquared;
   });
 }
 

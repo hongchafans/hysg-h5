@@ -6,6 +6,8 @@ import {RESOURCE_IDS,BUILDING,TROOP_IDS} from '../src/core/ids';
 import {capacity,population,canDrop,makeWave,type Wave} from '../src/battle/deploy';
 import {soldier,weight,type Selection} from '../src/battle/army';
 import {cityBattlefield} from '../src/battle/city';
+import {battleRoster,expeditionRoster} from '../src/battle/roster';
+import type {Recruit} from '../src/core/recruitment';
 import {MAX_STEPS_PER_BATCH,STEPS_PER_SECOND} from '../src/core/time';
 import {ATTACK_TIMEOUT as ATTACK_TIMEOUT_SECONDS} from './original-player-rules.js';
 import type {Catalog} from '../src/catalog';
@@ -16,6 +18,13 @@ export function scout(defender:Data,catalog:Catalog){
     buildinghealthdata:defender.buildinghealthdata},catalog.buildings);
   if(!field.buildings.some(b=>b.type!==BUILDING.wall&&b.hp>0))throw Error('城池已被摧毁');
   return field;
+}
+// Both yards advance again at march time. Include anything in production
+// that could complete while the player is looking at the enemy city.
+export function scoutRoster(source:Data,defender:Data,buildings:Scenario['buildings']){
+  const queue:Recruit[]=source.recruits??[];
+  const troops=TROOP_IDS.filter(key=>source.monsters?.[key]>0||queue.some(q=>q.key===key));
+  return battleRoster(buildings,troops,defender.construction);
 }
 export function prepareAttack(body:Data,source:ArmyHome&Data,defender:Data,catalog:Catalog,seed:number){
   const {ids,buildings}=scout(defender,catalog);
@@ -28,6 +37,14 @@ export function prepareAttack(body:Data,source:ArmyHome&Data,defender:Data,catal
     const count=source.monsters?.[key]??0;
     for(let j=0;j<count;j++)scene.units.push(soldier(index+1,scene.units.length,levels,catalog));
   });
+  // A second tab may have changed the army since scouting. This optional
+  // check can only reject a stale preview. All rules use authoritative data.
+  if(body.roster!==undefined){
+    const actual=expeditionRoster(scene),ready=body.roster;
+    if(!Array.isArray(ready?.troops)||!Array.isArray(ready?.towers)||
+      actual.troops.some(key=>!ready.troops.includes(key))||actual.towers.some(type=>!ready.towers.includes(type)))
+      throw Error('兵力或城防已变化，请返回主城重新侦察');
+  }
   commitDrop(scene,body,source,catalog,0);
   return {ids,scene};
 }

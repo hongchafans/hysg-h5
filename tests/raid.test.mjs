@@ -581,6 +581,7 @@ test('Web Worker bridge runs the same 480-unit battle as direct execution throug
       }
       return hit(target,actor,amount);
     };
+    assert.equal(await call('prepare'),'ready');
     assert.deepEqual(await call({start:scene}),r.snapshot());
     const previous=new Map(),types=new Set(),fallen=new Set();
     let steps=0,shots=0;

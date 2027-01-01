@@ -1,5 +1,7 @@
 // Read-only audit of project art. Legacy /bym-original URLs use a separate catalog.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
 import { resolve, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -17,14 +19,41 @@ const inventory = publicFiles.filter(path=>path.startsWith('assets/')).map(path=
 const unmanagedFonts = publicFiles.filter(path=>!path.startsWith('assets/') && /\.(?:ttf|otf|woff2?|eot|ttc)$/i.test(path));
 const present = new Set(inventory);
 const refs = new Map();
+const city=JSON.parse(read('tools/data/city-art.json'));
+const effects=JSON.parse(read('tools/data/effect-art.json'));
+const ui=JSON.parse(read('tools/data/ui-art.json'));
+const overview=JSON.parse(read('tools/data/ground-art.json'));
+const archived=new Set(Object.keys({...city.masters,...effects.masters}).map(url=>url.slice('/assets/'.length)));
 function requireFile(key, origin) {
+  if(archived.has(key)){
+    assert.ok(!present.has(key),'Master in public directory '+key);
+    return;
+  }
   if (!refs.has(key)) refs.set(key, new Set());
   refs.get(key).add(origin);
 }
 
 // Only runtime sources count. A test or a document mentioning a discarded
 // filename must not keep the asset in the shipping set.
-const inputs = ['index.html','public/assets/animation-frames.json',
+function verify(key,record){
+  requireFile(key,'offline render');
+  const bytes=readFileSync(resolve(root,'public/assets',key));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),record.sha256,key);
+  if(record.bytes)assert.equal(bytes.length,record.bytes,key);
+  if(record.width){
+    assert.equal(bytes.readUInt32BE(16),record.width,key);
+    assert.equal(bytes.readUInt32BE(20),record.height,key);
+  }
+}
+verify('city.bin',city);
+verify('ground/overview.png',overview);
+verify('ground/courtyard.png',{sha256:overview.original});
+for(const [url,record] of Object.entries(effects.files))verify(url.slice('/assets/'.length),record);
+for(const [path,item] of Object.entries(ui))for(const [d,record] of Object.entries(item.sizes)){
+  const prefix=d==='1'?'':'density-'+Math.round(+d*100)+'/';
+  verify('ui/'+prefix+path,record);
+}
+const inputs = ['index.html','tools/data/animation-frames.json',
   ...files('src').filter(f=>/\.(?:[cm]?[jt]s|html|css|json)$/.test(f)).map(f=>'src/'+f),
   ...files('local-server').filter(f=>/\.[cm]?[jt]s$/.test(f)).map(f=>'local-server/'+f)];
 const fragments = new Set();

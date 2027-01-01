@@ -28,7 +28,9 @@ npm run dev
 ## 常用命令
 
 - `npm run check` 检查类型和素材，运行测试。
-- `npm run build` 构建客户端。
+- `npm run build` 构建客户端。普通构建直接使用项目内的显示尺寸素材。
+- `npm run check:scene` 检查两档地图缩放、建筑帧、战斗效果和 Pixi 与 Canvas 的离线对照。
+- `npm run art:bake` 从项目外的核对原图重新生成显示素材。原图目录和校验方式见[素材说明](docs/ASSETS.md)。
 - `npm run preview` 预览构建结果。请先停止开发服务，两者共用同一份存档。
 
 [开发进度](docs/STATUS.md) · [项目架构](docs/ARCHITECTURE.md) · [素材说明](docs/ASSETS.md) · [开发说明](CONTRIBUTING.md)

@@ -35,7 +35,7 @@ test('Practice unlocks cardinal approaches at level 3 and uses the actual yard c
 test('Each original arrow sends one mixed wave to the selected edge of the expanded yard',()=>{
   const signs=[[-1,-1],[1,-1],[1,1],[-1,1],[0,-1],[1,0],[0,1],[-1,0]];
   const buildings=yard(7),original=structuredClone(buildings);
-  const expanded={width:1220,height:980};
+  const expanded={width:1580,height:1240};
   for(const [direction,[sx,sy]] of signs.entries()){
     const scene=practiceBattle(buildings,expanded,{C1:470,C2:10},direction,{},catalog,123);
     assert.equal(scene.waves.length,1);

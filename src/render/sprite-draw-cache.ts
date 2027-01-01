@@ -1,7 +1,8 @@
 import {BitmapFilterCache} from './bitmap-filter-cache';
 import type {DirectSpriteLayer} from './governor-flag-animation';
 
-export type DirectSpriteSource={layers:ReadonlyArray<DirectSpriteLayer>;brightness:number;contentKey?:string;prepare?:()=>void};
+export type DirectSpriteSource={layers:ReadonlyArray<DirectSpriteLayer>;brightness:number;contentKey?:string;prepare?:()=>void;
+  display?:readonly [Sample,Sample]};
 export class SpriteContentKeys {
   private ids=new WeakMap<object,number>();private next=0;
   key(layers:ReadonlyArray<DirectSpriteLayer>,brightness:number):string|undefined {
@@ -12,7 +13,7 @@ export class SpriteContentKeys {
     })]);
   }
 }
-type Sample={pixels:HTMLCanvasElement;left:number;top:number};
+export type Sample={pixels:HTMLCanvasElement;left:number;top:number};
 /** Cache display pixels independent of placement. Moving/fading a
  * sprite only copies these pixels; it never changes its resolution or recipe. */
 export class SpriteDrawCache {
@@ -46,6 +47,7 @@ export class SpriteDrawCache {
     context.restore();
   }
   sample(source:DirectSpriteSource,a:number,d:number):Sample|undefined {
+    if(source.display&&a===d&&(a===1||a===.5))return source.display[a===1?0:1];
     a=Math.round(a*1e5)/1e5;d=Math.round(d*1e5)/1e5;
     if(!(a>0&&d>0))return;
     let left=Infinity,top=Infinity,right=-Infinity,bottom=-Infinity;

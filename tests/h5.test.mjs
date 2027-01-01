@@ -13,6 +13,7 @@ import {gameRoute} from '../tools/game-entry.mjs';
 const bundle=await build({stdin:{resolveDir:process.cwd(),loader:'ts',contents:[
   "export {initialHome} from './local-server/new-world'",
   "export {LocalPlayerWorld} from './local-server/world'",
+  "export {guestHandler} from './local-server/guests.mjs'",
   "export {BattleSession} from './src/battle/session'",
   "export {MAX_STEPS_PER_BATCH,STEPS_PER_SECOND} from './src/core/time'",
   "export {ATTACK_TIMEOUT} from './local-server/original-player-rules.js'",
@@ -20,7 +21,7 @@ const bundle=await build({stdin:{resolveDir:process.cwd(),loader:'ts',contents:[
   "export {productionAt,collectable,troopSpace} from './src/core/city-stock'",
   "export {LocalServerHost} from './src/data/local-server-host'",
 ].join(';')},bundle:true,platform:'node',format:'esm',write:false});
-const {initialHome,LocalPlayerWorld,BattleSession,LocalServerHost,landingHeight,productionAt,collectable,troopSpace,
+const {initialHome,LocalPlayerWorld,guestHandler,BattleSession,LocalServerHost,landingHeight,productionAt,collectable,troopSpace,
   MAX_STEPS_PER_BATCH,STEPS_PER_SECOND,ATTACK_TIMEOUT}=await import(
   'data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
 const data=JSON.parse(readFileSync('public/bym-original/offline-data.json','utf8'));
@@ -338,10 +339,42 @@ test('rejected orders cannot take troops or lock another city',async()=>{
     assert.deepEqual(f.home(1001),target);
   }
 });
+test('both orders permit the clear ground behind the tower even when the ring crosses its roof',async()=>{
+  const f=fixture(),baseid=f.home(1001).baseid,point={x:-293,y:-47},army={C1:1};
+  const {result:{roster}}=await f.send('city/scout',{baseid});
+  assert.deepEqual(roster,{troops:['C1','C2'],towers:[21,20]});
+  const before=f.home(),target=f.home(1001);
+  for(const stale of [{...roster,troops:['C1']},{...roster,towers:[21]}]){
+    await assert.rejects(f.send('city/march',{baseid,point,army,roster:stale}),/重新侦察/);
+    assert.deepEqual(f.home(),before);
+    assert.deepEqual(f.home(1001),target);
+  }
+  const {result:{id}}=await f.send('city/march',{baseid,point,army,roster});
+  assert.ok(id);
+  await f.send('city/drop',{id,point,army,tick:8});
+  assert.deepEqual(f.home().monsters,{C1:6,C2:3});
+  assert.deepEqual(f.home().expedition.scene.waves.map(w=>w.point),[point,point]);
+});
+test('scout preloads recruits and defenses that can complete before marching',async()=>{
+  const f=fixture(false,(uid,h)=>{
+    if(uid===1002)h.recruits=[{id:1,site:'9',key:'C13',count:1,end:1800000005,seconds:5,paid:100}];
+    if(uid===1001)h.construction=[{site:'99',type:23,level:1,X:340,Y:230,start:1800000000,end:1800000005}];
+  });
+  const baseid=f.home(1001).baseid;
+  const {result:{roster}}=await f.send('city/scout',{baseid});
+  assert.deepEqual(roster,{troops:['C1','C2','C13'],towers:[21,20,23]});
+  f.wait(6);
+  await f.send('city/march',{baseid,point:{x:0,y:500},army:{C1:1},roster});
+  const {scene}=f.home().expedition;
+  assert.ok(scene.buildings.some(b=>b.type===23));
+});
 test('scouting is read-only, one click commits only that bucket and live reinforcements replay exactly',async()=>{
   const f=fixture(),before=f.home(),target=f.home(1001),baseid=target.baseid;
   const preview=(await f.send('city/scout',{baseid})).result;
   assert.equal(preview.buildings.length,13);
+  // The old two small ellipses accepted this gap between the HQ and archer.
+  const overlap={x:-159,y:19};
+  await assert.rejects(f.send('city/march',{baseid,army:{C1:1},point:overlap}),/空地投兵/);
   assert.deepEqual(f.home(),before);assert.deepEqual(f.home(1001),target);
   for(const extra of [{directions:4},{point:{x:0,y:0}},{point:{x:1e6,y:0}},{point:null}]){
     await assert.rejects(f.send('city/march',{baseid,army:{C1:1},...extra}));
@@ -364,6 +397,7 @@ test('scouting is read-only, one click commits only that bucket and live reinfor
   assert.ok(landingHeight(22)>20);
   for(let i=0;i<2;i++)prior=session.handle({steps:8});
   const extra={id,tick:64,point:{x:402,y:-220},army:{C1:1,C2:1}};
+  await assert.rejects(f.send('city/drop',{...extra,point:overlap}),/空地投兵/);
   await assert.rejects(f.send('city/drop',{...extra,army:{C1:7}}));
   await assert.rejects(f.send('city/drop',{...extra,point:{x:0,y:0}}));
   assert.deepEqual(f.home(),first);
@@ -418,6 +452,65 @@ test('the local session selects one city and ignores mismatched snapshots',async
   });
   await assert.rejects(host.request('friends'),/不匹配/);
   assert.deepEqual(host.savedHome,session.savedHome);
+});
+
+test('guest cities survive a server restart and cannot share credentials or progress',async t=>{
+  const directory=mkdtempSync(join(tmpdir(),'hysg-guests-'));
+  let handler;
+  const server=createServer((req,res)=>handler(req,res));
+  server.listen(0,'127.0.0.1');await once(server,'listening');
+  t.after(()=>{
+    server.closeAllConnections();server.close();
+    assert.equal(dirname(directory),resolve(tmpdir()));
+    rmSync(directory,{recursive:true,force:true});
+  });
+  const origin='http://127.0.0.1:'+server.address().port;
+  const restart=()=>{handler=guestHandler({origin,directory,data,catalog});};
+  restart();
+  const session=async(cookie='')=>{
+    const res=await fetch(origin+'/local-game/session',{headers:{cookie}});
+    assert.equal(res.status,200);
+    const header=res.headers.get('set-cookie');
+    assert.match(header,/HttpOnly; SameSite=Lax/);
+    return {cookie:header.split(';')[0],...await res.json()};
+  };
+  const a=await session(),b=await session('hysg='+'1'.repeat(64));
+  assert.notEqual(b.cookie,'hysg='+'1'.repeat(64));
+  assert.notEqual(a.token,b.token);
+  const order=(cookie,token,from=origin)=>fetch(origin+'/local-game/request',{
+    method:'POST',headers:{cookie,origin:from,'content-type':'application/json',authorization:'Bearer '+token},
+    body:JSON.stringify({uid:1002,requestId:'wall',url:'city/order',values:{kind:'build',type:17,x:360,y:260}})
+  });
+  assert.equal((await order(a.cookie,b.token)).status,401);
+  assert.equal((await order('',a.token)).status,401);
+  assert.equal((await order(a.cookie,a.token,'https://other.invalid')).status,403);
+  assert.equal((await order(a.cookie,a.token)).status,200);
+  restart();
+  assert.equal((await order(a.cookie,a.token)).status,200);
+  assert.equal((await session(a.cookie)).savedHome.resources.r1,a.savedHome.resources.r1-1000);
+  assert.equal((await session(b.cookie)).savedHome.resources.r1,b.savedHome.resources.r1);
+});
+
+test('a browser without randomUUID can still sync and retry the same request',async()=>{
+  const home={userid:1002},ids=[];
+  const host=await LocalServerHost.connect(async(path,options)=>{
+    if(!options)return Response.json({uid:1002,token:'test',savedHome:home});
+    ids.push(JSON.parse(options.body).requestId);
+    if(ids.length===1)throw Error('lost response');
+    return Response.json({savedHome:home,result:{}});
+  });
+  const original=Object.getOwnPropertyDescriptor(crypto,'randomUUID');
+  try{
+    Object.defineProperty(crypto,'randomUUID',{value:undefined,configurable:true});
+    await host.request('city/order',{kind:'sync'});
+    await host.request('friends');
+  }finally{
+    if(original)Object.defineProperty(crypto,'randomUUID',original);
+    else delete crypto.randomUUID;
+  }
+  assert.match(ids[0],/^[a-f0-9]{32}$/);
+  assert.equal(ids[0],ids[1]);
+  assert.notEqual(ids[0],ids[2]);
 });
 
 test('a malformed reply cannot replace the last confirmed home and a retry uses the same transaction',async()=>{
@@ -553,8 +646,12 @@ test('480 troops through the real HTTP host, retry, save reload, client battle a
     }
   }
   batches.push(batch);
-  const point={x:0,y:490};
-  const {id}=await host.request('city/march',{baseid,army:batches.shift(),point});
+  // A 3500-population ring extends 262.5px above the pointer. At y=490
+  // it overlaps the grain field, whose bottom corner is at y=258.5.
+  await assert.rejects(f.send('city/march',{baseid,army:batches[0],point:{x:0,y:490}}),/空地投兵/);
+  const point={x:0,y:545};
+  const {id,message}=await host.request('city/march',{baseid,army:batches.shift(),point});
+  assert.ok(id,message);
   let tick=0;
   for(const troops of batches){
     const answer=await host.request('city/drop',{id,army:troops,tick:tick+=8,point});
@@ -636,6 +733,59 @@ test('permanent purchases use the catalog price and grant independent work slots
   f.restart();
   assert.equal(f.home().buildingdata[a.site].X,a.X);
 });
+test('Five expansions survive restart and the server enforces the entire wall footprint at the new limit',async()=>{
+  const f=fixture(),before=f.home().credits;
+  for(const price of [50,100,150,200,250])await f.order('buy',{item:'ENL',price});
+  f.restart();
+  assert.equal(f.home().storedata.ENL.q,5);
+  assert.equal(f.home().credits,before-750);
+  const full=f.storage.read();
+  await assert.rejects(f.order('buy',{item:'ENL',price:300}),/上限/);
+  await assert.rejects(f.order('build',{type:17,x:771.75,y:598.5}),/越界/);
+  await assert.rejects(f.order('build',{type:17,x:766.5,y:603.75}),/越界/);
+  assert.equal(f.storage.read(),full);
+  await f.order('build',{type:17,x:766.5,y:598.5});
+  const {site}=f.home().construction[0];
+  f.wait(10);f.restart();await f.order('sync');
+  await assert.rejects(f.order('move',{site,x:-792.75,y:-619.5}),/越界/);
+  await f.order('move',{site,x:-787.5,y:-619.5});
+  assert.equal(f.home().buildingdata[site].X,-787.5);
+});
+
+test('A former sixth expansion keeps paid work and places only outlying sites back inside the yard',async()=>{
+  const f=fixture(),saved=JSON.parse(f.storage.read()),h=saved.players[1002].state.home;
+  h.storedata.ENL={q:6};
+  // The practice building's former footprint was taller. Its current base fits exactly.
+  h.buildingdata[16]={id:16,t:19,l:1,X:0,Y:546};
+  const fixed=structuredClone(h.buildingdata);
+  // Old tower spacing alone would fit, but the actual 73.5-unit footprint crosses the line.
+  h.buildingdata[14].X=735;
+  h.construction=[
+    {site:'14',type:21,level:3,X:735,Y:h.buildingdata[14].Y,start:1800000000,end:1800000010},
+    {site:'15',type:17,level:1,X:861,Y:687.75,start:1800000000,end:1800000010},
+  ];
+  f.storage.write(JSON.stringify(saved));
+  const write=f.storage.write;
+  f.storage.write=()=>{throw Error('write failed');};
+  assert.throws(f.restart,/write failed/);
+  assert.equal(f.storage.read(),JSON.stringify(saved));
+  f.storage.write=write;
+  f.restart();
+  const migrated=f.home(),[tower,wall]=migrated.construction;
+  assert.equal(migrated.credits,h.credits);
+  assert.equal(migrated.storedata.ENL.q,6);
+  assert.equal(tower.X,714);
+  assert.equal(tower.X,migrated.buildingdata[14].X);
+  assert.deepEqual([wall.X,wall.Y],[766.5,598.5]);
+  for(const [id,b] of Object.entries(fixed))if(id!=='14')assert.deepEqual(migrated.buildingdata[id],b);
+  f.restart();assert.deepEqual(f.home(),migrated);
+  await assert.rejects(f.order('buy',{item:'ENL',price:300}),/上限/);
+  f.wait(10);await f.order('sync');
+  assert.equal(f.home().buildingdata[14].X,tower.X);
+  assert.equal(f.home().buildingdata[14].l,3);
+  assert.equal(f.home().buildingdata[15].Y,wall.Y);
+});
+
 test('repair uses the level repair time and does not change the building level',async()=>{
   const f=fixture(false,(uid,h)=>{if(uid===1002)h.buildinghealthdata={1:0};});
   const repair=catalog.buildings[1].repairTime[2];

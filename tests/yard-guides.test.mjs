@@ -12,8 +12,19 @@ const {YardGuides,CanvasWorld,ordinaryYardBounds}=await import(
   'data:text/javascript;base64,'+Buffer.from(compiled.outputFiles[0].contents).toString('base64'));
 globalThis.document={createElement:tag=>{assert.equal(tag,'canvas');return createCanvas(1,1);}};
 
+test('The six observed white-line sizes include the unexpanded yard',()=>{
+  const sizes=[[1000,800],[1100,880],[1200,960],[1320,1040],[1440,1140],[1580,1240]];
+  for(const [q,[width,height]] of sizes.entries()){
+    assert.deepEqual(ordinaryYardBounds({ENL:{q}}),{width,height});
+  }
+  const full={width:1580,height:1240};
+  assert.deepEqual(ordinaryYardBounds({ENL:{q:6}}),full);
+  assert.deepEqual(ordinaryYardBounds({ENL:{q:3},ENLI:{q:3}}),full);
+  assert.throws(()=>ordinaryYardBounds({ENL:{q:-1}}),/Invalid yard/);
+});
+
 test('A panned and zoomed yard has four semi-transparent edges, aligned to its actual build limits',()=>{
-  for(const q of [0,1,6]){
+  for(const q of [0,1,2,3,4,5]){
     const bounds=ordinaryYardBounds({ENL:{q}}),guides=new YardGuides(bounds);
     for(const zoom of [1,.5]){
       const x=bounds.width/2,y=bounds.height/2;

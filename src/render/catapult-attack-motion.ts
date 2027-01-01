@@ -1,4 +1,4 @@
-import {CATAPULT_RELEASE_MS} from '../core/time';
+import {CATAPULT_RELEASE_MS,STEP_MS} from '../core/time';
 export {CATAPULT_RELEASE_MS} from '../core/time';
 /** Game-clock phases; ammunition leaves only after the complete lift. */
 export const CATAPULT_ATTACK_PHASE_MS={lift:CATAPULT_RELEASE_MS,topHold:50,lower:225,reload:325} as const;
@@ -42,4 +42,8 @@ export function catapultAttackFrame(elapsedMs:number):number{
  const i=cell(travel(elapsedMs));
  if(elapsedMs<CATAPULT_RELEASE_MS)return 1+Math.min(13,Math.max(1,i));
  return i===14?15:33-i;
+}
+export const CATAPULT_EMPTY_FRAME=catapultAttackFrame(CATAPULT_ATTACK_PHASE_MS.lift+CATAPULT_ATTACK_PHASE_MS.topHold+CATAPULT_ATTACK_PHASE_MS.lower);
+export function catapultCooldownMs(tower:{cooldownTicks:number}):number {
+ return tower.cooldownTicks>0?tower.cooldownTicks*STEP_MS:CATAPULT_ATTACK_MOTION_MS;
 }

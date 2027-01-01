@@ -1,7 +1,8 @@
 import {BUILDING} from './ids';
 import {refreshPlacementKey, assertPlacementVersion, SANGUO_SAVED_PLACEMENT_VERSION} from './save';
 import {SANGUO_ALIGNMENT_V1_FOOTPRINTS} from './alignment-v1';
-import {groundRectsOverlap, fitsYard, PLACEMENT_EPSILON, SANGUO_FOOTPRINT_STEP, type Rect} from './geometry';
+import {yardExpansionCount} from './city-rules';
+import {groundRectsOverlap, fitsYard, sanguoSavedFootprint, PLACEMENT_EPSILON, SANGUO_FOOTPRINT_STEP, type Rect} from './geometry';
 
 type Json=Record<string,any>;
 type Entry=Rect&{key:string;type:number;kind:'building'|'chest';source:any;priority:number};
@@ -54,31 +55,52 @@ function nearest(entry:Entry,occupied:Rect[],bounds:{width:number;height:number}
  * Only positions and their derived keys change. Timers and contents stay intact. */
 export function migrateSanguoSavedPlacement(home:Json,bounds:{width:number;height:number}):{changed:boolean;changes:PlacementChange[]}{
   assertPlacementVersion(home);
+  // Only the second and later expansions got smaller. New builds reserve a
+  // site before they have a building record. Upgrades share their existing site.
+  const narrowed=yardExpansionCount(home.storedata)>=2;
+  const jobs=new Map<string,Json>();
+  if(narrowed)for(const job of home.construction??[])jobs.set(String(job.site),job);
   const entries:Entry[]=[];
   for(const [key,value]of Object.entries(home.buildingdata??{})){
     const source=value as Json,size=SANGUO_ALIGNMENT_V1_FOOTPRINTS[Number(source.t)];
     if(!size)throw new Error('Unknown saved building footprint: '+source.t);
     entries.push({key,type:Number(source.t),kind:'building',source,x:Number(source.X),y:Number(source.Y),width:size[0],height:size[1],priority:Number(source.t)===BUILDING.headquarters?-1:0});
   }
+  for(const [key,source] of jobs){
+    if(home.buildingdata?.[key])continue;
+    const size=sanguoSavedFootprint(source.type);
+    if(!size)throw new Error('Unknown construction footprint: '+source.type);
+    entries.push({key,type:source.type,kind:'building',source,x:source.X,y:source.Y,width:size[0],height:size[1],priority:0});
+  }
   for(const [index,source]of (home.mushrooms?.l??[]).entries()){
     const size=SANGUO_ALIGNMENT_V1_FOOTPRINTS[BUILDING.chest];
     entries.push({key:String(index),type:BUILDING.chest,kind:'chest',source,x:Number(source[1]),y:Number(source[2]),width:size[0],height:size[1],priority:1});
   }
   entries.sort((a,b)=>a.priority-b.priority||b.width*b.height-a.width*a.height||Number(a.key)-Number(b.key)||a.key.localeCompare(b.key));
-  const occupied:Rect[]=[],destinations=new Map<Entry,Rect>(),pending:Entry[]=[];
+  // A spacing change must not repack valid neighbours. Preserve the smaller
+  // shared area for old overlap checks, but use the current base at the new
+  // boundary and reserve its full size when relocating another site.
+  const occupied:Rect[]=[],reserved:Rect[]=[],destinations=new Map<Entry,Rect>(),pending:Entry[]=[];
   for(const entry of entries){
-    if(isQuarterCellCoordinate(entry.x)&&isQuarterCellCoordinate(entry.y)&&free(entry,occupied,bounds)){
-      destinations.set(entry,entry);occupied.push(entry);
+    const size=narrowed&&sanguoSavedFootprint(entry.type);
+    const overlap=size?{x:entry.x,y:entry.y,width:Math.min(entry.width,size[0]),height:Math.min(entry.height,size[1])}:entry;
+    if(size)[entry.width,entry.height]=size;
+    if(isQuarterCellCoordinate(entry.x)&&isQuarterCellCoordinate(entry.y)&&inside(entry,bounds)&&!occupied.some(r=>groundRectsOverlap(r,overlap))){
+      destinations.set(entry,entry);occupied.push(overlap);reserved.push(entry);
     }else pending.push(entry);
   }
-  for(const entry of pending){const rect=nearest(entry,occupied,bounds);occupied.push(rect);destinations.set(entry,rect);}
+  for(const entry of pending){const rect=nearest(entry,reserved,bounds);reserved.push(rect);destinations.set(entry,rect);}
   const changes:PlacementChange[]=[];
   // All destinations are found before the original save object is mutated.
   for(const entry of entries){
     const rect=destinations.get(entry)!;
     if(Math.abs(rect.x-entry.x)<epsilon&&Math.abs(rect.y-entry.y)<epsilon)continue;
     changes.push({kind:entry.kind,key:entry.key,type:entry.type,from:[entry.x,entry.y],to:[rect.x,rect.y]});
-    if(entry.kind==='building'){entry.source.X=rect.x;entry.source.Y=rect.y;}
+    if(entry.kind==='building'){
+      entry.source.X=rect.x;entry.source.Y=rect.y;
+      const job=jobs.get(entry.key);
+      if(job){job.X=rect.x;job.Y=rect.y;}
+    }
     else{entry.source[1]=rect.x;entry.source[2]=rect.y;}
   }
   // The client's position key is an ordered concatenation of X + Y.

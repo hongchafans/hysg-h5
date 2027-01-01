@@ -2,7 +2,7 @@ import {formatAmount} from './format';
 import {RESOURCE_NAMES} from './sanguo-names';
 import type {CityOrder} from './protocol/city-order';
 import {activeBoost,boosts} from './core/recruitment';
-import {goods,price,resourceOffer,ordinaryYardBounds,workersOwned,type Good} from './core/city-rules';
+import {goods,price,resourceOffer,ordinaryYardBounds,yardExpansionCount,workersOwned,type Good} from './core/city-rules';
 import {RESOURCE_IDS} from './core/ids';
 import {block,button,classic,list,text} from './panel';
 
@@ -60,11 +60,12 @@ export function shop(h:Data,focus:number,open:(n:number)=>void,order:(cmd:CityOr
     });
     items.scrollTop=(focus-1)*158;
   }else{
-    const area=ordinaryYardBounds(h.storedata);
+    const area=ordinaryYardBounds(h.storedata),count=yardExpansionCount(h.storedata);
+    const next=count<goods.ENL.prices.length?ordinaryYardBounds({ENL:{q:count+1}}):undefined;
     for(const item of Object.keys(goods) as Good[]){
       const status=item==='BEW'?'现有 '+workersOwned(h.storedata)+' 人，每人可同时负责一项工程。':
-        '当前 '+area.width+' × '+area.height+'，长宽各扩展 10%。';
-      const tier=Number(h.storedata?.[item]?.q??0);
+        '当前 '+area.width+' × '+area.height+(next?'，扩建后 '+next.width+' × '+next.height+'。':'。');
+      const tier=item==='ENL'?count:Number(h.storedata?.[item]?.q??0);
       draw(item,goods[item].name,status,tier+' / '+goods[item].prices.length,price(h.storedata,item));
     }
   }

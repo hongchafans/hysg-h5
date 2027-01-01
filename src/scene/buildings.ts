@@ -1,181 +1,141 @@
-import type {WorldRenderer} from '../render/world-renderer';
-import {BUILD_PREVIEW_CARD,visiblePreviewBounds} from '../render/building-preview-layout';
-import {APPROVED_BUILDING_TYPES,BUILDING} from '../core/ids';
-import {SanguoPresentation} from '../render/sanguo-presentation';
-import {BuildingView,type BuildingSurface as Surface,type BuildingLayer} from '../render/building-view';
-import {SpriteContentKeys,SpriteDrawCache} from '../render/sprite-draw-cache';
-import {composeSourceSprite} from '../render/source-sprite-compositor';
-import type {GovernorFlagPainter} from '../render/governor-flag-animation';
-import {sampleSanguoSprite} from '../render/sanguo-sprite-sampling';
+import {CitySprites,type CityVariant} from '../assets/city-art';
+import {sanguoGroundAnchor} from '../assets/building-anchor';
+import {BUILDING as B} from '../core/ids';
 import type {Building,Shot} from '../battle/raid';
+import type {WorldRenderer} from '../render/world-renderer';
+import {BuildingView,type BuildingLayer} from '../render/building-view';
+import {SpriteDrawCache} from '../render/sprite-draw-cache';
+import {loopFrame} from '../render/building-clock';
+import {archerAttackFrame,ARCHER_ATTACK_MOTION_MS} from '../render/archer-attack-motion';
+import {catapultAttackFrame,catapultCooldownMs,CATAPULT_ATTACK_MOTION_MS,CATAPULT_EMPTY_FRAME} from '../render/catapult-attack-motion';
+import {CrossbowDirection} from '../render/crossbow-direction';
+import {rocketRecoilFrame} from '../render/rocket-body';
 import {warehouseFillState,type WarehouseResources} from '../warehouse-fill-skins';
 
 export const CITY_ZOOM={normal:1,overview:.5} as const;
-type Point={x:number;y:number};
-const allocate=(width:number,height:number):Surface=>({width,height});
+const slots=['body','shadow','weapon'] as const;
+const key=(type:number,level:number)=>type+'-'+(type===B.wall?Math.min(5,Math.max(1,Math.floor(level)||1)):1);
+type Placement={art:CityVariant;dx:number;dy:number};
 
 export class CityArt {
+  private sprites!:CitySprites;
   private cache=new SpriteDrawCache();
-  private keys=new SpriteContentKeys();
-  private masters=new WeakMap<Surface,HTMLCanvasElement>();
   private now=0;
-  private painter:GovernorFlagPainter={
-    allocate,now:()=>this.now,
-    paint:(bitmap:Surface,image,source,brightness)=>this.painter.direct!(bitmap,[{image,source,
-      destination:{x:0,y:0,width:bitmap.width,height:bitmap.height}}],brightness),
-    direct:(bitmap:Surface,layers,brightness)=>{
-      bitmap.source={layers,brightness,contentKey:this.keys.key(layers,brightness)};
-    },
-    compose:(bitmap:Surface,layers,width,height,destination,brightness)=>{
-      let canvas=this.masters.get(bitmap);
-      if(!canvas){canvas=document.createElement('canvas');this.masters.set(bitmap,canvas);}
-      const master=canvas,key=this.keys.key(layers,brightness);
-      // One recipe owns this surface until the next frame replaces bitmap.source.
-      // Both zooms sample the same full-size composition directly.
-      let composed=false;
-      bitmap.source={layers:[{image:master,source:{x:0,y:0,width,height},destination}],brightness,
-        contentKey:key&&JSON.stringify([key,width,height,destination]),
-        prepare:()=>{
-          if(composed)return;
-          if(master.width!==width||master.height!==height){master.width=width;master.height=height;}
-          composeSourceSprite(master,layers);
-          composed=true;
-        }};
-    }
-  };
-  private presentation=new SanguoPresentation(
-    (image,w,h,brightness,contentW,contentH,grade)=>{
-      const pixels=sampleSanguoSprite(image,w,h,brightness,'smooth',contentW,contentH,grade),data=allocate(w,h);
-      const rect={x:0,y:0,width:w,height:h};
-      this.painter.direct!(data,[{image:pixels,source:rect,destination:rect,immutable:true}],1);
-      return data;
-    },this.painter,()=>this.now,()=>this.resources);
+  private starts=new Map<number,number>();
+  private attacks=new WeakMap<BuildingView,number>();
+  private direction=new CrossbowDirection();
+  private placements=new WeakMap<BuildingView,Placement>();
   constructor(readonly resources:WarehouseResources){}
-  private thumbnails=new Map<string,HTMLCanvasElement>();
   async load(progress?:(fraction:number)=>void){
-    await this.presentation.preload(f=>progress?.(.9*f));
-    // Materialize each menu image once. No full-size image sampling, vector
-    // hit-path generation or site mounting in a menu click handler.
-    let ready=0;
-    for(const type of APPROVED_BUILDING_TYPES){
-      if(type!==BUILDING.chest&&type!==BUILDING.headquarters)this.thumbnail(type);
-      this.presentation.hitMask(type,1);
-      progress?.(.9+.1*(++ready/APPROVED_BUILDING_TYPES.length));
+    this.sprites=await CitySprites.load(progress);
+  }
+  at(time:number){this.now=time;}
+  thumbnail(type:number,level=1,card=true){
+    const ids=this.sprites.index.icons[key(type,level)];
+    if(ids)return this.sprites.sample(ids[card?0:1]).pixels;
+    throw Error('未知建筑 '+type);
+  }
+  private frame(site:BuildingView,art:CityVariant){
+    if(site.health<=0)return 0;
+    const start=this.attacks.get(site),age=start===undefined?-1:this.now-start;
+    switch(site.type){
+      case B.archer:
+        if(age<0||age>=ARCHER_ATTACK_MOTION_MS)this.attacks.delete(site);
+        return archerAttackFrame(age);
+      case B.catapult:
+        if(age>=CATAPULT_ATTACK_MOTION_MS&&age<catapultCooldownMs(site))return CATAPULT_EMPTY_FRAME;
+        if(age<0||age>=CATAPULT_ATTACK_MOTION_MS)this.attacks.delete(site);
+        return catapultAttackFrame(age);
+      case B.flame:return rocketRecoilFrame(age);
+    }
+    if(!art.clock)return 0;
+    const epoch=this.starts.get(site.type)??this.now;
+    this.starts.set(site.type,epoch);
+    return loopFrame(this.now-epoch,art.clock);
+  }
+  private apply(site:BuildingView,updateBar=true){
+    const {type,level,footprint}=site;
+    const state=site.health<=0?'ruin':type===B.warehouse?warehouseFillState(this.resources):
+      type===B.crossbow?this.direction.facing(site)??3:'normal';
+    const art=this.sprites.index.variants[key(type,level)+'-'+state];
+    if(!art)throw Error('缺少建筑图像 '+type);
+    // Layout is recorded on the canonical footprint. A moved or custom-sized
+    // footprint translates the entire stack, including the click silhouette.
+    const from=sanguoGroundAnchor(type,art.width,art.height);
+    const to=sanguoGroundAnchor(type,footprint.width,footprint.height);
+    const dx=to.x-from.x,dy=to.y-from.y;
+    this.placements.set(site,{art,dx,dy});
+    if(updateBar){site.bar.x=Math.round(art.bar.x+dx);site.bar.y=Math.floor(art.bar.y+dy);}
+    for(const slot of slots){
+      const layer=art[slot];
+      if(!layer){delete site.layers[slot];continue;}
+      const {offset,width,height,frames}=layer;
+      const pose=frames.length===1?0:this.frame(site,art);
+      site.setLayer(slot,{...offset,x:offset.x+dx,y:offset.y+dy},
+        {width,height,source:this.sprites.frame(frames[pose])});
     }
   }
-  async prewarm(sites:readonly BuildingView[],progress?:(fraction:number)=>void,upload?:(pixels:HTMLCanvasElement)=>void){
-    const layers=new Set<Surface>(),types=new Set<number>();
-    for(const site of sites){
-      for(const layer of Object.values(site.layers))layers.add(layer.surface);
-      if(site.health>0)types.add(site.type);
-    }
-    const scratch=allocate(0,0);
-    const sequences=this.presentation.idleAnimations(types).map(player=>player.detachedSequence(scratch,this.painter));
-    const total=layers.size+sequences.reduce((n,seq)=>n+seq.length,0);
-    let done=0,deadline=performance.now()+10;
-    const scales=Object.values(CITY_ZOOM);
-    const uploaded=new Set<HTMLCanvasElement>();
-    const sample=(surface:Surface)=>{
-      if(surface.source)for(const scale of scales){
-        const pixels=this.cache.prewarm(surface.source,scale);
-        if(upload&&pixels&&!uploaded.has(pixels)){
-          uploaded.add(pixels);
-          upload(pixels);
-        }
-      }
-      done++;
-      return performance.now()>=deadline;
-    };
-    // Yield between batches so the browser can paint progress and handle input.
-    // A message task avoids timer clamping on browsers without scheduler.yield.
-    const scheduler=(globalThis as {scheduler?:{yield?:()=>Promise<void>}}).scheduler;
-    const channel=scheduler?.yield?undefined:new MessageChannel();
-    const pause=async()=>{
-      progress?.(done/total);
-      if(channel)await new Promise<void>(resolve=>{
-        channel.port1.onmessage=()=>resolve();
-        channel.port2.postMessage(null);
-      });
-      else await scheduler!.yield!();
-      deadline=performance.now()+10;
-    };
-    try{
-      for(const layer of layers){
-        this.presentation.prepareRaster(layer);
-        if(sample(layer))await pause();
-      }
-      for(const sequence of sequences){
-        for(let frame=0;frame<sequence.length;frame++){
-          sequence.prepare(frame);
-          if(sample(scratch))await pause();
-        }
-      }
-      progress?.(1);
-    }finally{
-      channel?.port1.close();channel?.port2.close();
-      const master=this.masters.get(scratch);
-      if(master)master.width=master.height=1;
-      this.masters.delete(scratch);
-    }
+  mount(b:Building,index=-1){
+    const site=new BuildingView(b,index);
+    this.apply(site);
+    return site;
   }
   updateStock(resources:WarehouseResources,sites:BuildingView[]){
     const previous=warehouseFillState(this.resources);
     Object.assign(this.resources,resources);
-    if(previous===warehouseFillState(this.resources))return;
-    for(const site of sites)if(site.type===BUILDING.warehouse&&site.health>0){
-      this.presentation.apply(site);
-      this.presentation.overlay(site,site.bar);
+    if(previous!==warehouseFillState(this.resources)){
+      for(const site of sites)if(site.type===B.warehouse&&site.health>0)this.apply(site);
     }
   }
-  at(time:number){this.now=time;}
-  mount(b:Building,index=-1){
-    const site=new BuildingView(b,index);
-    this.presentation.apply(site);
-    this.presentation.overlay(site,site.bar);
-    return site;
+  hit(site:BuildingView,p:{x:number;y:number}){
+    const {art,dx,dy}=this.placements.get(site)!;
+    const x=Math.floor(p.x-site.anchor.x-(art.hit.x+dx)),y=Math.floor(p.y-site.anchor.y-(art.hit.y+dy));
+    const w=Math.ceil(art.hit.width),h=Math.ceil(art.hit.height);
+    return x>=0&&x<w&&y>=0&&y<h&&this.sprites.mask(art.mask)[y*w+x]!==0;
   }
-  thumbnail(type:number,level=1,card=true){
-    const key=[type,level,card].join(':');
-    const cached=this.thumbnails.get(key);
-    if(cached)return cached;
-    const bitmap=allocate(0,0);
-    this.presentation.preview(type,level,bitmap,this.painter);
-    const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')!;
-    canvas.width=BUILD_PREVIEW_CARD.width;canvas.height=card?BUILD_PREVIEW_CARD.height:120;
-    const source=bitmap.source;
-    if(source){
-      source.prepare?.();
-      const bounds=visiblePreviewBounds(source.layers,(width,height)=>{
-        const buffer=document.createElement('canvas');buffer.width=width;buffer.height=height;return buffer;
-      });
-      const scale=(card?100:108)/Math.max(bounds.width,bounds.height);
-      ctx.translate(canvas.width/2,canvas.height/2);ctx.scale(scale,scale);
-      ctx.translate(-bounds.x-bounds.width/2,-bounds.y-bounds.height/2);
-      this.cache.draw(ctx,source);
-    }
-    this.thumbnails.set(key,canvas);
-    return canvas;
-  }
-  hit(site:BuildingView,p:Point){return this.presentation.hit(site,p.x,p.y);}
   fire(site:BuildingView,shot:Shot){
-    if(site.type===20)this.presentation.catapultBegin(site);
-    if(site.type===21||site.type===23)this.presentation.attack(site);
-    if(site.type===25){
+    if(site.health<=0)return;
+    if(site.type===B.crossbow){
       site.aim={x:shot.x,y:shot.y};
-      this.presentation.apply(site);
+      this.apply(site,false);
+    }else if(site.type===B.archer||site.type===B.catapult||site.type===B.flame){
+      this.attacks.set(site,this.now);
     }
   }
   destroy(site:BuildingView){
-    site.health=0;
-    delete site.layers.weapon;
-    this.presentation.apply(site);
+    site.health=0;this.attacks.delete(site);
+    this.apply(site,false);
   }
   draw(ctx:WorldRenderer,site:BuildingView,slot:BuildingLayer){
     const layer=site.layers[slot];
     if(!layer)return;
-    const {surface:data,offset}=layer;
-    this.presentation.prepareRaster(data);
-    if(!data.source)return;
-    ctx.building(this.cache,data.source,site.anchor.x+offset.x,site.anchor.y+offset.y);
+    const {art}=this.placements.get(site)!;
+    const frames=art[slot]!.frames;
+    const {surface,offset}=layer;
+    if(frames.length>1)surface.source=this.sprites.frame(frames[this.frame(site,art)]);
+    ctx.building(this.cache,surface.source!,site.anchor.x+offset.x,site.anchor.y+offset.y);
+  }
+  async prewarm(sites:readonly BuildingView[],progress?:(fraction:number)=>void,upload?:(pixels:HTMLCanvasElement)=>void){
+    // Both sizes already exist. Only upload each distinct visible texture once.
+    const ids=new Set<number>();
+    for(const site of sites){
+      const {art}=this.placements.get(site)!;
+      for(const slot of slots){
+        const layer=art[slot];if(!layer)continue;
+        const frames=site.type===B.archer||site.type===B.catapult||site.type===B.flame?
+          [layer.frames[this.frame(site,art)]??layer.frames[0]]:layer.frames;
+        for(const pair of frames)for(const id of pair)ids.add(id);
+      }
+    }
+    let n=0,end=performance.now()+10;
+    for(const id of ids){
+      upload?.(this.sprites.sample(id).pixels);
+      if(++n===1||performance.now()>=end){
+        progress?.(n/ids.size);
+        await new Promise(resolve=>setTimeout(resolve,0));
+        end=performance.now()+10;
+      }
+    }
+    progress?.(1);
   }
 }

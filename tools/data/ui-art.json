@@ -1,0 +1,2762 @@
+{
+  "hud/bottom/bottom-frame.png": {
+    "original": "bottom/bottom-frame.png",
+    "sha256": "5c7ab087ef7524237a2a8c75621721e6a31cfb86b7f330751d96ec6c1342721f",
+    "sizes": {
+      "1": {
+        "width": 1216,
+        "height": 180,
+        "bytes": 146293,
+        "sha256": "a3b4241705b93784ca4bf8b0230d18b9849d40a15f2ea1febcdda882de2c8744"
+      },
+      "2": {
+        "width": 2432,
+        "height": 360,
+        "bytes": 518688,
+        "sha256": "ef7994fc85acc9126fc34c485da517c6ba15f4632262060470565461720c1224"
+      },
+      "3": {
+        "width": 3648,
+        "height": 540,
+        "bytes": 934799,
+        "sha256": "19292717c22c23a952b592773a5dac56d153d90c2e3a610e18259045da61048d"
+      },
+      "4": {
+        "width": 4864,
+        "height": 720,
+        "bytes": 1456055,
+        "sha256": "6976beaeba630e478a1dd5fdc1839d8e23d32f4faa95168ec0ec80e1021b3332"
+      },
+      "1.25": {
+        "width": 1520,
+        "height": 225,
+        "bytes": 226839,
+        "sha256": "c661631fc2d63f808a34b2964aed3d3ad07ab21f023a0402fe51ff9c9384f69e"
+      },
+      "1.5": {
+        "width": 1824,
+        "height": 270,
+        "bytes": 312570,
+        "sha256": "c88bc13199e047e28766b40149cef0612d6e2613d07e5854ee60e43350f772a0"
+      },
+      "1.75": {
+        "width": 2128,
+        "height": 315,
+        "bytes": 412939,
+        "sha256": "ab92d262a60d00ea3613a32faf1604aae46f56c380ea11c302b02c938d953206"
+      },
+      "2.5": {
+        "width": 3040,
+        "height": 450,
+        "bytes": 713997,
+        "sha256": "97424769b04cf57db3233bc0a770f170a8b59598a7e0c806b591a14055865a9b"
+      }
+    }
+  },
+  "hud/controls/defense.png": {
+    "original": "controls/defense.png",
+    "sha256": "18f9872d60201ece2ddf7cf73397842d0432a2ec77590cd50676764a5d139f6c",
+    "sizes": {
+      "1": {
+        "width": 170,
+        "height": 66,
+        "bytes": 16461,
+        "sha256": "b5ee8af474456e8c1c85c71fe09ed06a75622c555ebb5d6758454d57e69e1426"
+      },
+      "2": {
+        "width": 340,
+        "height": 132,
+        "bytes": 52806,
+        "sha256": "8c20eb82d9754d84e594ea75b0e15783930c8339d21538b577bf7d0c0614f838"
+      },
+      "3": {
+        "width": 510,
+        "height": 198,
+        "bytes": 100192,
+        "sha256": "fa8d223c05d868a7e705dec96a3acbd3b13b58718619f7ff1d645678c7888b3f"
+      },
+      "4": {
+        "width": 680,
+        "height": 264,
+        "bytes": 162041,
+        "sha256": "e248f1e7abfaf06f1fab5afb567e61d7674c125ad441173a44de84fed1d73bfa"
+      },
+      "1.25": {
+        "width": 213,
+        "height": 83,
+        "bytes": 23171,
+        "sha256": "35c1600df99347b3e98677423624ea66edc18a4f6244c7679f8e336dc9515e5a"
+      },
+      "1.5": {
+        "width": 255,
+        "height": 99,
+        "bytes": 32754,
+        "sha256": "aafa73b85e30c2630f7d9ffbf77a23d17fdf095a034d5fee9eb066525d4fdc99"
+      },
+      "1.75": {
+        "width": 298,
+        "height": 116,
+        "bytes": 42496,
+        "sha256": "409376cfdea0cd1eb1cfa14aba42a4a636e3fe0487641b1ef6d07980414f7fb5"
+      },
+      "2.5": {
+        "width": 425,
+        "height": 165,
+        "bytes": 73440,
+        "sha256": "106bf9ac16a43a1151a257af43719582888c76e0596e2345c4216ea40987fa53"
+      }
+    }
+  },
+  "hud/controls/fullscreen.png": {
+    "original": "controls/fullscreen.png",
+    "sha256": "13e7677090450bec5646a13a2515a7632dab84784d4a690be9521da916fb7f4c",
+    "sizes": {
+      "1": {
+        "width": 35,
+        "height": 35,
+        "bytes": 3046,
+        "sha256": "6b15e6047a347d34752525ddb0b2826b3ee947d63c1df9a69a81dfe1c2a36771"
+      },
+      "2": {
+        "width": 70,
+        "height": 70,
+        "bytes": 9817,
+        "sha256": "145914f4dcf80502275141f360566d5c35e26ee8ec05e8e162331e26c434d7f5"
+      },
+      "3": {
+        "width": 105,
+        "height": 105,
+        "bytes": 19014,
+        "sha256": "8967f4f64e7822db8c0d87e6e92b264a5a0b146956bd0f8e6f6befbff81fda92"
+      },
+      "4": {
+        "width": 140,
+        "height": 140,
+        "bytes": 30063,
+        "sha256": "b8502c869fcd74a446f856de835886ead5d217bddae9a000710d927e5387e607"
+      },
+      "1.25": {
+        "width": 44,
+        "height": 44,
+        "bytes": 4555,
+        "sha256": "192b93cce0ca30c01237df50cfb0623562bcf09f923f9b02cd66aba2e4fb2b71"
+      },
+      "1.5": {
+        "width": 53,
+        "height": 53,
+        "bytes": 6193,
+        "sha256": "a27938083a1b781a22c58f092cbefa64541092ec2b9e89e3c545a29ceee74708"
+      },
+      "1.75": {
+        "width": 62,
+        "height": 62,
+        "bytes": 8118,
+        "sha256": "2b662707e0fb02107d1809a8a18b49c7736a11aee8ebf6ab693877c3791aa1e0"
+      },
+      "2.5": {
+        "width": 88,
+        "height": 88,
+        "bytes": 14269,
+        "sha256": "af90973ee1622246943c6513f4aa7cb87d1f9249c31557f47cec603f354557f9"
+      }
+    }
+  },
+  "hud/controls/restore.png": {
+    "original": "controls/restore.png",
+    "sha256": "d0acb4603945bd0502502d6e52294ddc81781548fca14026c8bc0d4d556e0333",
+    "sizes": {
+      "1": {
+        "width": 35,
+        "height": 35,
+        "bytes": 3161,
+        "sha256": "33b1e5224921b101ec4d5ae6f6b5ffc81521f10a906fc9b519798b238147c131"
+      },
+      "2": {
+        "width": 70,
+        "height": 70,
+        "bytes": 10145,
+        "sha256": "78feb3013ad3f947f20ace6393562bda63ff2134eacae67f469f92f6fb0b0167"
+      },
+      "3": {
+        "width": 105,
+        "height": 105,
+        "bytes": 19372,
+        "sha256": "675240b5d33733598c2696707284dbcc7acc96389cd1d44ae2575f2e8884d8d6"
+      },
+      "4": {
+        "width": 140,
+        "height": 140,
+        "bytes": 30209,
+        "sha256": "3a28b9a3436edfdf0fe38f18d503ed70bb0ae480f6f05284a63e4dfac2e0c3a1"
+      },
+      "1.25": {
+        "width": 44,
+        "height": 44,
+        "bytes": 4648,
+        "sha256": "52472830aade3ed710adb6be33507685b70cb2622028d6c0ec0741af59c516f8"
+      },
+      "1.5": {
+        "width": 53,
+        "height": 53,
+        "bytes": 6345,
+        "sha256": "5d06dc492adeb667f5a4140715cb79e941bc73af9c33cd6746cb761fe39f1e39"
+      },
+      "1.75": {
+        "width": 62,
+        "height": 62,
+        "bytes": 8295,
+        "sha256": "23498dcb4909aa76ef29c332a1889deef8eec63905a474ab3a920d517e55fa7e"
+      },
+      "2.5": {
+        "width": 88,
+        "height": 88,
+        "bytes": 14504,
+        "sha256": "5eebe56d925e8cc83d9cd0392aa66c1e7adb71e41db7a4130eacd81a57e5645f"
+      }
+    }
+  },
+  "hud/controls/save.png": {
+    "original": "controls/save.png",
+    "sha256": "dabbc18f2cb3983823a4679de1724f834a6adee1bb9bd55b1d9861455b2e2790",
+    "sizes": {
+      "1": {
+        "width": 35,
+        "height": 35,
+        "bytes": 3059,
+        "sha256": "68aac90181ecbfa8835e80b4adcbf677c347ade1abb28b07d7bffc1f6cdc26f3"
+      },
+      "2": {
+        "width": 70,
+        "height": 70,
+        "bytes": 9958,
+        "sha256": "26c1466eb3a630dd023e1d758e48734261e2ab39fc9d53bc36a9f16d5e96afab"
+      },
+      "3": {
+        "width": 105,
+        "height": 105,
+        "bytes": 18834,
+        "sha256": "b8653cdd00696c58819f5103b8693a84ba287aa9f285fa3ceab42927d0c4b8b3"
+      },
+      "4": {
+        "width": 140,
+        "height": 140,
+        "bytes": 29469,
+        "sha256": "6b69c71092fdabf5fa7a826178b2648b90e3494bb7852ede87ab71692a7844ab"
+      },
+      "1.25": {
+        "width": 44,
+        "height": 44,
+        "bytes": 4575,
+        "sha256": "6373c837519f9c9931920f0d079b75095d7d2f7f3240df73d0f7f1b59c4649af"
+      },
+      "1.5": {
+        "width": 53,
+        "height": 53,
+        "bytes": 6280,
+        "sha256": "22e06f980dc985193c5184a327236d45a5d5c7e181a640fdd9250fa0dd9b927e"
+      },
+      "1.75": {
+        "width": 62,
+        "height": 62,
+        "bytes": 8194,
+        "sha256": "c8f6518d59f3fd77581fc628d905c91f738052d098635b616290baf7695968ba"
+      },
+      "2.5": {
+        "width": 88,
+        "height": 88,
+        "bytes": 14340,
+        "sha256": "f2e82a3b68d2bfb3cc41ff1f15d9b4bea30b0d1224a3fd307017f4a77ecd595c"
+      }
+    }
+  },
+  "hud/controls/sound-off.png": {
+    "original": "controls/sound-off.png",
+    "sha256": "5bc61e2060248567f7f84e053f1d9a2cd2b5c3e4dcfe102d6f8fcdafae06ae89",
+    "sizes": {
+      "1": {
+        "width": 35,
+        "height": 35,
+        "bytes": 3182,
+        "sha256": "894b44f4ed1e6520dc9bd4d5e941009051d2aa39751dc597c4b7916e0a4ca6b2"
+      },
+      "2": {
+        "width": 70,
+        "height": 70,
+        "bytes": 10518,
+        "sha256": "2a55e53b1954634faf1b268a6375d892cc4e2864f288fd30072f49a8fc5f722d"
+      },
+      "3": {
+        "width": 105,
+        "height": 105,
+        "bytes": 20338,
+        "sha256": "808cad34cdb748f2ea86bcfa49019d991feb1470708aa00dd6231f3d5aa42a50"
+      },
+      "4": {
+        "width": 140,
+        "height": 140,
+        "bytes": 31986,
+        "sha256": "224e760a660a68dd526402ac672fef95a9afc44cd38f1e1e3cc58525c58aca1d"
+      },
+      "1.25": {
+        "width": 44,
+        "height": 44,
+        "bytes": 4727,
+        "sha256": "6e46814c564fca93e29d427c047d7cfa5e5c78c6a0720873f6d741055e87d1c7"
+      },
+      "1.5": {
+        "width": 53,
+        "height": 53,
+        "bytes": 6523,
+        "sha256": "7ce29739b3d5a43414273fbd60ef434dc93ee7219f8a3f58a79fb17ec13b6c41"
+      },
+      "1.75": {
+        "width": 62,
+        "height": 62,
+        "bytes": 8565,
+        "sha256": "57408bad349457e2a1278d7a83538be394af9a74a20547f13d03cdec757d3905"
+      },
+      "2.5": {
+        "width": 88,
+        "height": 88,
+        "bytes": 15238,
+        "sha256": "6e974a2a61c0e86d645e6787c8bc4082f2a7603669fcf63b6906f3401a4435ac"
+      }
+    }
+  },
+  "hud/controls/sound-on.png": {
+    "original": "controls/sound-on.png",
+    "sha256": "d26a840ffd06c89d203144e39e3dd5b6267b82cdad2135cbd869b06a90e9bb30",
+    "sizes": {
+      "1": {
+        "width": 35,
+        "height": 35,
+        "bytes": 3187,
+        "sha256": "ef3f1afe2535c7910730c33577658e560ee81137652cad51f4e07e179272f853"
+      },
+      "2": {
+        "width": 70,
+        "height": 70,
+        "bytes": 10496,
+        "sha256": "5a762288f65e851176e22244a4d4a4303ea5b7528864f1116f32ccdebe1239ce"
+      },
+      "3": {
+        "width": 105,
+        "height": 105,
+        "bytes": 20267,
+        "sha256": "855345eedba163e80951aaa2da648748245f0656dcc788e0728666c302fe7508"
+      },
+      "4": {
+        "width": 140,
+        "height": 140,
+        "bytes": 31968,
+        "sha256": "306aaa826902436d9f3e3a66cfe0ccb0fbacc92c3dbd3dd66d47d6c5cf3d1bc9"
+      },
+      "1.25": {
+        "width": 44,
+        "height": 44,
+        "bytes": 4721,
+        "sha256": "1602a7445f11fc6f5eaefa88db0b67651593da5d46cd8c76fa2f98721f9e95db"
+      },
+      "1.5": {
+        "width": 53,
+        "height": 53,
+        "bytes": 6515,
+        "sha256": "44fe9e344f7efdd060cafa7c9ea1293ef7ad3ecc8c5bd69815baaff2cc593e32"
+      },
+      "1.75": {
+        "width": 62,
+        "height": 62,
+        "bytes": 8566,
+        "sha256": "95c4c997ca9fee1df0060a92cbf8d4270a1df0e8b78412b5ff4556f08dac661e"
+      },
+      "2.5": {
+        "width": 88,
+        "height": 88,
+        "bytes": 15199,
+        "sha256": "8e81dd55e852d9bd38688ca055d99df529b20a0e75881c90866b1ace386652e5"
+      }
+    }
+  },
+  "hud/controls/zoom-disabled.png": {
+    "original": "controls/zoom-disabled.png",
+    "sha256": "b6afd33f9375c496dbdf55cbb6b03bb800536d8d52b3f43b8d1152e96626dc4a",
+    "sizes": {
+      "1": {
+        "width": 35,
+        "height": 35,
+        "bytes": 3135,
+        "sha256": "05f2f872873e99b32b177f608edaa9909c52fc21cc9bb6734bff862d3f35d8ea"
+      },
+      "2": {
+        "width": 70,
+        "height": 70,
+        "bytes": 10395,
+        "sha256": "2c1232f0b78806b94141d265f65e203c91af037c24ec097c5a8c3df79256b029"
+      },
+      "3": {
+        "width": 105,
+        "height": 105,
+        "bytes": 20391,
+        "sha256": "5cc1bc90fb7c2936ecfe7c59ef06992e32537eed63902528b737e87cfdaf57e8"
+      },
+      "4": {
+        "width": 140,
+        "height": 140,
+        "bytes": 32523,
+        "sha256": "ad0d89da19b8daede277c9fd9a0ed17d2001facdecfa33e82cc497806e305edb"
+      },
+      "1.25": {
+        "width": 44,
+        "height": 44,
+        "bytes": 4660,
+        "sha256": "2f7004b85e04cc82bfdcab79fc1253549418081e33c7cc4234538e9c44c6c943"
+      },
+      "1.5": {
+        "width": 53,
+        "height": 53,
+        "bytes": 6415,
+        "sha256": "1e658305247f96d2faa780622b9fc67390ec250af72649c6c4b9711b939584ec"
+      },
+      "1.75": {
+        "width": 62,
+        "height": 62,
+        "bytes": 8454,
+        "sha256": "5bca328f609d70240392bc0cfa90f78dbdd2ed0b1d597a5c21ba3f1ec5efd03d"
+      },
+      "2.5": {
+        "width": 88,
+        "height": 88,
+        "bytes": 15206,
+        "sha256": "c5889472d22b0fd30198a330eeac2f246dd5c8b7383eab0a3ce8bf102b8db774"
+      }
+    }
+  },
+  "hud/controls/zoom-in.png": {
+    "original": "controls/zoom-in.png",
+    "sha256": "a4fee81f9c11c6867d00e112bfed86e479eafec2d8d898f29ed89d0d1964283f",
+    "sizes": {
+      "1": {
+        "width": 35,
+        "height": 35,
+        "bytes": 3164,
+        "sha256": "8ad47db4e7dcbd6654f4cd722b01d2baa67be45336cca2bbb4f47e1016bc7a0c"
+      },
+      "2": {
+        "width": 70,
+        "height": 70,
+        "bytes": 10011,
+        "sha256": "d8516576952513b30d7a83f041257ae8cbf20f995fdcd29dede1a709fe76d584"
+      },
+      "3": {
+        "width": 105,
+        "height": 105,
+        "bytes": 19232,
+        "sha256": "ef56752db2d8e2dff29842530c0a719bdf81f4932fe01b8ee64084a143d67da2"
+      },
+      "4": {
+        "width": 140,
+        "height": 140,
+        "bytes": 30149,
+        "sha256": "f2c1df6c453f56bdb82b77ee501c2b4204efc7574230f71966ec2cb205946d61"
+      },
+      "1.25": {
+        "width": 44,
+        "height": 44,
+        "bytes": 4663,
+        "sha256": "01ccccef4f5d28f54a26f88de6b8f887fa8cb418d1f4f68569825b1ea4755128"
+      },
+      "1.5": {
+        "width": 53,
+        "height": 53,
+        "bytes": 6302,
+        "sha256": "4be7d38591e3d88e1af671736145232f99af0f154d1cc743f4fa4cedd85662d0"
+      },
+      "1.75": {
+        "width": 62,
+        "height": 62,
+        "bytes": 8240,
+        "sha256": "3afa3b04aff525580863f7f2c508833731691c2e1ea8a5c830c70967c10d25fc"
+      },
+      "2.5": {
+        "width": 88,
+        "height": 88,
+        "bytes": 14396,
+        "sha256": "71c4b56b0b525eb1847bf8606aa00b90385280029b1a21ec1826756a9bf4eab0"
+      }
+    }
+  },
+  "hud/controls/zoom-out.png": {
+    "original": "controls/zoom-out.png",
+    "sha256": "1935ecf9dd4d268d848aa8395fa83c3b3423570c929316d266cf0762314b1553",
+    "sizes": {
+      "1": {
+        "width": 35,
+        "height": 35,
+        "bytes": 3019,
+        "sha256": "a31570c5a0ecce5c2217c3fadbfa431c1fb4dccb2d61aa0d626c6e3bf33b3a33"
+      },
+      "2": {
+        "width": 70,
+        "height": 70,
+        "bytes": 9807,
+        "sha256": "4206e7175d15e4be42b7a03ffe8786aa653753c225e9d5beb978e1cdff49fd13"
+      },
+      "3": {
+        "width": 105,
+        "height": 105,
+        "bytes": 18976,
+        "sha256": "136bbf634b828e2326cebe555d561e27259865efb356ba5d64ed6e460d46e3f7"
+      },
+      "4": {
+        "width": 140,
+        "height": 140,
+        "bytes": 30029,
+        "sha256": "0853e62e5320bba15806f8f12d223f08a9cae70eb13dd05536729e55e3302d75"
+      },
+      "1.25": {
+        "width": 44,
+        "height": 44,
+        "bytes": 4509,
+        "sha256": "11fbf57d9e34f658ffcb1002d1118827348e93458209a034e9f35784854e7287"
+      },
+      "1.5": {
+        "width": 53,
+        "height": 53,
+        "bytes": 6115,
+        "sha256": "4eb45aaff857cd0f96c3cc850458c72eef16dc4ceafd7f26ae69f5ac0a36e715"
+      },
+      "1.75": {
+        "width": 62,
+        "height": 62,
+        "bytes": 7957,
+        "sha256": "887bffb0d09e85700a9b9d1a6726cc351b3c1ce7a4fa8112848d67f23c9bef24"
+      },
+      "2.5": {
+        "width": 88,
+        "height": 88,
+        "bytes": 14168,
+        "sha256": "00c2381029fa4083178e34488a228a70749ff2efb463069673b2bf49b53bbe67"
+      }
+    }
+  },
+  "hud/friends/friend-empty.png": {
+    "original": "friends/friend-empty.png",
+    "sha256": "874f1fbe53ecd123652265f10d5029248bad38c56385be9e1eba604de52ec816",
+    "sizes": {
+      "1": {
+        "width": 70,
+        "height": 70,
+        "bytes": 13603,
+        "sha256": "2deca0e69ca3952739b6b6e0ec4f7583eab1d2355927ef247191ae648431573c"
+      },
+      "2": {
+        "width": 140,
+        "height": 140,
+        "bytes": 48593,
+        "sha256": "6780a17ac8c783fd8213e320e7a367085b57854f9885f08dc8a8248b2448f6a7"
+      },
+      "3": {
+        "width": 210,
+        "height": 210,
+        "bytes": 102695,
+        "sha256": "7186414ea90e9d988ee97c64a2e8103eeee750d1f472993fae6128348c41172a"
+      },
+      "4": {
+        "width": 280,
+        "height": 280,
+        "bytes": 176240,
+        "sha256": "b6db8668084192e70b39acb494aba2363d53ed8c78e174e25a763b98687c889f"
+      },
+      "1.25": {
+        "width": 88,
+        "height": 88,
+        "bytes": 20376,
+        "sha256": "cbcb4c70e532a6335f13072e0557f6c0dc2ba467878ac335e468b6e6d68df94c"
+      },
+      "1.5": {
+        "width": 105,
+        "height": 105,
+        "bytes": 28654,
+        "sha256": "b37633b12dd398bfe407b396b8f58218d4dc6189af0f9a6aeef94a02f3637a99"
+      },
+      "1.75": {
+        "width": 123,
+        "height": 123,
+        "bytes": 38305,
+        "sha256": "dd03f7724c44f28d3eaf67ae88162121aa2ee049dac9ec6635a48548ba2d845c"
+      },
+      "2.5": {
+        "width": 175,
+        "height": 175,
+        "bytes": 72868,
+        "sha256": "3f328ec7d254c674e5d0196ee5d09bccaefc11090570e7400be90b7a315e710c"
+      }
+    }
+  },
+  "hud/friends/friend-header.png": {
+    "original": "friends/friend-header.png",
+    "sha256": "de7467736028cfd551db20e68e475caeb302f51e5ea51870823096e32a61545b",
+    "sizes": {
+      "1": {
+        "width": 77,
+        "height": 24,
+        "bytes": 3243,
+        "sha256": "d0d705480dd6e4649135f83e01b1d0ec890b422f338c00d1b832da77a51a611e"
+      },
+      "2": {
+        "width": 154,
+        "height": 48,
+        "bytes": 10802,
+        "sha256": "6b6207ec6ac10b1302297a80c39e215b6d5a5734640a7ce316408a7afb6d1d71"
+      },
+      "3": {
+        "width": 231,
+        "height": 72,
+        "bytes": 22175,
+        "sha256": "91a099c837db0c4affef9c086c6f42cae58eed6ee433ca68ac58b7db5a8fba36"
+      },
+      "4": {
+        "width": 308,
+        "height": 96,
+        "bytes": 35971,
+        "sha256": "61f5b7f4dd3114eeb76ed2e302b7b472da914d6c47397d9881d710072a80f286"
+      },
+      "1.25": {
+        "width": 97,
+        "height": 30,
+        "bytes": 4826,
+        "sha256": "3b05e2f89e565e31e0a2875ccb8d9d832892525468fe07412563e3d66aeff52f"
+      },
+      "1.5": {
+        "width": 116,
+        "height": 36,
+        "bytes": 6560,
+        "sha256": "935a13106f808fbafeb21bfbfe2d1e96d94091fbaf2cc09c26986c866a2bf33a"
+      },
+      "1.75": {
+        "width": 135,
+        "height": 42,
+        "bytes": 8513,
+        "sha256": "1945ef7c3bdf1a77d2ede04dba8bcaf0a21c62758b88c2c8cbb77e6dcdbfd029"
+      },
+      "2.5": {
+        "width": 193,
+        "height": 60,
+        "bytes": 15981,
+        "sha256": "4f3e04f106fdb2ee15fe67a842c5e5af3b2925b92b1efaa86759ee996b37bf7e"
+      }
+    }
+  },
+  "hud/friends/friend-rank-1.png": {
+    "original": "friends/friend-rank-1.png",
+    "sha256": "35e0b614f46fc917769158d9a3cab93f7e4c746645663ec12a54b45b9f18df40",
+    "sizes": {
+      "1": {
+        "width": 77,
+        "height": 46,
+        "bytes": 7156,
+        "sha256": "2603ca678d96a344eab53197dd7d7d4843a9191160ab4f39be38207ed63833a1"
+      },
+      "2": {
+        "width": 154,
+        "height": 92,
+        "bytes": 23888,
+        "sha256": "5a9367f6f033e04a7ebba669992aea82160092f1562312018f849cf02a9082a7"
+      },
+      "3": {
+        "width": 231,
+        "height": 138,
+        "bytes": 47446,
+        "sha256": "780d0112c6c41cf54eebf02e4563e970ba75e7ed4c856bb2b1b71f9cd3b982ad"
+      },
+      "4": {
+        "width": 308,
+        "height": 184,
+        "bytes": 78382,
+        "sha256": "8cdbc75710e08451427e8308a0659569ecaa8b3446571cc60ba83626f2da7f24"
+      },
+      "1.25": {
+        "width": 97,
+        "height": 58,
+        "bytes": 10496,
+        "sha256": "04aeada803789a78356be1c140e671a1845822b31a73af95fc29f084bf367630"
+      },
+      "1.5": {
+        "width": 116,
+        "height": 69,
+        "bytes": 14554,
+        "sha256": "06bec7c3f3c28044fc71776c37d55a967337b24d77cfb0d6f1c4a4574db14cba"
+      },
+      "1.75": {
+        "width": 135,
+        "height": 81,
+        "bytes": 19082,
+        "sha256": "ed22c6e3362f697a577c5c01eef0d743e626ed618d47611a3d8657b1fbd34f17"
+      },
+      "2.5": {
+        "width": 193,
+        "height": 115,
+        "bytes": 34729,
+        "sha256": "5c152c34571c4fc662b263907c8631dd784df078c7aaf2680665ca3be1b9671f"
+      }
+    }
+  },
+  "hud/friends/friend-rank-2.png": {
+    "original": "friends/friend-rank-2.png",
+    "sha256": "ffe13227ef5b6c87010a3e9800c5c82f72de4bbd2a44722222de490246a1659f",
+    "sizes": {
+      "1": {
+        "width": 77,
+        "height": 46,
+        "bytes": 7948,
+        "sha256": "d918eb59ad8d9c7870e2b2bc8c4eb66c6d5c7de9b730b1a61705c4f6268acb1c"
+      },
+      "2": {
+        "width": 154,
+        "height": 92,
+        "bytes": 26676,
+        "sha256": "7e2d59d2537cb8aedc969bf8d652503bacf72c878b0d547d8e3787bc30a380de"
+      },
+      "3": {
+        "width": 231,
+        "height": 138,
+        "bytes": 54269,
+        "sha256": "49f98f31ec489138100751e3349ea9077840ec5d67b1c652111117e0f71468bf"
+      },
+      "4": {
+        "width": 308,
+        "height": 184,
+        "bytes": 91052,
+        "sha256": "e9b7443b79869cbfa718593861a75520c490fec3593b323341e292ca58983343"
+      },
+      "1.25": {
+        "width": 97,
+        "height": 58,
+        "bytes": 11889,
+        "sha256": "76ba178f517c754e81b6b216dc0fcb1a83beb10ad5cec3dbdf8da2958b337bb8"
+      },
+      "1.5": {
+        "width": 116,
+        "height": 69,
+        "bytes": 16208,
+        "sha256": "0932de918dd04adc06fb8514294eb4838d5ef5c6f0c4eea7b55b7b0aba4f60e4"
+      },
+      "1.75": {
+        "width": 135,
+        "height": 81,
+        "bytes": 21336,
+        "sha256": "dfb94080bdaa6b4a3a2c9c44124f5378a1c80d50300501a0c5d4d22c4601c917"
+      },
+      "2.5": {
+        "width": 193,
+        "height": 115,
+        "bytes": 39396,
+        "sha256": "5f24d79a6aa0debf436158bd35cb4ce4b43f29a14782dd15d915d52006923e02"
+      }
+    }
+  },
+  "hud/friends/friend-rank-3.png": {
+    "original": "friends/friend-rank-3.png",
+    "sha256": "21f83d28f707c00cfabed623b4f89dfebd310bc60e4f0f42896eab96448eb365",
+    "sizes": {
+      "1": {
+        "width": 77,
+        "height": 46,
+        "bytes": 6162,
+        "sha256": "afed508c0310747e1668bc2275b3cce3b159d15d77af53a170ef4db18b112c6d"
+      },
+      "2": {
+        "width": 154,
+        "height": 92,
+        "bytes": 21234,
+        "sha256": "8ad9b521901e98ed1866e82b3c6c698df0e438095be93b28581efc440d15974b"
+      },
+      "3": {
+        "width": 231,
+        "height": 138,
+        "bytes": 44307,
+        "sha256": "6e759f3a709557757db9eb65b45a96a64b0700d27ef17fd36949689008bef5f4"
+      },
+      "4": {
+        "width": 308,
+        "height": 184,
+        "bytes": 74633,
+        "sha256": "d75a744c65dc250f2a22fa5ab85fc47de988617191ee82e70f8902365253bd91"
+      },
+      "1.25": {
+        "width": 97,
+        "height": 58,
+        "bytes": 9331,
+        "sha256": "e00a70cce265ddcf32f8300a81b19a3256e423f33eaa8611e479cd56a8a0ad02"
+      },
+      "1.5": {
+        "width": 116,
+        "height": 69,
+        "bytes": 12811,
+        "sha256": "ca602d05a9b8b28e1b9f63a039b42bac2fca3b0d6f5dcf5dbedc3f0825fa283b"
+      },
+      "1.75": {
+        "width": 135,
+        "height": 81,
+        "bytes": 16949,
+        "sha256": "ce8726e9ea63e3b004a1c43dfbdf2774a73d3b4391d0933ba8b0c1f9d1d63518"
+      },
+      "2.5": {
+        "width": 193,
+        "height": 115,
+        "bytes": 31923,
+        "sha256": "8102c523bc0f25a36ec4732ad7db6cdd932114bd1bfeb87cebe341a624f1eb21"
+      }
+    }
+  },
+  "hud/friends/invite.png": {
+    "original": "friends/invite.png",
+    "sha256": "f320b5e556ccdbfc2a5d326bf98d99dedce72c4bb6f7121d9d4739798228053b",
+    "sizes": {
+      "1": {
+        "width": 80,
+        "height": 103,
+        "bytes": 18036,
+        "sha256": "4d44d612f0cc9cc916d73c9dd97e6b515b5e8f708c4474b317dbb7c68bdc783c"
+      },
+      "2": {
+        "width": 160,
+        "height": 206,
+        "bytes": 62238,
+        "sha256": "d22cfa2a37abba50736c007b74b163354b3c7024541ddb39eb4e9781a48ea60a"
+      },
+      "3": {
+        "width": 240,
+        "height": 309,
+        "bytes": 129149,
+        "sha256": "338716f1947d7d5b8eb59f8e2b3a32ad56e0f146252b2d5af2d3073cfb2961bc"
+      },
+      "4": {
+        "width": 320,
+        "height": 412,
+        "bytes": 218148,
+        "sha256": "494d7ce681b6da3e48f23e6e277c12f5ef7d6b2e660b15949d63022466b4e05a"
+      },
+      "1.25": {
+        "width": 100,
+        "height": 129,
+        "bytes": 26808,
+        "sha256": "67cf9d81a3119ffb8957376910aa35b0da01fd3f09325aecdb1a7ec1e4a4b6e6"
+      },
+      "1.5": {
+        "width": 120,
+        "height": 155,
+        "bytes": 37092,
+        "sha256": "cc16e21e5a076cbbeeab349ab0f843777473576087e2e062da206021f3158a80"
+      },
+      "1.75": {
+        "width": 140,
+        "height": 181,
+        "bytes": 49106,
+        "sha256": "15c2f271d95c37429bd08aeddb0b8ec9d3ead98dbc280437c59ee971ecfdae8c"
+      },
+      "2.5": {
+        "width": 200,
+        "height": 258,
+        "bytes": 92754,
+        "sha256": "0f9a241060874b04fcb87a1bb4159467bb47fc5436beba7728517a142d0c91c8"
+      }
+    }
+  },
+  "hud/friends/page-first.png": {
+    "original": "friends/page-first.png",
+    "sha256": "18b491382a6b4fd8747def398703f4e530659a10bb4eefe344c7913ef7a73b0a",
+    "sizes": {
+      "1": {
+        "width": 38,
+        "height": 45,
+        "bytes": 2698,
+        "sha256": "d8d33d40f4791247250cc6487bb73d0feba1897df56f9591cdb924572eddf13b"
+      },
+      "2": {
+        "width": 76,
+        "height": 90,
+        "bytes": 9336,
+        "sha256": "35ee9fedc4c124ba51ecb973306becbf3d10c018932957f4ceadb20486b4f2ef"
+      },
+      "3": {
+        "width": 114,
+        "height": 135,
+        "bytes": 19673,
+        "sha256": "bf1dc758f91cb023aacc020e2157b1e3c5bd0fdb6d5b1e61ae48bf1b5ab212ff"
+      },
+      "4": {
+        "width": 152,
+        "height": 180,
+        "bytes": 33647,
+        "sha256": "a885b574778d141a8108303a757a0172aa1320dfe3b5480fac536401ca785b61"
+      },
+      "1.25": {
+        "width": 48,
+        "height": 57,
+        "bytes": 4010,
+        "sha256": "08e6865b32dbc77a6696791f030a64ce6e4f7663628c619a97020a9a5fbf1a79"
+      },
+      "1.5": {
+        "width": 57,
+        "height": 68,
+        "bytes": 5624,
+        "sha256": "4ebeb20ee0cf336ce98f2b5b0c07921d3bc9a628f5cb0fab2e65daae1de77544"
+      },
+      "1.75": {
+        "width": 67,
+        "height": 79,
+        "bytes": 7395,
+        "sha256": "fa08fd42a3f9036c327b02f0f2a53fa3b71b50a5736570d5226ef4fbb344a88a"
+      },
+      "2.5": {
+        "width": 95,
+        "height": 113,
+        "bytes": 13977,
+        "sha256": "7a54bc880f8c92bfbba2c2b82aa50c5d42103251f9a586c8b649aaa27751a23c"
+      }
+    }
+  },
+  "hud/friends/page-left.png": {
+    "original": "friends/page-left.png",
+    "sha256": "a3ada6d6cb7cc2206a7b87ce3a1295ad04e3c8f25ef1a9a67b90ef330cac73a3",
+    "sizes": {
+      "1": {
+        "width": 38,
+        "height": 44,
+        "bytes": 2521,
+        "sha256": "65980a849c52d17aa0490a15213814baf616745c77d55296fc20b0a78aa27c6c"
+      },
+      "2": {
+        "width": 76,
+        "height": 88,
+        "bytes": 8207,
+        "sha256": "040f6c3c1546bb99046ceec2da07a7e890b5800b79573feced3e9e69791930c0"
+      },
+      "3": {
+        "width": 114,
+        "height": 132,
+        "bytes": 17197,
+        "sha256": "9384dd6edbde95512dadede72909fa30db3193cf481350e4221e52f11e41acff"
+      },
+      "4": {
+        "width": 152,
+        "height": 176,
+        "bytes": 29397,
+        "sha256": "3d7f16806c18769a01c4d8050cf2270e9ba3d07436bc078645199b89080d8f52"
+      },
+      "1.25": {
+        "width": 48,
+        "height": 55,
+        "bytes": 3595,
+        "sha256": "6e57e68a2aa3049c56cf82c8c4ea85387b1699b28d4ee170ac859a562610828e"
+      },
+      "1.5": {
+        "width": 57,
+        "height": 66,
+        "bytes": 4916,
+        "sha256": "69485b40f5528d7a3180819a62c78729a0a321cf8920254c549e7cf430b5dd9b"
+      },
+      "1.75": {
+        "width": 67,
+        "height": 77,
+        "bytes": 6511,
+        "sha256": "ac2a794e216c3b0b630190809b8d1e0916fb9e18a8c852a6170ab5d683a037ef"
+      },
+      "2.5": {
+        "width": 95,
+        "height": 110,
+        "bytes": 12244,
+        "sha256": "df7f530310c439f3e8e9ab9b74cf8524cd9edc437bfd729d9e9c07b6e6839347"
+      }
+    }
+  },
+  "hud/navigation/alliance.png": {
+    "original": "navigation/alliance.png",
+    "sha256": "a1c1464645556675072bc7b85ca1f8d37b0c4c254ea8f7228b96a2a09fe87f16",
+    "sizes": {
+      "1": {
+        "width": 66,
+        "height": 76,
+        "bytes": 7296,
+        "sha256": "12bc0566cc39a7db98fad50b7f52ddafa0085b45f51c9a434f9bc77be82ef742"
+      },
+      "2": {
+        "width": 132,
+        "height": 152,
+        "bytes": 25520,
+        "sha256": "d4253cf9d9cb6366b63e9e169855a2810e405b476b0ee276aaabc1f5e9c06be6"
+      },
+      "3": {
+        "width": 198,
+        "height": 228,
+        "bytes": 53426,
+        "sha256": "9278d61ab920be92bc6a00aa084125d6b6a23e6f42238d55258fd504d4b9952a"
+      },
+      "4": {
+        "width": 264,
+        "height": 304,
+        "bytes": 90214,
+        "sha256": "6c11982b42268a37fe559df5bea00eae6662b38939127c7b3b416696c3289aaa"
+      },
+      "1.25": {
+        "width": 83,
+        "height": 95,
+        "bytes": 10954,
+        "sha256": "b88cdc22cb62e9dc5f853988956b62415486fdb81aed22dc1e03adbe51e0e436"
+      },
+      "1.5": {
+        "width": 99,
+        "height": 114,
+        "bytes": 15188,
+        "sha256": "a46767c6179a47537212f7002edce455e461d39515f7bbfdd7db325df0ab7b75"
+      },
+      "1.75": {
+        "width": 116,
+        "height": 133,
+        "bytes": 20177,
+        "sha256": "6a2b182db4ce2a04f2176c98eecd22c95ea659a132e8884ec68747396247f0d7"
+      },
+      "2.5": {
+        "width": 165,
+        "height": 190,
+        "bytes": 38246,
+        "sha256": "3633a2304be89fa0e325d5804eb03b27b8f16998bb5a0841b2c9580fe3339103"
+      }
+    }
+  },
+  "hud/navigation/battle.png": {
+    "original": "navigation/battle.png",
+    "sha256": "cb897c2adc9b7c7be02e6c788f6692ffd714a1d3a6c3b16ee8dfaf8e4f9af57c",
+    "sizes": {
+      "1": {
+        "width": 67,
+        "height": 77,
+        "bytes": 7499,
+        "sha256": "c09f9523f68cd5e7f8c53d8bfa171f25b50293f70cf4f5c577f460e6a719f604"
+      },
+      "2": {
+        "width": 134,
+        "height": 154,
+        "bytes": 25303,
+        "sha256": "c20d7805db6a3038aa9e8a951d5b625078907750a481a03b6628909c1bc9c8c3"
+      },
+      "3": {
+        "width": 201,
+        "height": 231,
+        "bytes": 52091,
+        "sha256": "3318c7076b500ea1f2d5ca91b49c0c2dc92c87f43996cf2d6ded70226fea10cb"
+      },
+      "4": {
+        "width": 268,
+        "height": 308,
+        "bytes": 87760,
+        "sha256": "31547fcbf184ec212361c1192db2f2d804546d38c06959c6bb85c13085763f39"
+      },
+      "1.25": {
+        "width": 84,
+        "height": 97,
+        "bytes": 11195,
+        "sha256": "a46a8b0bf9a60f32ade8f6588892ea683fe6a372fc4746f7de56ae99e91f77ae"
+      },
+      "1.5": {
+        "width": 101,
+        "height": 116,
+        "bytes": 15425,
+        "sha256": "cfd1d49eda7018262e2fbff3c1409f5065c950070665f4a187b33078f4f2569c"
+      },
+      "1.75": {
+        "width": 118,
+        "height": 135,
+        "bytes": 20191,
+        "sha256": "0cbeddfe4ea4b7f2a6cf9b36a11c3fdfb919073cf88d315c23af8ccd597e657c"
+      },
+      "2.5": {
+        "width": 168,
+        "height": 193,
+        "bytes": 37734,
+        "sha256": "487c92394065a1687d522a549cbe195ba5d93602efed23ebe1ce2eae8592d735"
+      }
+    }
+  },
+  "hud/navigation/build.png": {
+    "original": "navigation/build.png",
+    "sha256": "623485982e2491b079884584b5c0b2ad5c9142b228867d1f2596265d4684921e",
+    "sizes": {
+      "1": {
+        "width": 63,
+        "height": 76,
+        "bytes": 7715,
+        "sha256": "29cb4d7f5c259e0b339e638718340a448ae2748fb00869f52c3a2d81b63e7b2e"
+      },
+      "2": {
+        "width": 126,
+        "height": 152,
+        "bytes": 26900,
+        "sha256": "78861076dc3120e6f13599cfbb18820f4da870b341fabacd0f272d6f2f52f297"
+      },
+      "3": {
+        "width": 189,
+        "height": 228,
+        "bytes": 56250,
+        "sha256": "d8d7d8cb203a1d132aca956d948407209e6b93b0ba5662c0ffccc49157c0d924"
+      },
+      "4": {
+        "width": 252,
+        "height": 304,
+        "bytes": 95252,
+        "sha256": "d06cf3f873f2171d71a0de8863cdeeaab2439d0114dfe64e46db802348c4364d"
+      },
+      "1.25": {
+        "width": 79,
+        "height": 95,
+        "bytes": 11428,
+        "sha256": "4c2ee0188f1155f6494507abb3ecbbd91442e94db00c3ca03c79f71892916bbc"
+      },
+      "1.5": {
+        "width": 95,
+        "height": 114,
+        "bytes": 16096,
+        "sha256": "bb70ada6ea1a64894ef87b8dd604d32fdbecb9984b6be32fccf6addf5aad83a3"
+      },
+      "1.75": {
+        "width": 111,
+        "height": 133,
+        "bytes": 21274,
+        "sha256": "f31146804a7afbe5023074210e668c2e005302497ddfc00e7c15eae69b341627"
+      },
+      "2.5": {
+        "width": 158,
+        "height": 190,
+        "bytes": 40266,
+        "sha256": "29405aa40e940a99f27883fb2f0a735c6a0a5e1dd93338c21207eac9257dcb84"
+      }
+    }
+  },
+  "hud/navigation/campaign.png": {
+    "original": "navigation/campaign.png",
+    "sha256": "496873b8874ed37da9e22a1262cba04af3b00e7f9e862c938deb8d1d17afb291",
+    "sizes": {
+      "1": {
+        "width": 68,
+        "height": 77,
+        "bytes": 8315,
+        "sha256": "b133ede81919fc333d7e0256502b68d507a90e6baffdc90097ec11e81b2f7941"
+      },
+      "2": {
+        "width": 136,
+        "height": 154,
+        "bytes": 29333,
+        "sha256": "f530f40112030da4ecedd6aedc2bba719c6c9e72a897a505af8334be3e830605"
+      },
+      "3": {
+        "width": 204,
+        "height": 231,
+        "bytes": 61568,
+        "sha256": "c1a2f82d525ada7cb9cc046552f11f4611331382e756a0768216d89668a4b2e2"
+      },
+      "4": {
+        "width": 272,
+        "height": 308,
+        "bytes": 103907,
+        "sha256": "be5620890d8a1eb2c652cdd1b70d37421d744e17e15cd9a53e03950bb1c70310"
+      },
+      "1.25": {
+        "width": 85,
+        "height": 97,
+        "bytes": 12638,
+        "sha256": "9e271cba0aaa6b101b66213f31f80cbe1de57d5298bb120af4f6c14375947ea3"
+      },
+      "1.5": {
+        "width": 102,
+        "height": 116,
+        "bytes": 17535,
+        "sha256": "ecc84262357750c1778a4e149ae25596d42d365ddf785b0c6933a3b7ce7caf7a"
+      },
+      "1.75": {
+        "width": 119,
+        "height": 135,
+        "bytes": 23126,
+        "sha256": "875cd3ef86f4da422f361f2897900bf15f8fbdd5cd7f6285fac4dd034490bbd8"
+      },
+      "2.5": {
+        "width": 170,
+        "height": 193,
+        "bytes": 44237,
+        "sha256": "d1b6b9a7ea68b71b996ee44c81b5a13f200d86c08afd5ef14a5acd9406d4e451"
+      }
+    }
+  },
+  "hud/navigation/governor.png": {
+    "original": "navigation/governor.png",
+    "sha256": "7717e7efc396a47ffd56d4defcd09a00976058a6012aca07151ae2a5f0295a56",
+    "sizes": {
+      "1": {
+        "width": 62,
+        "height": 78,
+        "bytes": 6903,
+        "sha256": "a0aa43153d20a12f4f39b779a53f0f8b4e844dce059ad55a0d81f9b422efca16"
+      },
+      "2": {
+        "width": 124,
+        "height": 156,
+        "bytes": 23092,
+        "sha256": "126e6f9802d7ec0ed1858d1ba85784f3b248f48ddc39c24b7492ac5506ac95c3"
+      },
+      "3": {
+        "width": 186,
+        "height": 234,
+        "bytes": 46957,
+        "sha256": "5307c62559c50865201f591c62cdbe6a2d71cab67092c963c991b87f85dc1af2"
+      },
+      "4": {
+        "width": 248,
+        "height": 312,
+        "bytes": 78807,
+        "sha256": "ff95fd1c629ad864fd15ccfa35b429cfa54f0089122b12b95ae8e3fe05648c70"
+      },
+      "1.25": {
+        "width": 78,
+        "height": 98,
+        "bytes": 10152,
+        "sha256": "df9770730f743c2d667972f3126ae4f8dd6d746d851d4d5ae5fe183204391568"
+      },
+      "1.5": {
+        "width": 93,
+        "height": 117,
+        "bytes": 13933,
+        "sha256": "c351c4fb48e301223224f4d6145e8fef15a064e347eab28506afab477e28b70c"
+      },
+      "1.75": {
+        "width": 109,
+        "height": 137,
+        "bytes": 18442,
+        "sha256": "b4571c65c6106dfb9a0bbb384d65b920ac5bbbcdbae6b9db8618732e589304a3"
+      },
+      "2.5": {
+        "width": 155,
+        "height": 195,
+        "bytes": 34013,
+        "sha256": "173db8da54cde751c089aaaa7e94fbf21517444bad7828f9d2580a0c04fb822d"
+      }
+    }
+  },
+  "hud/navigation/inventory.png": {
+    "original": "navigation/inventory.png",
+    "sha256": "5d65e83361e8c83523e50860546dc71fb9a373269729da55b05f352200c9dc05",
+    "sizes": {
+      "1": {
+        "width": 61,
+        "height": 76,
+        "bytes": 8003,
+        "sha256": "179d2f0ebb2b120cd156bcac85f4b7c2eeb20e1c6a224fb5a26cb834d443a474"
+      },
+      "2": {
+        "width": 122,
+        "height": 152,
+        "bytes": 27580,
+        "sha256": "e37819968620eb587c20cda546f4f6048a9f8fb5913663066a425e8993ec1540"
+      },
+      "3": {
+        "width": 183,
+        "height": 228,
+        "bytes": 57326,
+        "sha256": "52dd81d85b897979eced41be8e562e61cf81efbefe3eeb5bb0cebdf6eb34b11b"
+      },
+      "4": {
+        "width": 244,
+        "height": 304,
+        "bytes": 96026,
+        "sha256": "f270dc7e6cad05525c05ad341a47f4181321630ae84ce5f90943075d2d3dc509"
+      },
+      "1.25": {
+        "width": 77,
+        "height": 95,
+        "bytes": 11978,
+        "sha256": "0a63ffa24492f622b52f71093f34621b2678923ed35dc14739c0140ded5a0fad"
+      },
+      "1.5": {
+        "width": 92,
+        "height": 114,
+        "bytes": 16581,
+        "sha256": "b8c9d6c0bace925cf7875359b754154098931a2a45db52820bd764b287b80cf1"
+      },
+      "1.75": {
+        "width": 107,
+        "height": 133,
+        "bytes": 21783,
+        "sha256": "ab59f9747162ab658c3a18e532e29c7859c9617cdb4215f53863cac49d296bff"
+      },
+      "2.5": {
+        "width": 153,
+        "height": 190,
+        "bytes": 41382,
+        "sha256": "3ceaf4a7b44e7b214cd24a8f42421103511cad834049b3a79ec88ac0a3eb8565"
+      }
+    }
+  },
+  "hud/navigation/quests.png": {
+    "original": "navigation/quests.png",
+    "sha256": "34d827e4ce18d218c109b0ff8d4c7ff26b2a27892928c3223b7ee713a0a5c9c7",
+    "sizes": {
+      "1": {
+        "width": 68,
+        "height": 76,
+        "bytes": 7354,
+        "sha256": "bece8e054db32b30dc7dfb86286d0359457dac721e1b439170ddc196a4e89ce0"
+      },
+      "2": {
+        "width": 136,
+        "height": 152,
+        "bytes": 25739,
+        "sha256": "c102fe3e988592bab4dd60c6025e6d2bc81c01957af3acdc8c26c24c1a4260d2"
+      },
+      "3": {
+        "width": 204,
+        "height": 228,
+        "bytes": 53461,
+        "sha256": "8ae5573a6219a98fdedbddf6bf8e6bf8a9ac9608ba65e9dfd1aff55e668e77a8"
+      },
+      "4": {
+        "width": 272,
+        "height": 304,
+        "bytes": 91046,
+        "sha256": "b738967557a42a7fd50c71047fb8d59252ba1e0fe16b43a55a06a9f9cf6a14f4"
+      },
+      "1.25": {
+        "width": 85,
+        "height": 95,
+        "bytes": 10905,
+        "sha256": "422c568cfb2966b37e511ed4198851695f3ea0562d82f22cc15b21afec98bb34"
+      },
+      "1.5": {
+        "width": 102,
+        "height": 114,
+        "bytes": 15188,
+        "sha256": "bd32dc5a6a75b636e45a3b44a576765b88dda8a356d71ab8abb42ac59fe23a38"
+      },
+      "1.75": {
+        "width": 119,
+        "height": 133,
+        "bytes": 20099,
+        "sha256": "b5cf72afd689c30e3a1d161fd2334a1b09df8e9fb91ff9fdfd2cb54c2c447c8b"
+      },
+      "2.5": {
+        "width": 170,
+        "height": 190,
+        "bytes": 38062,
+        "sha256": "9729bbc092ba6a44b58caef666b5345e256107e40ed2067409db602ee05d8e99"
+      }
+    }
+  },
+  "hud/navigation/shop.png": {
+    "original": "navigation/shop.png",
+    "sha256": "81b11dff4cc8f88a79df5fd9663e4d78ea06e75437639a2b70adc641e4fc075b",
+    "sizes": {
+      "1": {
+        "width": 64,
+        "height": 76,
+        "bytes": 8264,
+        "sha256": "cfdff49010ea24755b16e29155ced8f246028c8e5badc507279344bc40cce1f9"
+      },
+      "2": {
+        "width": 128,
+        "height": 152,
+        "bytes": 28805,
+        "sha256": "98b49e5b4bac40491e806c1b4a556a756790e0ffbf701432ae4931b22ef52f45"
+      },
+      "3": {
+        "width": 192,
+        "height": 228,
+        "bytes": 60124,
+        "sha256": "faccbe3c9408105e26d4e27a3508fd9605abadbc729b7fa1a742447a9765fcd9"
+      },
+      "4": {
+        "width": 256,
+        "height": 304,
+        "bytes": 101109,
+        "sha256": "fcc8961fef2cdcf61692046dd432f0f636adb5b2b7c2202a660f015081007097"
+      },
+      "1.25": {
+        "width": 80,
+        "height": 95,
+        "bytes": 12419,
+        "sha256": "5b1693621294a90c58133de1608677fc846bb13626a51b56b771e7739d04f4ec"
+      },
+      "1.5": {
+        "width": 96,
+        "height": 114,
+        "bytes": 17151,
+        "sha256": "7347723b348b8abebd8c0dead855040474a8f0e0057bda2c6d3448d9da43fa84"
+      },
+      "1.75": {
+        "width": 112,
+        "height": 133,
+        "bytes": 22663,
+        "sha256": "08ec269ea9bf1dc511a2c9e6476b7c0fdd835538ed30a06348fee3ad3abe3267"
+      },
+      "2.5": {
+        "width": 160,
+        "height": 190,
+        "bytes": 42996,
+        "sha256": "139f34719a2fc86fae7d4bd85ad916f48c3f220e86993a728d16461c34296dce"
+      }
+    }
+  },
+  "hud/profile/avatar-mask.png": {
+    "original": "profile/avatar-mask.png",
+    "sha256": "b63f08a98bdd61b87234eadd24002883bdac37ff722b41b2b778fe0875efea65",
+    "sizes": {
+      "1": {
+        "width": 73,
+        "height": 78,
+        "bytes": 1464,
+        "sha256": "642330e751750dbbc466c2c7036d9e80da65b8dc7f03ef8ce9dc78988e998e62"
+      },
+      "2": {
+        "width": 146,
+        "height": 156,
+        "bytes": 2843,
+        "sha256": "bf8036aa0cce36d68b544e49ff3d4610c51c43bc59aa25f84cd5c98f870ea17f"
+      },
+      "3": {
+        "width": 219,
+        "height": 234,
+        "bytes": 4356,
+        "sha256": "86faf2e9d6d3eb0d97b03203da2a778e9a732a2c6f269cb77caf666964bffea9"
+      },
+      "4": {
+        "width": 292,
+        "height": 312,
+        "bytes": 5744,
+        "sha256": "bd5f81c6dd6265e95d3a298892f80b25629512a28b849085ce2799170c7bb3e3"
+      },
+      "1.25": {
+        "width": 92,
+        "height": 98,
+        "bytes": 1801,
+        "sha256": "5377a52476498ee4d9c09cbb54d0d3ac9c2b98b794f642b0097733e92a3f6bd5"
+      },
+      "1.5": {
+        "width": 110,
+        "height": 117,
+        "bytes": 2176,
+        "sha256": "89af2b09ecb05fec59841015bd03c823819a95f2ce29210ee15482b47dd7fa64"
+      },
+      "1.75": {
+        "width": 128,
+        "height": 137,
+        "bytes": 2504,
+        "sha256": "32cdc48315804204b966c585c7e22044a57693d3bd4b0bd4e8378b9b2f01657d"
+      },
+      "2.5": {
+        "width": 183,
+        "height": 195,
+        "bytes": 3614,
+        "sha256": "49a89433363869f9c077413166b55632214a3462f30da049afd45211dd9ad200"
+      }
+    }
+  },
+  "hud/profile/experience-mask.png": {
+    "original": "profile/experience-mask.png",
+    "sha256": "d74b890417ba56657d6c8d535afc0997474c24fde5f9c31d7667d4033907b1c7",
+    "sizes": {
+      "1": {
+        "width": 110,
+        "height": 20,
+        "bytes": 515,
+        "sha256": "2c137678ebb81ccf4feb840fcc35b4aac2beef340137a43d7b243f474a6bfda5"
+      },
+      "2": {
+        "width": 220,
+        "height": 40,
+        "bytes": 1037,
+        "sha256": "32b528ff399bd2d8d9c8a2158784b5f078133b7277ca46ce8640d9392fd69ae3"
+      },
+      "3": {
+        "width": 330,
+        "height": 60,
+        "bytes": 1429,
+        "sha256": "8d220e914f4bb7ff29bbf761f9265b43bc123d13f63db9a743f7aac5a37f89a4"
+      },
+      "4": {
+        "width": 440,
+        "height": 80,
+        "bytes": 2040,
+        "sha256": "04cbc4bcd46882d8df31d913a2c7b448af27a6eed56d96e17af5f801cf140ce8"
+      },
+      "1.25": {
+        "width": 138,
+        "height": 25,
+        "bytes": 689,
+        "sha256": "8253d518492f1ff9489e4c0e4744b5fed1fd22862b73a1221ce86a2a550e8702"
+      },
+      "1.5": {
+        "width": 165,
+        "height": 30,
+        "bytes": 797,
+        "sha256": "4f51541eae0598eeb05f5b5bca744fd575c3627b93c27661225d1121ddc3c52b"
+      },
+      "1.75": {
+        "width": 193,
+        "height": 35,
+        "bytes": 913,
+        "sha256": "32fa930c2dadd1d729ff46ada1c14cefe2bfcda745371c8db54ce24e2da7aae5"
+      },
+      "2.5": {
+        "width": 275,
+        "height": 50,
+        "bytes": 1260,
+        "sha256": "e31a196497d429da4516379348eea19a9082a96c575552b7524be5e4b8220fbf"
+      }
+    }
+  },
+  "hud/profile/profile.png": {
+    "original": "profile/profile.png",
+    "sha256": "9c3afcf0329c5b1060acddc36893bf08e671c1342aae736bab62f53388f76470",
+    "sizes": {
+      "1": {
+        "width": 225,
+        "height": 107,
+        "bytes": 39113,
+        "sha256": "eb049c827a573ff39cf647675ff8ba9d943d40f5b67309d8d9fd69c7e5a8f083"
+      },
+      "2": {
+        "width": 450,
+        "height": 214,
+        "bytes": 137883,
+        "sha256": "0e9a2ea6b8af61a76c46511da80bbf119df5f606888ccec41e15335aa23f9239"
+      },
+      "3": {
+        "width": 675,
+        "height": 321,
+        "bytes": 293477,
+        "sha256": "bae95f989db9ccaae5ab9a478d0525c8b10b8aae7c774c4481dbdd7ce673f09b"
+      },
+      "4": {
+        "width": 900,
+        "height": 428,
+        "bytes": 499361,
+        "sha256": "f2e71facbb2a3a6d9feb53f8a2cbd81c0eb75e54678e249a67585e9a1e1c5a83"
+      },
+      "1.25": {
+        "width": 282,
+        "height": 134,
+        "bytes": 58170,
+        "sha256": "1a6877a15fee1695e7e63baf010fd6c186496d00bb56c58be081b7aa12bcf2f1"
+      },
+      "1.5": {
+        "width": 338,
+        "height": 161,
+        "bytes": 81671,
+        "sha256": "11f55de9f1bc2d602646f9dfbd258ef351f1b8d954aed643af35c2147492e7c9"
+      },
+      "1.75": {
+        "width": 394,
+        "height": 188,
+        "bytes": 108828,
+        "sha256": "a2299a0e6c793dacbfbbbe514cda915ddba6a6007227d6af05010019323808d1"
+      },
+      "2.5": {
+        "width": 563,
+        "height": 268,
+        "bytes": 210283,
+        "sha256": "6320e7c86472e26d83bd89e2c953c75c4f0500425ea5eb21443bc7af5c0c561e"
+      }
+    }
+  },
+  "hud/profile/top-trim.png": {
+    "original": "profile/top-trim.png",
+    "sha256": "ac2d0f342220e2862c40a77f0efe817f1e3fe26bd8f94a4749f8640f1dfdffb7",
+    "sizes": {
+      "1": {
+        "width": 1,
+        "height": 13,
+        "bytes": 131,
+        "sha256": "b9a76f2e9c6d243dd50c10b19d71a37d841fd64554ae2056432e41e50fe9a114"
+      },
+      "2": {
+        "width": 2,
+        "height": 26,
+        "bytes": 178,
+        "sha256": "f62d21feaac8646d90340fc10bab3f803acfb04c6e93da8562ef18f57e1df148"
+      },
+      "3": {
+        "width": 3,
+        "height": 39,
+        "bytes": 218,
+        "sha256": "4f6c62af853a6bd143a0506bc9b2df4826d8be4a8d8a083b0ad6ab7d11f5e34a"
+      },
+      "4": {
+        "width": 4,
+        "height": 52,
+        "bytes": 252,
+        "sha256": "5f4c365045a9f5244fc58fbdc5bf32b0c0faa6b5480425088d8d296b223f5518"
+      },
+      "1.25": {
+        "width": 2,
+        "height": 17,
+        "bytes": 168,
+        "sha256": "a17fa7c5f5ae50886551b8703ccad770153b3a4fd2ec2008344968d1e9d7b1bc"
+      },
+      "1.5": {
+        "width": 2,
+        "height": 20,
+        "bytes": 170,
+        "sha256": "3a4047b8842975f16bee083cb6ff8893200a5f3ddd9d8e713ed16c410c88b5c3"
+      },
+      "1.75": {
+        "width": 2,
+        "height": 23,
+        "bytes": 173,
+        "sha256": "29fcf6a482b2b30e564491e0ebde22f601ed6ba25ddbac229d1cbc0028895d6b"
+      },
+      "2.5": {
+        "width": 3,
+        "height": 33,
+        "bytes": 213,
+        "sha256": "58aff993a219411652d9711747a5fc6bcdb91762b19e0546364df23333cba1f5"
+      }
+    }
+  },
+  "hud/resources/grain-add.png": {
+    "original": "resources/grain-add.png",
+    "sha256": "32df1241b1d035d04f915a6f79a05d6b0b6ff1b6e034bcd6eb050c3cd459d98f",
+    "sizes": {
+      "1": {
+        "width": 136,
+        "height": 33,
+        "bytes": 2189,
+        "sha256": "6546c7c9a188426314167dff463586b591399eee80a11661aeb569f59ad175e4"
+      },
+      "2": {
+        "width": 272,
+        "height": 66,
+        "bytes": 6966,
+        "sha256": "1b994d4a7eab9479a219ff210d3c8d02b6d80bf02f09a7ec9b415864e0b52a95"
+      },
+      "3": {
+        "width": 408,
+        "height": 99,
+        "bytes": 13978,
+        "sha256": "6284ee22d6b76efd1eb5c66a5f2bd81de7dc3a60326fa74cd72ea9f87537ed7f"
+      },
+      "4": {
+        "width": 544,
+        "height": 132,
+        "bytes": 23518,
+        "sha256": "104a29a2ff22a4fc879a801d5abdab2f706ac8ea8b8211ead86bcd643a207e22"
+      },
+      "1.25": {
+        "width": 170,
+        "height": 42,
+        "bytes": 3219,
+        "sha256": "8085bab933fbc8911a3da98df54f929ddb7fd2e8e97f2a6d43d5d1e8db62a837"
+      },
+      "1.5": {
+        "width": 204,
+        "height": 50,
+        "bytes": 4348,
+        "sha256": "e4777fda8c5e9e722d800bf39ff080a2718219a3feb16675e54c2f6202650e12"
+      },
+      "1.75": {
+        "width": 238,
+        "height": 58,
+        "bytes": 5526,
+        "sha256": "d133636920b378c73b1822b5c74118c9166051ebf671ce381b118a977ddc92c8"
+      },
+      "2.5": {
+        "width": 340,
+        "height": 83,
+        "bytes": 10304,
+        "sha256": "cf78538d07fa502b12f6675f61e0cbc5759bb5e30022930593936907c611bd17"
+      }
+    }
+  },
+  "hud/resources/grain-base.png": {
+    "original": "resources/grain-base.png",
+    "sha256": "96b6c2cf0cf884055b2ec4694cfa7fbbe348cae67c06f69139a292a2bc1b83dd",
+    "sizes": {
+      "1": {
+        "width": 136,
+        "height": 33,
+        "bytes": 2490,
+        "sha256": "6bf7f72df86fdf34b7cc45fd692d8feb11a0ff2593b5b20adf2f69ee42daa80c"
+      },
+      "2": {
+        "width": 272,
+        "height": 66,
+        "bytes": 8130,
+        "sha256": "651e65aceb5f75d1fca884c7981911c9efd89d7e1ef86904b31ab1829a0d95f7"
+      },
+      "3": {
+        "width": 408,
+        "height": 99,
+        "bytes": 19911,
+        "sha256": "aacc21c6bfce5bfe8f5267d146ed0f3ca8fd50b0213352ccdf0189c920a5b91d"
+      },
+      "4": {
+        "width": 544,
+        "height": 132,
+        "bytes": 33756,
+        "sha256": "950a8cb496c23a7d6e43ac3fe485a8f0d5db5f23f15be75116da71fd34f40f9c"
+      },
+      "1.25": {
+        "width": 170,
+        "height": 42,
+        "bytes": 3479,
+        "sha256": "c8b8982c661b7cc7029362b24c154fbd1b6bcc18980b8933cdc8fa39ca0fa2ab"
+      },
+      "1.5": {
+        "width": 204,
+        "height": 50,
+        "bytes": 5037,
+        "sha256": "2565ff763ee4eb334fd95dffa8f0d1cefe9c8436e0fd32e3fcdaa5a7724f4ec5"
+      },
+      "1.75": {
+        "width": 238,
+        "height": 58,
+        "bytes": 6499,
+        "sha256": "2392c2329f33c29044dd3364e62bbc95b4226b4e2257e1314a3969ca6150e853"
+      },
+      "2.5": {
+        "width": 340,
+        "height": 83,
+        "bytes": 14346,
+        "sha256": "f0e9e2702fc09191166e95e0d36b7f762c48f5a9a0e98368c53ce2e82538a338"
+      }
+    }
+  },
+  "hud/resources/grain-fill-mask.png": {
+    "original": "resources/grain-fill-mask.png",
+    "sha256": "ec1857880e0b0c3a3e51e16c0d1f9fc52f6cfdc90a6a5b950acba11e00b6f5c2",
+    "sizes": {
+      "1": {
+        "width": 136,
+        "height": 33,
+        "bytes": 483,
+        "sha256": "cb68dcb41d66c2d9b1a4f82052709a8197ea0b67929be837efe5bf2c3189ba49"
+      },
+      "2": {
+        "width": 272,
+        "height": 66,
+        "bytes": 857,
+        "sha256": "78ed7828e92310ee03f779fc9f1db4cd88fcc89564f689282ac99d9aaad663fa"
+      },
+      "3": {
+        "width": 408,
+        "height": 99,
+        "bytes": 1284,
+        "sha256": "9d2ddc5cd161b2562a5b06804c0d7222cda8fea262c1ba81a8b61c644144ed08"
+      },
+      "4": {
+        "width": 544,
+        "height": 132,
+        "bytes": 1645,
+        "sha256": "51b42f904dbd1531c125040cd921bb96e51e07cb80e4b03c4d754fc16cb16385"
+      },
+      "1.25": {
+        "width": 170,
+        "height": 42,
+        "bytes": 577,
+        "sha256": "2c2a35862ef6eac78c4902697111a174ab3aedfa6f83a85b68a2505fcb838fb2"
+      },
+      "1.5": {
+        "width": 204,
+        "height": 50,
+        "bytes": 676,
+        "sha256": "74d803514a40542d371dadab9e312bf8721d8cf9c810e486eab6591fef3f94d9"
+      },
+      "1.75": {
+        "width": 238,
+        "height": 58,
+        "bytes": 777,
+        "sha256": "a431e22f651c94b68a4d3f2b0b332870e834f7e34034830a8f086267b290188b"
+      },
+      "2.5": {
+        "width": 340,
+        "height": 83,
+        "bytes": 1060,
+        "sha256": "1ecabcb13b9e09dc5ceaf791308d85071bb73161c9e81e9f3139b60123b4552c"
+      }
+    }
+  },
+  "hud/resources/grain-icon.png": {
+    "original": "resources/grain-icon.png",
+    "sha256": "adf29e05ee1417d8e51388e2052638977ca3c5ea2af53872fe540882590f09b8",
+    "sizes": {
+      "1": {
+        "width": 136,
+        "height": 33,
+        "bytes": 2905,
+        "sha256": "edb995a3c8eab00189b713a227c9b1f33f082c96404f39b57500ee0461d8322e"
+      },
+      "2": {
+        "width": 272,
+        "height": 66,
+        "bytes": 9905,
+        "sha256": "7fa90f9eb23fc1cc2831f64dbf93abacb1445049e47dc3a35e747426eea2ab36"
+      },
+      "3": {
+        "width": 408,
+        "height": 99,
+        "bytes": 20652,
+        "sha256": "06b7be5ee835ed33fc0a10fb5a280815fccd52da259f62137e4b3a07f7483f80"
+      },
+      "4": {
+        "width": 544,
+        "height": 132,
+        "bytes": 34900,
+        "sha256": "dad9c0b43bb065292a49f70683e0a46649115c83b26a27e4dca05859437495d1"
+      },
+      "1.25": {
+        "width": 170,
+        "height": 42,
+        "bytes": 4364,
+        "sha256": "db4305175ddddde3f9c500213811c08951e064111de15670565c1fb12f85f85b"
+      },
+      "1.5": {
+        "width": 204,
+        "height": 50,
+        "bytes": 5945,
+        "sha256": "c53d0fcd886c974d8d5c18bbe07571609816e9b63ffe93c4b17bffc49aa99647"
+      },
+      "1.75": {
+        "width": 238,
+        "height": 58,
+        "bytes": 7840,
+        "sha256": "f2d6bdabc52b7f2442e16bf9b6c9e345d98266ae2d1fb449ae18df17b3576a54"
+      },
+      "2.5": {
+        "width": 340,
+        "height": 83,
+        "bytes": 14904,
+        "sha256": "64be6b339bc93572e1e198a8cd4b5716c4aa4e1e58e4d612396234ceae761230"
+      }
+    }
+  },
+  "hud/resources/metal-add.png": {
+    "original": "resources/metal-add.png",
+    "sha256": "0fd5bd873fd7dcf104e7f168aeca144d353e4a9b5a2806ba1ceeca2c98aa5cba",
+    "sizes": {
+      "1": {
+        "width": 134,
+        "height": 33,
+        "bytes": 2063,
+        "sha256": "20c812745e1c54fd43653646c9c5e3c0295479b36cfd14f326c89b1e23779360"
+      },
+      "2": {
+        "width": 268,
+        "height": 66,
+        "bytes": 6567,
+        "sha256": "01dc8a1fdd6430cae0a83f47bbc77219b93a73c6b9a18602197fb036a8b346b2"
+      },
+      "3": {
+        "width": 402,
+        "height": 99,
+        "bytes": 13135,
+        "sha256": "9e40f1b91284c74b68bc53aedd66956e7ca2883aea1d0aa5257e655ea5539248"
+      },
+      "4": {
+        "width": 536,
+        "height": 132,
+        "bytes": 21815,
+        "sha256": "879267a781a4913232c7a59288f15f41c9f84b90da4f20206eecb999bede901a"
+      },
+      "1.25": {
+        "width": 168,
+        "height": 42,
+        "bytes": 2964,
+        "sha256": "a8052e48ca073306b5b1ef0f291acb33ab97d444b5994a9e6238acaa7776c919"
+      },
+      "1.5": {
+        "width": 201,
+        "height": 50,
+        "bytes": 3985,
+        "sha256": "a0bc7f6a43da33905641dc4d695516a53a9392ee4ac8a315116b2652352b9758"
+      },
+      "1.75": {
+        "width": 235,
+        "height": 58,
+        "bytes": 5157,
+        "sha256": "a47caf2d928a70aacc2ca6e7a8406591cd472677457f691d261d9290cfa54e9c"
+      },
+      "2.5": {
+        "width": 335,
+        "height": 83,
+        "bytes": 9656,
+        "sha256": "826d5016dd76542b5eda4a9f60b094118f890ef4f80bb70fec18090f449193c7"
+      }
+    }
+  },
+  "hud/resources/metal-base.png": {
+    "original": "resources/metal-base.png",
+    "sha256": "93475d9a2c72f317dacc5d33433199de6040352816c902c05ce319101b1266a8",
+    "sizes": {
+      "1": {
+        "width": 134,
+        "height": 33,
+        "bytes": 2521,
+        "sha256": "3877a9b02fe527ed4bf56d924a6b990387628be8a282985e9e9ec390f098ccdb"
+      },
+      "2": {
+        "width": 268,
+        "height": 66,
+        "bytes": 8246,
+        "sha256": "5cf93e7e6085751d3158aa9b11d301bcd6ced738ed29ac29e4699ff4c34aa045"
+      },
+      "3": {
+        "width": 402,
+        "height": 99,
+        "bytes": 18441,
+        "sha256": "dc338ac5f0c51d1bfe00b7554ef0f2d79ea026f1134d1102df7259029c410331"
+      },
+      "4": {
+        "width": 536,
+        "height": 132,
+        "bytes": 31497,
+        "sha256": "9c8072ac88b5b187164b12f9e11650a5abaeea98652f2c821326cc9a0104fc2c"
+      },
+      "1.25": {
+        "width": 168,
+        "height": 42,
+        "bytes": 3771,
+        "sha256": "59bfa0130b3ec801355d9be2aee95b581bdcf0595ad52a036b9983a655e2612d"
+      },
+      "1.5": {
+        "width": 201,
+        "height": 50,
+        "bytes": 5104,
+        "sha256": "fbda5d0e26f3c6dde5aefe4545c0fa922b66add95c488b4f77bbcd853ffbc690"
+      },
+      "1.75": {
+        "width": 235,
+        "height": 58,
+        "bytes": 6526,
+        "sha256": "ae783de5352f6e397b707e9370ef5c24b5c282b1a6ff226fcae3d13bcd35fcd5"
+      },
+      "2.5": {
+        "width": 335,
+        "height": 83,
+        "bytes": 13085,
+        "sha256": "15fccb090de9d113a44e85bac1006d4384d84690af73bc59f458e629ab95b1e5"
+      }
+    }
+  },
+  "hud/resources/metal-fill-mask.png": {
+    "original": "resources/metal-fill-mask.png",
+    "sha256": "507ee38f6a41a9ec7f867a4ce960072dc6f9b1a408c28752af90e650863b99e4",
+    "sizes": {
+      "1": {
+        "width": 134,
+        "height": 33,
+        "bytes": 471,
+        "sha256": "77f02e0377c4c2bfdcf00d63d42f9900a484cde3d6bc8e49e24620e9890a64d4"
+      },
+      "2": {
+        "width": 268,
+        "height": 66,
+        "bytes": 749,
+        "sha256": "8f2212387246cb4f1a9be90270716c09437a0a44888d29b75de3d74821894ab2"
+      },
+      "3": {
+        "width": 402,
+        "height": 99,
+        "bytes": 1071,
+        "sha256": "38c953c0ca43b497380eab7f727f335b684699c1c897679bf2f59f4bded7a7fe"
+      },
+      "4": {
+        "width": 536,
+        "height": 132,
+        "bytes": 1348,
+        "sha256": "f3bc6104ba676e4bf79e1d1e3ca53e378236d2e0efe1e8a80dcfd2486bef9c90"
+      },
+      "1.25": {
+        "width": 168,
+        "height": 42,
+        "bytes": 548,
+        "sha256": "03b0e6aa636e532ddf123dd0f57ee3c2cbdcc63b5ed8184e1e8ede23ca0f55d8"
+      },
+      "1.5": {
+        "width": 201,
+        "height": 50,
+        "bytes": 605,
+        "sha256": "218ec6f0a2c27603312bc74ea7fd336909846a311d8a7e712af896fc86352d0a"
+      },
+      "1.75": {
+        "width": 235,
+        "height": 58,
+        "bytes": 676,
+        "sha256": "74671b27ef1bf16568db2774a6e7330f87bcd99982afd85bf99ecac73f017de9"
+      },
+      "2.5": {
+        "width": 335,
+        "height": 83,
+        "bytes": 935,
+        "sha256": "241e3f6417805e97831c0b7e2886ee6c7c67dbe60d5c12d85653b505a4eb5860"
+      }
+    }
+  },
+  "hud/resources/metal-icon.png": {
+    "original": "resources/metal-icon.png",
+    "sha256": "e42f9f62c822b2df8c56e99aad69894cf7f448bc9d3f3b04a6d4053736418df4",
+    "sizes": {
+      "1": {
+        "width": 134,
+        "height": 33,
+        "bytes": 2746,
+        "sha256": "8f611e367dc021a159fdfb7c6ff6ae399d5a68ea1080134c3c2ccd53bc1ec920"
+      },
+      "2": {
+        "width": 268,
+        "height": 66,
+        "bytes": 8652,
+        "sha256": "198f8010295af1fa5f527d65deb971e332a4d80f7e2c4a048b85dc5445b1a61b"
+      },
+      "3": {
+        "width": 402,
+        "height": 99,
+        "bytes": 17365,
+        "sha256": "5250be9503bb1fcfe0187cb12b514614e19bde5149e8a5a0f0c54aba6e37e70e"
+      },
+      "4": {
+        "width": 536,
+        "height": 132,
+        "bytes": 29418,
+        "sha256": "fc0e8459e3867588d815f5805a9bb01b02da747ef871388773e40576b8dbf324"
+      },
+      "1.25": {
+        "width": 168,
+        "height": 42,
+        "bytes": 3996,
+        "sha256": "bfc789db03982f5d3a94b1709d4ecf6711baa16e973cf072eea94c6751d31eb6"
+      },
+      "1.5": {
+        "width": 201,
+        "height": 50,
+        "bytes": 5407,
+        "sha256": "2f5c87bccad13ae2a25a9e6a96f5076004c6dca0fc138b4942e3acc449d76032"
+      },
+      "1.75": {
+        "width": 235,
+        "height": 58,
+        "bytes": 6930,
+        "sha256": "163c6783158fcac866ad9c4cacd9aa16ea11fff30de3a90b01b50bb93c1e98bc"
+      },
+      "2.5": {
+        "width": 335,
+        "height": 83,
+        "bytes": 12703,
+        "sha256": "0fe4060ce3d3444f9a3951e1fc01012d688d5f9273ecfb0d9cfdc972f055a28a"
+      }
+    }
+  },
+  "hud/resources/resource-frame.png": {
+    "original": "resources/resource-frame.png",
+    "sha256": "d1276bf87ee00bf581cfa45b7acf0d1394d9768c17d243558e1064e93b7f6173",
+    "sizes": {
+      "1": {
+        "width": 560,
+        "height": 33,
+        "bytes": 6771,
+        "sha256": "bc5a638a80625242a6293b33f70bd0778d0bcbfcfaf359b8ba6a9b902280966e"
+      },
+      "2": {
+        "width": 1120,
+        "height": 66,
+        "bytes": 22110,
+        "sha256": "6304ddcd90865611ba36211e9b9a6bc1a13e503487cd7e580005ca1da372cd56"
+      },
+      "3": {
+        "width": 1680,
+        "height": 99,
+        "bytes": 47355,
+        "sha256": "35987e5821afb35d7ed984bb22acfe66e413b28eb3e8a30e57e626cfff15c5ca"
+      },
+      "4": {
+        "width": 2240,
+        "height": 132,
+        "bytes": 80396,
+        "sha256": "e8eb5db9e76e37f31cb7026899ff2d2b3128948e8148fa4b7b10c53c8f96a4b5"
+      },
+      "1.25": {
+        "width": 700,
+        "height": 42,
+        "bytes": 9614,
+        "sha256": "5a910a16e66ce7b85dcdcb8b01ac92ceacb2b0ebc4808144e4ded35cb7552ef5"
+      },
+      "1.5": {
+        "width": 840,
+        "height": 50,
+        "bytes": 13394,
+        "sha256": "f7ead7c2f5b3345e26a8abdeacb82d2e7309bc0d25a4b6acb6b12a2cef8e7c36"
+      },
+      "1.75": {
+        "width": 980,
+        "height": 58,
+        "bytes": 17361,
+        "sha256": "77d6aa3b82a6032c6a97a195a4c7a9e752c1b619949254c37d60c5cb7418f085"
+      },
+      "2.5": {
+        "width": 1400,
+        "height": 83,
+        "bytes": 34396,
+        "sha256": "183a81d6922a732c01625cc0d1b1aa41545084c78f73f051fc6595cc14a6e7b5"
+      }
+    }
+  },
+  "hud/resources/stone-add.png": {
+    "original": "resources/stone-add.png",
+    "sha256": "b656a6ca67bec6d70e4676f15abe4413af9cae4451f165f08fc57d5a161c45d3",
+    "sizes": {
+      "1": {
+        "width": 134,
+        "height": 33,
+        "bytes": 2027,
+        "sha256": "9ddd2106b4b09b4da9a1aad3fad8940dc3d48f0cc283032a186a80789f2bb3b6"
+      },
+      "2": {
+        "width": 268,
+        "height": 66,
+        "bytes": 6325,
+        "sha256": "e123c98b8da52bc07b6d0ad1d905599d71dbff55f7248b8a223e475a58fa172a"
+      },
+      "3": {
+        "width": 402,
+        "height": 99,
+        "bytes": 12659,
+        "sha256": "3269cdb9e66c3a89616880f7c7b6f4a64a020da21a7a46d3aad66f65e514ab52"
+      },
+      "4": {
+        "width": 536,
+        "height": 132,
+        "bytes": 21111,
+        "sha256": "8ed1077f89cf3f52a16a1db556c69a1658e75e236b1086c54ac3ebe25a7a8eb2"
+      },
+      "1.25": {
+        "width": 168,
+        "height": 42,
+        "bytes": 2887,
+        "sha256": "87ec304d0a7deb13eb9055ed3e6610e899efcf73ab21fe9a9c4ff630dfe821f7"
+      },
+      "1.5": {
+        "width": 201,
+        "height": 50,
+        "bytes": 3940,
+        "sha256": "78cfb5dde47517cd96f0dfdf5e02b23b1a6900aae11d54fba2911b6a63af7d72"
+      },
+      "1.75": {
+        "width": 235,
+        "height": 58,
+        "bytes": 5097,
+        "sha256": "1ea52e9698f14480cda4ce390cb480e8f3cb317002e9c91a807ad8180d910d48"
+      },
+      "2.5": {
+        "width": 335,
+        "height": 83,
+        "bytes": 9288,
+        "sha256": "1af98f4d4c5a71cc9727e4f06d27d0d27dfd5582183c7bd740b9635dffa78c5d"
+      }
+    }
+  },
+  "hud/resources/stone-base.png": {
+    "original": "resources/stone-base.png",
+    "sha256": "8ae9afa2d0bf6a9bc6ddf8ec91850a3d86da890cccd13e105db1777deab31d30",
+    "sizes": {
+      "1": {
+        "width": 134,
+        "height": 33,
+        "bytes": 2618,
+        "sha256": "b0c45e3e46696de7a6fa703980fc313b2f472ecc0e2720e6f23961210b46073d"
+      },
+      "2": {
+        "width": 268,
+        "height": 66,
+        "bytes": 9099,
+        "sha256": "92c02ecc26cf5014c5fbe35b7ffa0c23591c4e32a02607f1a38a6eef04342c58"
+      },
+      "3": {
+        "width": 402,
+        "height": 99,
+        "bytes": 20059,
+        "sha256": "4c0ca720eff185352b47fea1cd3fd2177786eb4f8b119ba18bdd935150d88ed8"
+      },
+      "4": {
+        "width": 536,
+        "height": 132,
+        "bytes": 34475,
+        "sha256": "06c0935a2de9e71ad48a4f640e6eaedabdbd707d7d817edd403a47e87e6be60e"
+      },
+      "1.25": {
+        "width": 168,
+        "height": 42,
+        "bytes": 3885,
+        "sha256": "f922ffaf58a8cd21ca2fdf94418d980168c1ab948ed75055ec1e92d684df7541"
+      },
+      "1.5": {
+        "width": 201,
+        "height": 50,
+        "bytes": 5450,
+        "sha256": "5076975168a93c0111956959ce71960c6cfb294195ce2af685edd9e6a246686d"
+      },
+      "1.75": {
+        "width": 235,
+        "height": 58,
+        "bytes": 7097,
+        "sha256": "a829191ab0c75bbd1cba165c6d8088c83907de2739992d2ab4484c7357602490"
+      },
+      "2.5": {
+        "width": 335,
+        "height": 83,
+        "bytes": 14225,
+        "sha256": "24c7cd7d88c7642187d3bf6af3cb51f442b9ecffdbe8020c28855862199a3c67"
+      }
+    }
+  },
+  "hud/resources/stone-fill-mask.png": {
+    "original": "resources/stone-fill-mask.png",
+    "sha256": "5c4e57f12450bedd83add64133587e84ddcf634fa7edbe40913025449e8dbe95",
+    "sizes": {
+      "1": {
+        "width": 134,
+        "height": 33,
+        "bytes": 450,
+        "sha256": "bf74a0b7f662d8af44dd26ebd75d89efb6828343d4dd6bb7b375c258c3149ae7"
+      },
+      "2": {
+        "width": 268,
+        "height": 66,
+        "bytes": 796,
+        "sha256": "7345c07176420e79dede2e9a2e1d7c3cb2612beaebe7b72797dd923d2b0d3f58"
+      },
+      "3": {
+        "width": 402,
+        "height": 99,
+        "bytes": 1178,
+        "sha256": "59b8386f8e0a4ed80c04625c9ceece8a6e3502442afb5844fed10773c5e835d4"
+      },
+      "4": {
+        "width": 536,
+        "height": 132,
+        "bytes": 1452,
+        "sha256": "b75d48e462953d1fec03eb3425d081011276c28ed9ea15e443bfca265dcf5b6c"
+      },
+      "1.25": {
+        "width": 168,
+        "height": 42,
+        "bytes": 558,
+        "sha256": "c10390211e0ab98991fe1a261a16cf592ac9bb1730663a70a1df039851f5a556"
+      },
+      "1.5": {
+        "width": 201,
+        "height": 50,
+        "bytes": 646,
+        "sha256": "e3fae1c025fbff2fbe606ee9a12927fc92ba7c704ee29a4d6b1ec3dbedf8e8a6"
+      },
+      "1.75": {
+        "width": 235,
+        "height": 58,
+        "bytes": 724,
+        "sha256": "dd7503c094e91e182626167c615fed28843796b113b393deafa6b404e0f29451"
+      },
+      "2.5": {
+        "width": 335,
+        "height": 83,
+        "bytes": 972,
+        "sha256": "ae8fe6ec451410ccbed52318ea1ecb44a5e0fd41cc8b224f956c4a336e6ce8e3"
+      }
+    }
+  },
+  "hud/resources/stone-icon.png": {
+    "original": "resources/stone-icon.png",
+    "sha256": "fee747374c502055980127051765e9752d6c60dd35101af40fba2c42cfa90de0",
+    "sizes": {
+      "1": {
+        "width": 134,
+        "height": 33,
+        "bytes": 2762,
+        "sha256": "d72c726fdf75fe515f2603e70e512e3f648c3874d368acf38b37e378ca9e6ff6"
+      },
+      "2": {
+        "width": 268,
+        "height": 66,
+        "bytes": 9288,
+        "sha256": "dda62514d1dc622bea3754cf5f94b0f44eafcd7bc2b10a291cee472f16c992bd"
+      },
+      "3": {
+        "width": 402,
+        "height": 99,
+        "bytes": 19087,
+        "sha256": "6e638ad86ead5b0d082434f27d98d187d18b366cefc7f6224a0ff5706eb9b960"
+      },
+      "4": {
+        "width": 536,
+        "height": 132,
+        "bytes": 31918,
+        "sha256": "7cbae972a470e73edf607b50f71b23ba8d5d2d69bda77ad3238659764e259eb0"
+      },
+      "1.25": {
+        "width": 168,
+        "height": 42,
+        "bytes": 4153,
+        "sha256": "055c9f7dd96c2a2670de58f38427d3b4cdae392d404f7d4d13bbaa341d37d684"
+      },
+      "1.5": {
+        "width": 201,
+        "height": 50,
+        "bytes": 5583,
+        "sha256": "1f935cab05e7b5725bef1bd54d3fdb4f1267ce7459be1e190f465cd7ca8ce02f"
+      },
+      "1.75": {
+        "width": 235,
+        "height": 58,
+        "bytes": 7354,
+        "sha256": "c08d0ab3d57fc78cc548a77a01c3363fd03b3a73d6c870441d76a9b65c22a84d"
+      },
+      "2.5": {
+        "width": 335,
+        "height": 83,
+        "bytes": 13861,
+        "sha256": "0a07b4dff27e4b7094c2dc7c116a1d334efcf252f2f549cb65dc56bd950c6ad9"
+      }
+    }
+  },
+  "hud/resources/wood-add.png": {
+    "original": "resources/wood-add.png",
+    "sha256": "7e72fc29a959702630adf664b9c876be111ed92f74066d4c87c49a875229622b",
+    "sizes": {
+      "1": {
+        "width": 134,
+        "height": 33,
+        "bytes": 2143,
+        "sha256": "570bc786c282638f3c4cf90c238e1f0d126eb1369b147ae62fccd4f9f2b8d647"
+      },
+      "2": {
+        "width": 268,
+        "height": 66,
+        "bytes": 6693,
+        "sha256": "1ed91598de830833db14620a03496512c448213d7e96481abcb15d78f58b6807"
+      },
+      "3": {
+        "width": 402,
+        "height": 99,
+        "bytes": 13151,
+        "sha256": "b28778f2f5fee9df9f6e92f8cd842f801256de9621053c7cbf45324eb318d967"
+      },
+      "4": {
+        "width": 536,
+        "height": 132,
+        "bytes": 21665,
+        "sha256": "ff62871022e25d6f9e4b508189164e785b73d9318279ad9bdcb308a71a487c58"
+      },
+      "1.25": {
+        "width": 168,
+        "height": 42,
+        "bytes": 3059,
+        "sha256": "533d66be1d8a4fd8c74fd1b234c8c2c6b87c40a0a76d92b5d543968b4e9333d3"
+      },
+      "1.5": {
+        "width": 201,
+        "height": 50,
+        "bytes": 4208,
+        "sha256": "b9fe142dbc9f57ce0eaca03e6c8b2fc36d5e982c339d325e7a16da84232f6caa"
+      },
+      "1.75": {
+        "width": 235,
+        "height": 58,
+        "bytes": 5326,
+        "sha256": "66122375ab7f168437f94088da0dab6bfad587377275cfac43af6e951b633bac"
+      },
+      "2.5": {
+        "width": 335,
+        "height": 83,
+        "bytes": 9699,
+        "sha256": "897809e692a4829e4cb9fae2bce863815326f04c18a08f098f2a04e0608320b0"
+      }
+    }
+  },
+  "hud/resources/wood-base.png": {
+    "original": "resources/wood-base.png",
+    "sha256": "001c725b0258c963ab84c5964503625f393024ca6b30d4b084d09a7587456983",
+    "sizes": {
+      "1": {
+        "width": 134,
+        "height": 33,
+        "bytes": 2316,
+        "sha256": "9d85619439c60f06e825655ce8f268f116e70792bd533fa30d3c929fc3bed75d"
+      },
+      "2": {
+        "width": 268,
+        "height": 66,
+        "bytes": 7308,
+        "sha256": "1223a2d667798c9a3dc538b76452a75a327b5406fbb3b07f9db74beb3bd89064"
+      },
+      "3": {
+        "width": 402,
+        "height": 99,
+        "bytes": 16609,
+        "sha256": "bbc03532f0e3b9c5ba9cd05fbf9113463b89e3a858b5f067f038efeeda1234a0"
+      },
+      "4": {
+        "width": 536,
+        "height": 132,
+        "bytes": 28178,
+        "sha256": "cb6c7ae1840f69e98301b7a1bec2622234f35e45de438d8f8aee6a14d8d04eda"
+      },
+      "1.25": {
+        "width": 168,
+        "height": 42,
+        "bytes": 3297,
+        "sha256": "36e77988ed40071bd8897aed8e5918f822a9386f9d24c7a95f50f72860285f5b"
+      },
+      "1.5": {
+        "width": 201,
+        "height": 50,
+        "bytes": 4510,
+        "sha256": "df363e53f9b2918cbd45ccbbbd2f66296ca9f4985f62d873b01cce8bb53372db"
+      },
+      "1.75": {
+        "width": 235,
+        "height": 58,
+        "bytes": 5786,
+        "sha256": "322f180c709c11d8800c4f0240ce87f336c267689713c4ff47ba37924a9e1936"
+      },
+      "2.5": {
+        "width": 335,
+        "height": 83,
+        "bytes": 11682,
+        "sha256": "15bb8f17e4af97b41fe4c47d00471c607d380055b295a197428ce107e1357d84"
+      }
+    }
+  },
+  "hud/resources/wood-fill-mask.png": {
+    "original": "resources/wood-fill-mask.png",
+    "sha256": "0e71ac576bd6e87e4143752184b7540790a97c6feca43e2ed4dd3ed975385313",
+    "sizes": {
+      "1": {
+        "width": 134,
+        "height": 33,
+        "bytes": 455,
+        "sha256": "a1ff6b9645cb308de6608fce2f542f61b243faa6aae201e0ce542e4fd0cde728"
+      },
+      "2": {
+        "width": 268,
+        "height": 66,
+        "bytes": 785,
+        "sha256": "4ab2255bd04d3dfc7ce917e059ef25a8712f0bdd94780c252b7937d041762209"
+      },
+      "3": {
+        "width": 402,
+        "height": 99,
+        "bytes": 1121,
+        "sha256": "f4801cc3a7d2388513b234116ae1adafc3a40339a04f7d1f2da9a7a093d8f2d3"
+      },
+      "4": {
+        "width": 536,
+        "height": 132,
+        "bytes": 1423,
+        "sha256": "5f75ca4ec4770ab34df9d18e8d83c5a87a402726bcde008537aa938f1ef29927"
+      },
+      "1.25": {
+        "width": 168,
+        "height": 42,
+        "bytes": 554,
+        "sha256": "c35eb81438c902e742fd0926786a9d0260d29c3f6d07b3790fd359ebaad9a868"
+      },
+      "1.5": {
+        "width": 201,
+        "height": 50,
+        "bytes": 642,
+        "sha256": "4f4ca440d57cc2673e7e297242b08e28c73b57ac92033b56280ccacef3dd067a"
+      },
+      "1.75": {
+        "width": 235,
+        "height": 58,
+        "bytes": 716,
+        "sha256": "10dff67a289029eec8e48ff24734fe7104d8e1e90aca6a133dc32d0f16c4f3c3"
+      },
+      "2.5": {
+        "width": 335,
+        "height": 83,
+        "bytes": 964,
+        "sha256": "d0938ac757cc35439488085157e2a7a8fe721558ac5d48728327076f5aeef07a"
+      }
+    }
+  },
+  "hud/resources/wood-icon.png": {
+    "original": "resources/wood-icon.png",
+    "sha256": "5bc549b80f53bdf1a5b871957f36b524feb56c09a92ec88c1057e142033fff0b",
+    "sizes": {
+      "1": {
+        "width": 134,
+        "height": 33,
+        "bytes": 3169,
+        "sha256": "9410213088de5e13c01c8c7a9dcfd948dcf69d5d900bb2140f2a722dd3bca4ae"
+      },
+      "2": {
+        "width": 268,
+        "height": 66,
+        "bytes": 10689,
+        "sha256": "b273f6d6a39c8fcffaa3d6341851d88190ae3c9c99782e234ba27fe388c00750"
+      },
+      "3": {
+        "width": 402,
+        "height": 99,
+        "bytes": 22274,
+        "sha256": "a805e1ec0bd0736e40d0e25f78d59282e20322ee58dd88ccdf92bbf88433ba5b"
+      },
+      "4": {
+        "width": 536,
+        "height": 132,
+        "bytes": 37774,
+        "sha256": "8a49415f756541a6dc55d9322ae2d1fa4e27efdb93a7ed549d71547e200452b6"
+      },
+      "1.25": {
+        "width": 168,
+        "height": 42,
+        "bytes": 4697,
+        "sha256": "809cf5bf4613ab47490512c0ad487adf616df8016a035c30dc6350ccf8dfb50a"
+      },
+      "1.5": {
+        "width": 201,
+        "height": 50,
+        "bytes": 6443,
+        "sha256": "834af3e7b2cc5a850f3d9aafb8bd6f09b2af8cffab144091d719be423026c0ee"
+      },
+      "1.75": {
+        "width": 235,
+        "height": 58,
+        "bytes": 8453,
+        "sha256": "2da7dbecd429318cc630ebeecd4d9897a308304107c1e00545e45e3a1b58b001"
+      },
+      "2.5": {
+        "width": 335,
+        "height": 83,
+        "bytes": 16066,
+        "sha256": "41dafceccfd722945c758ce47c73797b09c526862a74f4fe3ff869f5d1fdc5f0"
+      }
+    }
+  },
+  "hud/workers/worker-base.png": {
+    "original": "workers/worker-base.png",
+    "sha256": "ae2916e658df81e6953fa68fbe07f20771e20a98eb650236264e22fa62fab2ce",
+    "sizes": {
+      "1": {
+        "width": 46,
+        "height": 46,
+        "bytes": 1788,
+        "sha256": "2581cd687ef315d6ee1e2c4d854eea879bdad42c5d456d697882965507de19f0"
+      },
+      "2": {
+        "width": 92,
+        "height": 92,
+        "bytes": 5173,
+        "sha256": "c809164dea596653d95644b7f5025d0d39ed7b4a08b73b95d071a7157fb3a37a"
+      },
+      "3": {
+        "width": 138,
+        "height": 138,
+        "bytes": 9725,
+        "sha256": "141d2b420f491cb89539841bade0a49fe83254382ac6443bbad166701b525466"
+      },
+      "4": {
+        "width": 184,
+        "height": 184,
+        "bytes": 15598,
+        "sha256": "b515e2f228494cbc2a90b5201d946f359b98a919148587490ec315d77e35e19b"
+      },
+      "1.25": {
+        "width": 58,
+        "height": 58,
+        "bytes": 2543,
+        "sha256": "0207ff64a5c11132438fb01e7ddda24076ccec6aa7c9e0a42d6772121bc18bb0"
+      },
+      "1.5": {
+        "width": 69,
+        "height": 69,
+        "bytes": 3244,
+        "sha256": "fa4ed260878a289c279d37a706b75affae29f9cc3a1406065ff82ab76649fcb0"
+      },
+      "1.75": {
+        "width": 81,
+        "height": 81,
+        "bytes": 4254,
+        "sha256": "22ee8fb20901b1b00cb1a3bd5ad6cabd4e468a8815ff16e96c909ce270ea014e"
+      },
+      "2.5": {
+        "width": 115,
+        "height": 115,
+        "bytes": 7465,
+        "sha256": "39e1198df9e23cd9a71bed5ac22a49c5c18ac304cbde30573c4d20fe28edef21"
+      }
+    }
+  },
+  "hud/workers/worker-empty.png": {
+    "original": "workers/worker-empty.svg",
+    "sha256": "d65696e3bc944bf03813e3db146ff55188698549ff407d6f08a0aeab945298ed",
+    "sizes": {
+      "1": {
+        "width": 46,
+        "height": 46,
+        "bytes": 1417,
+        "sha256": "47d7d5272cd4826108334badd4db3e5c4712a2e28e268ce8ee841f9f1d5d8545"
+      },
+      "2": {
+        "width": 92,
+        "height": 92,
+        "bytes": 2842,
+        "sha256": "583163e36a86336cab37691ecfb5b479b2d22fbe0f362a8d30931e5a232a4450"
+      },
+      "3": {
+        "width": 138,
+        "height": 138,
+        "bytes": 4255,
+        "sha256": "1845bee794c70319d8f4263959f9f1dc02c4763ac841ce35094ed44042344027"
+      },
+      "4": {
+        "width": 184,
+        "height": 184,
+        "bytes": 5775,
+        "sha256": "78e828490415f724f08d034a7dbdae5e57b67a36f77ec818913fe108830f55d4"
+      },
+      "1.25": {
+        "width": 58,
+        "height": 58,
+        "bytes": 1787,
+        "sha256": "f15900cfaa027cc8e9baabbc122dc1b73f16f899c65ecb1e7725b561cd2e9787"
+      },
+      "1.5": {
+        "width": 69,
+        "height": 69,
+        "bytes": 2136,
+        "sha256": "1eb29b44846f637937e48c794858d93c8f38bcc2178d8c75587b6fd8f84e14f9"
+      },
+      "1.75": {
+        "width": 81,
+        "height": 81,
+        "bytes": 2516,
+        "sha256": "b586689a788a130d1f8b23fabb52b2a162f5273a6ae3a82dc0839b464391351a"
+      },
+      "2.5": {
+        "width": 115,
+        "height": 115,
+        "bytes": 3450,
+        "sha256": "8be0d83d0e0bd7bb9b4cea877988bac2ed7a0a2d0e4ff0aa6adb270dbc99501b"
+      }
+    }
+  },
+  "hud/workers/worker-person.png": {
+    "original": "workers/worker-person.svg",
+    "sha256": "67e72172c6411161a77086027f1197392309b492cc9b82b55d89e7a66d1f957b",
+    "sizes": {
+      "1": {
+        "width": 46,
+        "height": 46,
+        "bytes": 3449,
+        "sha256": "676b8864a806d8a0fea98ace7de1e5bbf02321933f3e72150f6e61ca2281f449"
+      },
+      "2": {
+        "width": 92,
+        "height": 92,
+        "bytes": 11843,
+        "sha256": "84f5b1c023c83eba30be45fc555b60b668cbf2d84a70b2ab4896c60fce256beb"
+      },
+      "3": {
+        "width": 138,
+        "height": 138,
+        "bytes": 23969,
+        "sha256": "7d0fb5c2c924fb7fbebbba3a6be84c72f9c02b18742c01bcadc6cfa3e0779d67"
+      },
+      "4": {
+        "width": 184,
+        "height": 184,
+        "bytes": 39717,
+        "sha256": "a22cc0bac4f6f481b95d84161cc30c4072cf5bd454c8fafe5369af90b81ae551"
+      },
+      "1.25": {
+        "width": 58,
+        "height": 58,
+        "bytes": 5226,
+        "sha256": "7fbe8e8b8e054733f47f2c63a06523094404074d4be79c99eb6e1840ac5e72e1"
+      },
+      "1.5": {
+        "width": 69,
+        "height": 69,
+        "bytes": 7087,
+        "sha256": "e84c7ea2cdb14714b5586175a9eef52c81664cfee9ec762f6e8dac1adc51aabf"
+      },
+      "1.75": {
+        "width": 81,
+        "height": 81,
+        "bytes": 9413,
+        "sha256": "a515cf17dba3ff93dea670b6d0cca1abd4ad537de4f90d6ee054b4ab25cb7d1c"
+      },
+      "2.5": {
+        "width": 115,
+        "height": 115,
+        "bytes": 17356,
+        "sha256": "0ecec3c6e57db021d0699406db593a796b1af74f9a0f97e56c81e38caf67f8dd"
+      }
+    }
+  },
+  "building-work/repair-bar.png": {
+    "original": "building-work/repair-bar.png",
+    "sha256": "3db7c738645b7982ca5435462c0eef078f0e00e52e5a04e26a5376b26847f47a",
+    "sizes": {
+      "1": {
+        "width": 120,
+        "height": 15,
+        "bytes": 3744,
+        "sha256": "77f6f404b044774461e5d047dde81deef98b1c32db7b8716750c0ee89f17df49"
+      }
+    }
+  },
+  "building-work/upgrade-bar.png": {
+    "original": "building-work/upgrade-bar.png",
+    "sha256": "9347019e97e2816513fe5b01bdd1fbebfd51f1d75a96c523dd137548c5263b97",
+    "sizes": {
+      "1": {
+        "width": 120,
+        "height": 16,
+        "bytes": 3950,
+        "sha256": "f00429fe765498a42193fd7d8f97ceaa656b49cd5fc8da08a76544de74f07dfc"
+      }
+    }
+  },
+  "governor/frame.png": {
+    "original": "governor/frame.png",
+    "sha256": "78e6a6b97f493dbc5c742326cbb48eaedaf75b64225a1d35e37c92fa53b80ea8",
+    "sizes": {
+      "1": {
+        "width": 760,
+        "height": 656,
+        "bytes": 1024646,
+        "sha256": "020bf9a26076857037dfc8ccab57f2eddfb1d90e12283caca91ae51edd8cf8f4"
+      },
+      "2": {
+        "width": 1350,
+        "height": 1165,
+        "bytes": 2188500,
+        "sha256": "78e6a6b97f493dbc5c742326cbb48eaedaf75b64225a1d35e37c92fa53b80ea8"
+      },
+      "1.25": {
+        "width": 950,
+        "height": 820,
+        "bytes": 1585667,
+        "sha256": "7ae17fea64c91097ae9fe37464b144dd8469ef8e12ef32999d95e59b3286f854"
+      },
+      "1.5": {
+        "width": 1140,
+        "height": 984,
+        "bytes": 2262024,
+        "sha256": "d33afd53a650e6ffbafacded768ae93b514637cd01de987f6b5e6f38404947e3"
+      },
+      "1.75": {
+        "width": 1330,
+        "height": 1148,
+        "bytes": 3027850,
+        "sha256": "15fd29623cb83bad18f639e6bc353d2f4d0cf8a6401344d3f49c4510fd2b99b1"
+      }
+    }
+  }
+}

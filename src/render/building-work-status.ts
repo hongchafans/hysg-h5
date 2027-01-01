@@ -1,8 +1,8 @@
 import {images} from '../assets/images';
 export const BUILDING_WORK_FONT='Verdana, sans-serif';
 const BUILDING_WORK_FILES=[
-  '/assets/ui/building-work/repair-bar.png',
-  '/assets/ui/building-work/upgrade-bar.png',
+  '/assets/ui/building-work/repair-bar.png?display=1',
+  '/assets/ui/building-work/upgrade-bar.png?display=1',
   '/assets/ui/building-work/empty-track.png',
   '/assets/ui/building-work/repair-fill.png',
   '/assets/ui/building-work/upgrade-fill.png'
@@ -20,7 +20,7 @@ export function paintBuildingWorkStatus(canvas:HTMLCanvasElement,art:BuildingWor
   c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
   const repairing=state==='repairing',t=TITLES[state];
   c.font=`400 20px ${BUILDING_WORK_FONT}`;c.textAlign='center';c.textBaseline='alphabetic';c.lineJoin='round';c.lineWidth=1.7;c.strokeStyle='#30230e';c.strokeText(t.text,width/2,20);c.fillStyle=t.color;c.fillText(t.text,width/2,20);
-  const bar=(repairing?art.repairBar:art.upgradeBar) as HTMLImageElement,barHeight=60*bar.height/bar.width;
+  const bar=(repairing?art.repairBar:art.upgradeBar) as HTMLImageElement,barHeight=60*(repairing?87/698:88/699);
   c.drawImage(bar,3,25,60,barHeight);
   // A single pattern fill avoids seams between fractional tiles.
   const p=Math.max(0,Math.min(1,progress)),innerX=6,innerY=27,innerWidth=54,innerHeight=4;

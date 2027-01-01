@@ -3,6 +3,7 @@ import type {Selection} from '../battle/army';
 import type {Point} from '../battle/contact';
 import type {Wave} from '../battle/deploy';
 import type {Scenario} from '../battle/raid';
+import type {BattleRoster} from '../battle/roster';
 
 type Id=number|string;
 type Drop={army:Selection;point:Point};
@@ -18,8 +19,8 @@ export type AllianceOrder={action:AllianceAction}&Record<string,unknown>;
 type Route<Body,Result>={body:Body;result:Result};
 type API={
   'city/order':Route<CityOrder,{level:number;now:number}>;
-  'city/scout':Route<{baseid:Id},{buildings:Scenario['buildings'];blocked?:string}>;
-  'city/march':Route<Drop&{baseid:Id},{id:Id}>;
+  'city/scout':Route<{baseid:Id},{buildings:Scenario['buildings'];blocked?:string;roster?:BattleRoster}>;
+  'city/march':Route<Drop&{baseid:Id;roster?:BattleRoster},{id:Id}>;
   'city/drop':Route<Drop&{id:Id;tick:number},{wave:Wave}>;
   'city/settle':Route<{id:Id;retreat?:number},Settlement>;
   'bm/neighbours/get':Route<void,{bases:Neighbour[]}>;

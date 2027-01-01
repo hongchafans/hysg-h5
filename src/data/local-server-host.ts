@@ -36,7 +36,9 @@ export class LocalServerHost {
   get savedHome():Json{return structuredClone(this.home);}
   request<K extends Endpoint>(url:K,...args:RequestArgs<K>):Promise<Result<K>|RequestFailure>{
     const values=args[0]??{};
-    const requestId=crypto.randomUUID();
+    // HTTP previews on a public IP may only expose getRandomValues.
+    const requestId=crypto.randomUUID?.() ??
+      Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
     // Freeze the original save before it waits behind another request. If the
     // server commits but its reply is lost, retry this exact transaction once;
     // the world's receipt returns the first result without charging twice.

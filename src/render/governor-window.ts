@@ -65,7 +65,11 @@ export class GovernorOfficeWindow {
     dialog.style.width=`${GOVERNOR_SIZE.width}px`;dialog.style.height=`${GOVERNOR_SIZE.height}px`;
     root.append(dialog);
     const frame=document.createElement('img');frame.className='governor-office-frame';
-    frame.src=GOVERNOR_ART;frame.alt='';frame.draggable=false;dialog.append(frame);
+    frame.srcset=[1,1.25,1.5,1.75,2].map(d=>{
+      const path=d===1?GOVERNOR_ART:GOVERNOR_ART.replace('/ui/','/ui/density-'+d*100+'/');
+      return path+'?display=1 '+(d===2?1350/760:d)+'x';
+    }).join(', ');
+    frame.src=GOVERNOR_ART+'?display=1';frame.alt='';frame.draggable=false;dialog.append(frame);
     this.label('拥有武将数：',GOVERNOR_LAYOUT.count,'governor-office-count');
     // Only the larger baked skills tab needs a backing when deselected.
     // Clip it to that tab's own silhouette, preserving all surrounding paper.

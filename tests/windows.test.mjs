@@ -115,6 +115,29 @@ test('alliance browse, members and invitation tabs follow membership and leader 
   assert.equal(list.button('推荐成员')['aria-pressed'],'true');
 });
 
+test('The shop shows the last yard expansion and disables purchases at five even for older saves',async()=>{
+  const sent=[];
+  function open(storedata){
+    shop({storedata,credits:1000},0,()=>{},async cmd=>{sent.push(cmd);},()=>{},1);
+    return list.group('shop-item ENL');
+  }
+  const last=open({ENL:{q:4}});
+  assert.equal(last.group('shop-tier').textContent,'4 / 5');
+  assert.ok(last.all().some(el=>el.textContent?.includes('1440 × 1140')));
+  assert.equal(last.button('购买').disabled,false);
+  await last.button('购买').onclick();
+  assert.equal(sent[0].price,250);
+  for(const data of [{ENL:{q:5}},{ENL:{q:6}},{ENL:{q:4},ENLI:{q:1}}]){
+    const card=open(data);
+    assert.equal(card.group('shop-tier').textContent,'5 / 5');
+    assert.ok(card.all().some(el=>el.textContent?.includes('1580 × 1240')));
+    assert.equal(card.group('shop-price').textContent,'已达上限');
+    assert.equal(card.button('购买').disabled,true);
+    await card.button('购买').onclick();
+  }
+  assert.equal(sent.length,1);
+});
+
 test('resource plus buttons focus their three offers and use only the displayed resource',async()=>{
   const sent=[];
   const h={resources:{r1:0,r1max:1000,r2:0,r2max:1000,r3:2000,r3max:1000,r4:0,r4max:1000},credits:100};

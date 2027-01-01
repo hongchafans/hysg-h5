@@ -15,6 +15,8 @@ Perlin 材质生成使用 SVG feTurbulence 参考算法。Copyright © 2015 W3C�
 
 城防数字使用由现有字形轮廓转换的 [defense.woff](public/assets/ui/hud/profile/defense.woff)。其余文字通过字体族名称调用设备上的字体。
 
+浏览器使用 fflate 解压显示尺寸的建筑图包，许可文本见 [fflate MIT](public/licenses/fflate-MIT.txt)。
+
 Node 依赖的具体版本见 [锁文件](package-lock.json)，许可条件以各依赖随附内容为准。
 
 ## 素材范围

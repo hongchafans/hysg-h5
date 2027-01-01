@@ -53,6 +53,7 @@ export function compareWorld(field,canvasWorld){
       frames++;
     }
   });
+  gpu.onFallback=reason=>assert.fail(reason);
   const world={
     layer(name,opacity){gpu.layer(name,opacity);canvasWorld.layer(name,opacity);},
     sprite(...args){gpu.sprite(...args);canvasWorld.sprite(...args);},
@@ -63,7 +64,7 @@ export function compareWorld(field,canvasWorld){
       placing=!!view.placement;
       const m=field.getTransform();
       gpu.begin(m.a,m.e,m.f);
-      view.draw(world,fx,true,tail);
+      view.draw(world,fx,true,tail,m.a);
       gpu.end();
     },
     finish(){

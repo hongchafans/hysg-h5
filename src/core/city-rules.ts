@@ -3,10 +3,11 @@ type Json=Record<string,any>;
 // again on commit. The UI can only request the next tier.
 export const goods={
   BEW:{name:'增雇苦工',prices:[250,500,1000,2000]},
-  ENL:{name:'扩建城池',prices:[50,100,150,200,250,300]},
+  ENL:{name:'扩建城池',prices:[50,100,150,200,250]},
 } as const;
 export type Good=keyof typeof goods;
 export function price(store:Json|undefined,key:Good):number|undefined{
+  if(key==='ENL'&&yardExpansionCount(store)>=goods.ENL.prices.length)return undefined;
   return goods[key].prices[Number(store?.[key]?.q??0)];
 }
 export function workersOwned(store:Json|undefined):number{
@@ -16,18 +17,28 @@ export function workersOwned(store:Json|undefined):number{
 export const ORDINARY_YARD_BOUNDS={width:1000,height:800} as const;
 export type OrdinaryYardBounds={width:number;height:number};
 
-// Apply each expansion with integer dimensions, then round up to the 20-unit grid.
-export function ordinaryYardBounds(storeData:unknown):OrdinaryYardBounds {
+// Older worlds can contain a sixth purchase or legacy ENLI entries. Keep
+// purchase history intact and apply one shared limit to the entire yard.
+export function yardExpansionCount(storeData:unknown):number {
   const store=storeData&&typeof storeData==='object'?storeData as Json:{};
-  let width:number=ORDINARY_YARD_BOUNDS.width,height:number=ORDINARY_YARD_BOUNDS.height;
+  let total=0;
   for(const key of ['ENL','ENLI']){
     if(!store[key])continue;
     const quantity=Number(store[key].q);
     if(!Number.isSafeInteger(quantity)||quantity<0||quantity>20)throw new Error('Invalid yard expansion quantity');
-    for(let count=0;count<quantity;count++){
-      width=Math.trunc(width*1.1);height=Math.trunc(height*1.1);
-    }
-    width=Math.ceil(width/20)*20;height=Math.ceil(height/20)*20;
+    total+=quantity;
+  }
+  return Math.min(total,goods.ENL.prices.length);
+}
+
+// The measured white lines match 10% growth rounded down to whole 20-unit
+// steps after EACH purchase. The rounded size feeds the next expansion.
+export function ordinaryYardBounds(storeData:unknown):OrdinaryYardBounds {
+  const count=yardExpansionCount(storeData);
+  let {width,height}:OrdinaryYardBounds=ORDINARY_YARD_BOUNDS;
+  for(let i=0;i<count;i++){
+    width=Math.floor(width*11/200)*20;
+    height=Math.floor(height*11/200)*20;
   }
   return {width,height};
 }

@@ -5,7 +5,7 @@ import {calculateEmpirePoints,levels} from '../core/experience';
 import {RESOURCE_IDS} from '../core/ids';
 import './sanguo-hud.css';
 import {WORKER_GLOW_DEFS} from './worker-glow';
-import {HUD_PIECES,RESOURCE_ART,FRIEND_ART} from '../assets/hud';
+import {HUD_PIECES,RESOURCE_ART,FRIEND_ART,hudArt} from '../assets/hud';
 import {NAVIGATION_ART} from './sanguo-hud-navigation';
 import {RESOURCE_ADD_BUTTONS,hudControlState} from './sanguo-hud-controls';
 import {applyCreditStyle,CREDIT_TEXT,DEFENSE_TEXT} from './typography';
@@ -87,7 +87,7 @@ export class SanguoHud {
     const el=document.createElement('div');
     el.className='sanguo-hud-art';el.dataset.hudSkin=key;
     this.place(el,x,y,w,h);
-    el.style.backgroundImage=`url('${image}')`;
+    el.style.backgroundImage=hudArt(image);
     parent.append(el);return el;
   }
   private progress(parent:HTMLElement,id:string,label:string,x:number,y:number,w:number,h:number){
@@ -114,7 +114,9 @@ export class SanguoHud {
     this.piece(left,'profile',0,0,225,107);
     // The background supplies the real green badge and gold
     // currency surface. Live experience paints only inside its exact mask.
-    this.progress(left,'experience','等级经验',101,16,110,20);
+    this.avatar.style.maskImage=hudArt('/assets/ui/hud/profile/avatar-mask.png');
+    trim.style.backgroundImage=hudArt('/assets/ui/hud/profile/top-trim.png');
+    this.progress(left,'experience','等级经验',101,16,110,20).style.maskImage=hudArt('/assets/ui/hud/profile/experience-mask.png');
     this.field(left,'name',108,18,96,15).classList.add('sanguo-hud-name');
     this.field(left,'level',75,16,26,18).classList.add('sanguo-hud-level');
     const currency=this.field(left,'credits',112,52,CREDIT_TEXT.width,CREDIT_TEXT.height);
@@ -128,7 +130,7 @@ export class SanguoHud {
       const x=22+i*134,w=i===3?136:134,art=RESOURCE_ART[i];
       this.piece(res,`resource-${i}-base`,x,0,w,33,art.base);
       const bar=this.progress(res,'resource'+i,RESOURCE_NAMES[i]+'仓储',x,0,w,33);
-      bar.classList.add('sanguo-hud-resource-progress');bar.style.maskImage=`url('${art.mask}')`;
+      bar.classList.add('sanguo-hud-resource-progress');bar.style.maskImage=hudArt(art.mask);
       this.piece(res,`resource-${i}-icon`,x,0,w,33,art.icon);
       this.piece(res,`resource-${i}-add`,x,0,w,33,art.add);
       const [left,top,right,bottom]=RESOURCE_VALUE_BOUNDS[i];
@@ -169,7 +171,7 @@ export class SanguoHud {
       // portrait alpha and just its lower 16%; the head stays translucent.
       // Align the backing with the visible worker. A lower offset exposes
       // a horizontal dark strip beneath the open bottom in either state.
-      const cover=document.createElement('div');cover.className='sanguo-hud-art sanguo-hud-worker-rail-cover';cover.dataset.hudSkin='worker-rail-cover';this.place(cover,artInset,railTop,artSize,artSize);cover.style.maskImage=`url('${HUD_PIECES['worker-person']}')`;worker.append(cover);
+      const cover=document.createElement('div');cover.className='sanguo-hud-art sanguo-hud-worker-rail-cover';cover.dataset.hudSkin='worker-rail-cover';this.place(cover,artInset,railTop,artSize,artSize);cover.style.maskImage=hudArt(HUD_PIECES['worker-person']);worker.append(cover);
       this.piece(worker,'worker-base',artInset,artTop,artSize,artSize);
       // Only the person, empty silhouette, plus and working halo change state.
       // The shared filter builds a bright outline, then orange-red light,
@@ -199,10 +201,10 @@ export class SanguoHud {
     // Reset both states when paging so an empty slot never stretches a portrait.
     const occupied=!!this.friends[i<3?i:this.page*5+i];
     this.place(card,FRIEND_POSITIONS[i]+(occupied?5:4),98,occupied?68:70,occupied?71:70);
-    const index=i<3?i:this.page*5+i,friend=this.friends[index];const label=this.fields.get('friend'+i)!;label.textContent=friend?.name??'';label.classList.toggle('sanguo-hud-friend-name-empty',!friend);this.fields.get('friend-level'+i)!.textContent=friend?.level?String(friend.level):'';card.textContent='';card.title=friend?'拜访 '+friend.name:'邀请好友';card.setAttribute('aria-label',card.title);card.dataset.hudAction=friend?'friend-'+friend.id:'invite';card.classList.toggle('sanguo-hud-friend-empty',!friend);const rank=this.fields.get('friend-rank'+i)!;rank.hidden=!friend;rank.textContent=friend&&i>=3?String(index+1):'';rank.dataset.rank=friend?String(index+1):'';rank.style.backgroundImage=friend&&i<3?`url('${FRIEND_ART.medals[i]}')`:'';rank.setAttribute('aria-label',friend?'第 '+(index+1)+' 位好友':'');
+    const index=i<3?i:this.page*5+i,friend=this.friends[index];const label=this.fields.get('friend'+i)!;label.textContent=friend?.name??'';label.classList.toggle('sanguo-hud-friend-name-empty',!friend);this.fields.get('friend-level'+i)!.textContent=friend?.level?String(friend.level):'';card.textContent='';card.title=friend?'拜访 '+friend.name:'邀请好友';card.setAttribute('aria-label',card.title);card.dataset.hudAction=friend?'friend-'+friend.id:'invite';card.classList.toggle('sanguo-hud-friend-empty',!friend);const rank=this.fields.get('friend-rank'+i)!;rank.hidden=!friend;rank.textContent=friend&&i>=3?String(index+1):'';rank.dataset.rank=friend?String(index+1):'';rank.style.backgroundImage=friend&&i<3?hudArt(FRIEND_ART.medals[i]):'';rank.setAttribute('aria-label',friend?'第 '+(index+1)+' 位好友':'');
     card.onclick=e=>{e.stopPropagation();this.action(card.dataset.hudAction!);};
     // Display only local portraits. Placeholder accounts use the default icon.
-    const pic=friend?.pic&&friend.pic!==PLACEHOLDER_AVATAR&&/^\/(?!\/)/.test(friend.pic)?friend.pic:'';card.style.backgroundImage=friend?`url('${FRIEND_ART.frame}'), url('${pic?pic.replace(/['\\]/g,''):FRIEND_ART.avatar}')`:`url('${FRIEND_ART.empty}')`;
+    const pic=friend?.pic&&friend.pic!==PLACEHOLDER_AVATAR&&/^\/(?!\/)/.test(friend.pic)?friend.pic:'';card.style.backgroundImage=friend?`url('${FRIEND_ART.frame}'), url('${pic?pic.replace(/['\\]/g,''):FRIEND_ART.avatar}')`:hudArt(FRIEND_ART.empty);
   });for(const action of ['friends-prev','friends-next','friends-first','friends-last']){const button=this.root.querySelector<HTMLButtonElement>('[data-hud-action="'+action+'"]');if(button)button.disabled=action==='friends-prev'||action==='friends-first'?this.page===0:this.page>=hudFriendPages(this.friends.length)-1;}}
   /** Called synchronously after the stage resize, outside the 200ms
    * value refresh. Window fitting may move anchors but never shrink the art. */
@@ -255,6 +257,6 @@ export class SanguoHud {
       slot.button.disabled=!worker.available;slot.button.title='苦工 '+(index+1)+(worker.purchased?(worker.active?' · 正在工作':' · 空闲'):' · 尚未雇佣')+(worker.active&&worker.message?' · '+worker.message:'');slot.button.setAttribute('aria-label',slot.button.title);
     });
     this.root!.querySelectorAll<HTMLButtonElement>('.sanguo-hud-left button,.sanguo-hud-resources button,.sanguo-hud-right button').forEach(button=>{if(!['unavailable','sound','zoom','fullscreen','save'].includes(button.dataset.hudAction!))button.disabled=!home;});
-    for(const [action,state]of Object.entries(controls)){const slot=this.utilitySlots.get(action)!;slot.art.dataset.hudSkin=state.key;slot.art.style.backgroundImage=`url('${HUD_PIECES[state.key]}')`;slot.button.title=state.label;slot.button.setAttribute('aria-label',state.label);slot.button.setAttribute('aria-pressed',String(state.pressed));slot.button.disabled=state.disabled;slot.button.dataset.state=state.key;}
+    for(const [action,state]of Object.entries(controls)){const slot=this.utilitySlots.get(action)!;slot.art.dataset.hudSkin=state.key;slot.art.style.backgroundImage=hudArt(HUD_PIECES[state.key]);slot.button.title=state.label;slot.button.setAttribute('aria-label',state.label);slot.button.setAttribute('aria-pressed',String(state.pressed));slot.button.disabled=state.disabled;slot.button.dataset.state=state.key;}
   }
 }
